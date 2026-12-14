@@ -1,0 +1,61 @@
+.chat-page { padding:20px; gap:16px; max-width:none }
+.chat-shell { display:grid; grid-template-columns:235px minmax(0,1fr); height:calc(100dvh - var(--top) - 98px); min-height:460px; overflow:hidden; position:relative }
+.chat-shell aside { background:var(--side); border-right:1px solid var(--line); padding:14px 10px; overflow:auto }
+.chat-shell aside header { margin:4px 9px 14px; display:flex; align-items:center; justify-content:space-between }
+.chat-shell aside h2 { font-size:15px }
+.chat-shell aside p { font-size:12px }
+.chat-shell aside > div { display:flex; align-items:center; border-radius:7px; color:var(--body) }
+.chat-shell aside > div:hover,.chat-shell aside .current { background:var(--hover); color:var(--text) }
+.chat-shell aside > div button:first-child { display:flex; align-items:center; gap:8px; font-size:12px; min-width:0; flex:1; padding:13px 8px }
+.chat-shell aside svg { width:15px; height:15px }
+.history-button { display:none }
+.chat-shell section { display:flex; flex-direction:column; min-height:0; min-width:0 }
+.messages { flex:1; overflow:auto; padding:26px; display:flex; flex-direction:column; gap:28px }
+.chat-intro,.exchange,.followups { width:min(100%,765px); margin-inline:auto; overflow-wrap:anywhere }
+.chat-intro { margin:auto; display:flex; flex-direction:column; align-items:center; gap:13px; text-align:center }
+.chat-intro .tile { width:53px; height:53px; border-radius:16px }
+.chat-intro .tile svg { width:26px; height:26px }
+.chat-intro > div { display:grid; gap:10px; width:min(100%,570px); margin-top:12px }
+.chat-intro button,.followups button { text-align:left; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; color:var(--body); font-size:13.5px; border:1px solid var(--line); border-radius:10px }
+.chat-intro button:hover,.followups button:hover { color:var(--accent); background:var(--raised) }
+.composer { width:min(calc(100% - 36px),790px); margin:12px auto }
+.composer > div { border-radius:13px; border:1px solid var(--line); padding:13px 14px; display:flex; align-items:center; background:var(--bg); gap:10px }
+.composer > div:focus-within { border-color:var(--accent) }
+.composer textarea { resize:none; outline:none; flex:1; min-width:0; font-size:14px }
+.composer .button { padding:0; width:36px; min-height:36px }
+.composer small { font-size:11px; text-align:center; margin-top:10px }
+.question { margin:0 0 25px auto; width:fit-content; max-width:86%; background:var(--active); color:var(--text); border-radius:15px 15px 2px 15px; padding:13px 17px; white-space:pre-wrap }
+.answer { display:flex; gap:12px }
+.answer p { margin-top:7px; color:var(--body); font-size:14px }
+.snippet { border-radius:10px; background:var(--bg); margin:16px 0; overflow:hidden; border:1px solid var(--line) }
+.snippet > div { display:flex; align-items:center; justify-content:space-between; padding:4px 14px; border-bottom:1px solid var(--line); font-size:12px; color:var(--muted) }
+.answer summary { display:flex; align-items:center; gap:7px; color:var(--body); font-size:13px; cursor:pointer }
+.answer details[open] summary svg { transform:rotate(180deg) }
+.answer details a { padding:6px }
+.followups { display:flex; gap:10px; flex-wrap:wrap }
+.followups button { font-size:12px; padding:7px 12px }
+.typing { display:flex; gap:5px; padding-block:10px }
+.typing i { background:var(--accent); border-radius:50%; width:6px; height:6px; animation:pulse 1s infinite alternate }
+.typing i:nth-child(2) { animation-delay:.15s }
+.typing i:nth-child(3) { animation-delay:.3s }
+@keyframes pulse { from { opacity:.2; transform:translateY(3px) } to { opacity:1; transform:translateY(-3px) } }
+@media(max-width:1020px) {
+  .chat-shell { grid-template-columns:1fr }
+  .history-button { display:inline-flex }
+  .chat-shell aside { display:none }
+  .chat-shell aside.visible { display:block; position:absolute; z-index:7; top:0; bottom:0; width:260px }
+}
+@media(max-width:630px) {
+  .chat-page { padding:12px; gap:12px }
+  .chat-shell { height:calc(100dvh - var(--top) - 78px) }
+  .messages { padding:14px }
+  .answer .tile { display:none }
+  .chat-intro button { font-size:12px; padding:10px }
+  .chat-intro { gap:9px }
+  .chat-intro h1 { font-size:22px }
+  .chat-intro p { font-size:12px }
+  .composer { width:calc(100% - 20px) }
+  .composer small { font-size:10px }
+  .chat-page > div:first-child { min-width:0 }
+  .chat-page .select select { font-size:12px }
+}

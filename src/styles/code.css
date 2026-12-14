@@ -1,0 +1,55 @@
+.editor-page { padding:21px 22px 22px; gap:16px; max-width:none }
+.editor-tools { display:flex; gap:14px; align-items:center }
+.panel-toggles { margin-left:auto; display:flex; gap:6px }
+.panel-toggles button[aria-pressed=true] { color:var(--accent); background:var(--active) }
+.editor-page > .tabs { display:none }
+.editor { overflow:hidden; display:grid; grid-template-columns:clamp(220px,20vw,295px) minmax(0,1fr) clamp(260px,21vw,360px); height:calc(100dvh - var(--top) - 100px); min-height:470px }
+.editor section { display:flex; flex-direction:column; min-width:0; min-height:0 }
+.editor header { height:51px; border-bottom:1px solid var(--line); padding:0 16px; display:flex; align-items:center; gap:10px; font-weight:550; font-size:14px; flex-shrink:0 }
+.editor header small,.editor header button { margin-left:auto }
+.editor header small { font-weight:450 }
+.file-panel { border-right:1px solid var(--line) }
+.info-panel { border-left:1px solid var(--line) }
+.tree,.explanation { padding:14px 10px; overflow:auto }
+.tree .search { background:var(--side); height:35px; margin-bottom:14px; font-size:12px }
+.tree button,.explanation button { display:flex; align-items:center; width:100%; gap:8px; min-height:35px; font-size:12.5px; color:var(--body); text-align:left; padding:5px 7px; border-radius:6px; overflow-wrap:anywhere }
+.tree button:hover,.explanation button:hover { background:var(--hover) }
+.tree .branch { font-size:12px; letter-spacing:-.015em }
+.tree .branch svg:first-child { transition:transform .18s; width:13px }
+.tree .branch svg + svg { color:var(--blue) }
+.tree svg,.explanation button svg { width:15px; height:15px }
+.tree-nested { overflow:hidden; margin-left:12px; border-left:1px solid var(--line); padding-left:10px }
+.tree button[aria-current=true],.explanation button[aria-pressed=true] { background:var(--active); color:var(--accent) }
+.source-panel { background:var(--bg) }
+.source-panel header,.source-panel footer { background:var(--side) }
+.source-panel footer { display:flex; padding:8px 16px; font-size:11.5px; color:var(--muted); border-top:1px solid var(--line); justify-content:space-between }
+.path { font-size:12px; padding:10px 16px; overflow-wrap:anywhere; border-bottom:1px solid var(--subline) }
+pre.source { color:var(--body); line-height:1.8; font-size:13.5px; overflow:auto; flex:1; position:relative; padding:13px 0; tab-size:2 }
+pre.source > div { padding-right:25px; width:max-content; min-width:100%; border-left:3px solid transparent }
+pre.source > div:hover { background:var(--panel) }
+pre.source > div.highlight { border-left-color:var(--accent); background:color-mix(in srgb,var(--accent) 7%,transparent) }
+pre.source > div:before { display:inline-block; width:15px; content:"" }
+.line-number { display:inline-block; width:36px; padding-right:18px; font-size:12px; text-align:right; color:var(--faint); user-select:none }
+.explanation { padding:18px }
+.explanation p { font-size:13px; color:var(--body) }
+.explanation h3 { margin:22px 0 8px; font-size:14px }
+.explanation h3:first-child { margin-top:0 }
+.explanation button > :last-child { margin-left:auto; color:var(--muted) }
+.symbol-info { padding:12px 5px; display:grid; gap:10px; justify-items:start; font-size:12px }
+.symbol svg { color:var(--purple) }
+@media(min-width:1051px) {
+  .editor.no-tree { grid-template-columns:minmax(0,1fr) clamp(260px,21vw,360px) }
+  .editor.no-info { grid-template-columns:clamp(220px,20vw,295px) minmax(0,1fr) }
+  .editor.no-tree.no-info { grid-template-columns:1fr }
+  .editor.no-info .info-panel,.editor.no-tree .file-panel { display:none }
+}
+@media(max-width:1050px) {
+  .editor-page > .tabs { display:flex }
+  .editor-page > .tabs button { flex:1 }
+  .panel-toggles { display:none }
+  .editor { grid-template-columns:1fr; height:calc(100dvh - var(--top) - 160px) }
+  .editor:not(.info) .info-panel,.editor:not(.files) .file-panel,.editor:not(.code) .source-panel { display:none }
+  .editor-page { padding:15px; gap:12px }
+  .editor-page .tabs button { font-size:12px; padding:0 5px }
+  .tree .branch { font-size:13px }
+}

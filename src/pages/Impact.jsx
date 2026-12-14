@@ -1,0 +1,64 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
+import { ScanSearch } from 'lucide-react'
+import { Badge, Button, Card, Empty, PageTitle, Select, Skeleton } from '../components/common/UI'
+import { useWorkspace } from '../hooks/workspace'
+import { Graph, Details } from '../components/visualizations/Graph'
+import { impactSamples, colors, roles, impactGraph } from '../data/mock/impact'
+import '../styles/impact.css'
+
+function Results({ sample }) {
+  const {items,links} = useMemo(()=>impactGraph(sample),[sample])
+  const [id,setId] = useState('selected')
+  const files = [...new Set([...sample.callers.map(c=>c[0]),...sample.affected])]
+  return <>
+    <Card className="risk">
+      <div className="flex gap-3 flex-wrap items-center"><h2>{sample.name}()</h2>
+        <Badge color={sample.risk==='High'?'red':'orange'}>{sample.risk} impact</Badge><small>Mock results</small>
+      </div>
+      <div className="risk-list">
+        <div><h3>Direct callers</h3>{sample.callers.map(c=>c[1]+'()').join(', ')}</div>
+        <div><h3>Dependent files</h3>{files.join(', ')}</div>
+        <div><h3>Potentially affected</h3>{sample.affected.map(f=>f.split('.')[0]).join(', ')}</div>
+        <div><h3>Related tests</h3>{sample.tests.join(', ')}</div>
+      </div>
+      <p><strong>Suggested testing</strong> · {sample.advice}</p>
+    </Card>
+    <div className="flex gap-4 flex-wrap">{roles.map((role,i)=><Badge key={role} color={colors[i]}>{role}</Badge>)}</div>
+    <Card className="graph-workspace impact-map">
+      <Graph items={items} links={links} selected={id} choose={setId}/>
+      <Details items={items} links={links} item={items.find(n=>n.id===id)} choose={setId} close={()=>setId(null)}/>
+    </Card>
+  </>
+}
+
+export default function Impact() {
+  const {repo,repos,setRepoId} = useWorkspace()
+  const [params] = useSearchParams()
+  const [sample,setSample] = useState(impactSamples[0])
+  const [busy,setBusy] = useState(false)
+  const [result,setResult] = useState(params.has('sample'))
+  const timer = useRef()
+  useEffect(()=>()=>clearTimeout(timer.current),[])
+  function select(s) {
+    clearTimeout(timer.current)
+    setSample(s)
+    setBusy(false)
+    setResult(false)
+  }
+  function analyse() {
+    setBusy(true)
+    timer.current = setTimeout(()=>{setResult(true);setBusy(false)},800)
+  }
+  return <div className="page graph-page">
+    <PageTitle title="Change Impact Analysis" description="Preview a change in the shared login module. All results are mock demonstration data."/>
+    <Card className="impact-form">
+      <label>Repository<Select label="Repository" value={repo.id} options={repos.map(r=>({label:r.name,value:r.id}))} onChange={v=>{setRepoId(v);select(impactSamples[0])}}/></label>
+      <label>File<Select label="File" value={sample.file} options={[...new Set(impactSamples.map(s=>s.file))]} onChange={v=>select(impactSamples.find(s=>s.file===v))}/></label>
+      <label>Function<Select label="Function" value={sample.name} options={impactSamples.filter(s=>s.file===sample.file).map(s=>s.name)} onChange={v=>select(impactSamples.find(s=>s.name===v))}/></label>
+      <Button icon={ScanSearch} kind="primary" onClick={analyse} loading={busy}>Analyse Impact</Button>
+    </Card>
+    {busy ? <Skeleton/> : result ? <Results sample={sample}/> :
+      <Card><Empty icon={ScanSearch} title="Choose a function to explore"><p>Analyse its direct callers, affected components and related tests.</p></Empty></Card>}
+  </div>
+}

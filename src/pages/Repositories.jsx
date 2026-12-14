@@ -1,0 +1,70 @@
+import { useState, useEffect } from 'react'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import { ArrowLeft, ArrowUpRight, LayoutGrid, List, Plus, Trash2 } from 'lucide-react'
+import { useWorkspace } from '../hooks/workspace'
+import { Button, Card, Confirm, Empty, PageTitle, SearchBar, Select, Tabs, Tile } from '../components/common/UI'
+import { Language, RepoRow, RepoCard, RepoIcon, Status } from '../components/repository/Repository'
+import { metrics } from '../data/mock/repositories'
+import { navigation } from '../components/layout/navigation'
+
+function Details({ id }) {
+  const { repos, setRepoId, setImports, notify } = useWorkspace()
+  const repo = repos.find(r => r.id === id)
+  const [remove, setRemove] = useState(false)
+  const navigate = useNavigate()
+  useEffect(() => { if (repo) setRepoId(id) }, [id, !!repo, setRepoId])
+  if (!repo) return <Empty title="Repository unavailable"><Link to="/repositories" className="accent-link">All repositories</Link></Empty>
+  function removeRepo() {
+    setImports(prev => prev.filter(r => r.id !== id))
+    setRepoId(repos.find(r => r.id !== id).id)
+    notify('Demo repository removed')
+    navigate('/repositories', {replace:true})
+  }
+  return <div className="page">
+    <Link to="/repositories" className="accent-link self-start"><ArrowLeft/>All repositories</Link>
+    <Card className="p-6">
+      <div className="flex items-center gap-4 flex-wrap"><RepoIcon repo={repo}/><h1 className="break-all">{repo.name}</h1><Status status={repo.status}/></div>
+      <p className="mt-4">{repo.description}</p>
+      <div className="flex gap-4 mt-4 flex-wrap items-center">
+        {repo.languages.map(l => <Language key={l} name={l}/>)}
+        <small>Last analysed {repo.time}</small>
+      </div>
+      <div className="grid gap-3 sm:grid-cols-3 mt-6">
+        {metrics.slice(1).map(m => <div className="metric" key={m.key}><Tile icon={m.icon} color={m.color}/><div><strong>{repo[m.key].toLocaleString('en-US')}</strong><small>{m.title}</small></div></div>)}
+      </div>
+    </Card>
+    <div><h2>Explore repository</h2><p className="mt-1">Each repository uses the same sample login module for the interactive demos.</p></div>
+    <div className="repo-grid">
+      {navigation.slice(2,9).map(n => <Link className="card feature-link" key={n.path} to={n.path}><n.icon/>{n.title}<ArrowUpRight/></Link>)}
+    </div>
+    {repo.demo && <Button kind="danger" className="self-start" icon={Trash2} onClick={() => setRemove(true)}>Remove from workspace</Button>}
+    {remove && <Confirm close={() => setRemove(false)} confirm={removeRepo} title="Remove demo repository?">This removes the local entry for {repo.name}. Your original files stay untouched.</Confirm>}
+  </div>
+}
+
+export default function Repositories() {
+  const { repos } = useWorkspace()
+  const { id } = useParams()
+  const navigate = useNavigate()
+  const [view,setView] = useState('grid')
+  const [query,setQuery] = useState('')
+  const [lang,setLang] = useState('All languages')
+  const [status,setStatus] = useState('All statuses')
+  if (id) return <Details id={id}/>
+  const items = repos.filter(r => r.name.toLowerCase().includes(query.trim().toLowerCase()) &&
+    (lang === 'All languages' || r.languages.includes(lang)) && (status === 'All statuses' || r.status === status))
+  return <div className="page">
+    <PageTitle title="Repositories" description={repos.length + ' projects in your workspace'}>
+      <Button icon={Plus} kind="primary" onClick={() => navigate('/import')}>Import Repository</Button>
+    </PageTitle>
+    <div className="repo-tools">
+      <SearchBar placeholder="Search repositories…" value={query} onChange={setQuery}/>
+      <Select label="Language" options={['All languages', ...new Set(repos.flatMap(r=>r.languages))]} value={lang} onChange={setLang}/>
+      <Select label="Status" options={['All statuses','Analysed','Needs update']} value={status} onChange={setStatus}/>
+      <Tabs label="Repository view" options={[{id:'grid',label:'Grid view',icon:LayoutGrid,iconOnly:true},{id:'list',label:'List view',icon:List,iconOnly:true}]} value={view} onChange={setView}/>
+    </div>
+    {items.length ? view === 'grid' ? <div className="repo-grid">{items.map(r => <RepoCard key={r.id} repo={r}/>)}</div>
+      : <Card className="repo-list">{items.map(r => <RepoRow key={r.id} repo={r}/>)}</Card>
+      : <Card><Empty title="No matching repositories"><Button onClick={() => {setQuery(''); setLang('All languages'); setStatus('All statuses')}}>Clear filters</Button></Empty></Card>}
+  </div>
+}

@@ -1,0 +1,12 @@
+.impact-form { padding:19px; display:grid; grid-template-columns:1.15fr 1fr 1fr auto; gap:14px; align-items:end }
+.impact-form select { background:var(--bg) }
+.risk { padding:22px }
+.risk-list { display:grid; grid-template-columns:repeat(4,1fr); padding-block:20px; gap:15px; color:var(--body); font-size:13px; overflow-wrap:anywhere }
+.risk h3 { font-size:13px; margin-bottom:4px }
+.risk p { border-top:1px solid var(--line); padding-top:14px; font-size:13px }
+.impact-map { height:520px; min-height:0 }
+@media(max-width:1100px) {
+  .impact-form,.risk-list { grid-template-columns:repeat(2, minmax(0,1fr)) }
+}
+@media(max-width:1020px) { .impact-map { height:auto } }
+@media(max-width:540px) { .impact-form { grid-template-columns:1fr } }

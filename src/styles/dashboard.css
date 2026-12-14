@@ -1,0 +1,129 @@
+.dashboard { padding-top:8px; overflow:hidden }
+.welcome { display:flex; align-items:center; position:relative; min-height:clamp(226px,17.7vw,285px); padding:28px 0 16px; isolation:isolate }
+.welcome h1 { font-size:clamp(32px,3vw,50px); letter-spacing:-.052em; font-weight:680; line-height:1.16 }
+.welcome h1 span { color:var(--accent) }
+.welcome p { font-size:clamp(14px,1.07vw,17px); max-width:min(520px,53vw); color:var(--body); line-height:1.65; margin:12px 0 23px; text-wrap:pretty }
+.welcome .button { min-height:42px; padding:0 17px }
+.stack-art { position:absolute; width:min(54%,665px); right:-2.5%; top:51%; transform:translateY(-50%); pointer-events:none }
+.stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:calc(var(--gap) * .8) }
+.stat { padding:clamp(16px,1.4vw,23px); display:flex; flex-direction:column; justify-content:space-between; gap:13px; background:linear-gradient(115deg,color-mix(in srgb,var(--tone) 2%,var(--panel)),var(--panel) 75%); transition:border-color .2s }
+.stat:hover { border-color:color-mix(in srgb,var(--tone) 40%,var(--line)) }
+.stat > div { display:flex; align-items:center; gap:10px }
+.stat > div:last-child { justify-content:space-between; align-items:flex-end }
+.stat .tile { width:34px; height:34px; border-radius:9px }
+.stat .tile svg { width:18px; height:18px }
+.stat span + span { color:var(--body); font-size:clamp(12px,.95vw,15px); font-weight:500; line-height:1.25; letter-spacing:-.012em }
+.stat strong { font-size:clamp(27px,2.1vw,35px); line-height:1.2; letter-spacing:-.045em; font-weight:640 }
+.sparkline { width:43%; height:38px; overflow:visible; max-width:150px }
+.dashboard-grid { display:grid; grid-template-columns:minmax(0,1.53fr) minmax(0,1fr); gap:var(--gap) }
+.repo-list { padding:0 22px }
+.repo-row { display:flex; align-items:center; gap:14px; min-height:78px; padding-block:13px; transition:background .2s,box-shadow .2s }
+.repo-row + .repo-row { border-top:1px solid var(--subline) }
+.repo-row:hover { background:var(--raised); box-shadow:-12px 0 var(--raised),12px 0 var(--raised); border-radius:6px }
+.repo-row strong,.activity strong { font-size:14px; font-weight:560; letter-spacing:-.013em }
+.repo-meta,.language { display:inline-flex; gap:6px; align-items:center; font-size:12px; color:var(--muted); white-space:nowrap }
+.repo-meta { gap:9px; margin-top:4px }
+.repo-meta > i,.language i,.overview i { border-radius:50%; width:8px; height:8px; display:inline-block }
+.repo-meta > i { width:3px; height:3px; background:var(--faint) }
+.repo-row > small { min-width:82px; text-align:right }
+.repo-row > svg,.recent-file > svg:last-child,.quick a > svg,.feature-link svg:last-child { width:16px; color:var(--faint) }
+.activity { display:grid; padding:6px 22px }
+.activity a { display:flex; gap:13px; align-items:flex-start; position:relative; min-height:75px; padding:15px 0 10px }
+.activity .tile { position:relative; width:32px; height:32px; border-radius:50% }
+.activity .tile svg { width:17px; height:17px }
+.activity a:not(:last-child)::before { position:absolute; left:15.5px; content:''; top:52px; bottom:-10px; width:1px; background:var(--line) }
+.activity a > small { margin-top:2px; font-size:11.5px; white-space:nowrap }
+.activity div small { margin-top:4px; font-size:12.5px }
+.activity strong { font-size:13.5px; display:block; line-height:20px }
+.activity a:hover strong,.recent-file:hover,.quick a:hover,.feature-link:hover { color:var(--accent) }
+.quick .card-header { border:0; padding-bottom:14px; min-height:0 }
+.quick > div { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; padding:0 22px 22px }
+.quick a,.metric,.feature-link { display:flex; align-items:center; gap:12px; font-size:13px; font-weight:520; padding:14px; border:1px solid var(--line); border-radius:11px }
+.quick a > svg,.feature-link svg:last-child { margin-left:auto }
+.quick a:hover,.feature-link:hover { background:var(--raised) }
+.recent-file { display:flex; align-items:center; gap:12px; margin:0 22px; min-height:54px; font-size:13px }
+.recent-file small { margin-left:auto; text-align:right }
+.recent-file + .recent-file { border-top:1px solid var(--subline) }
+.overview { display:flex; flex-wrap:wrap; justify-content:space-evenly; align-items:center; gap:18px; min-height:216px; padding:22px }
+.ring { width:138px; height:138px; padding:13px; background:conic-gradient(var(--accent) var(--done),var(--orange) 0); border-radius:50% }
+.ring strong { display:flex; justify-content:center; align-items:center; flex-direction:column; height:100%; border-radius:50%; background:var(--panel); font-size:25px }
+.overview span { display:flex; align-items:center; font-size:13px; color:var(--body); gap:8px }
+.overview i { background:currentColor }
+.overview span strong { margin-left:auto; padding-left:8px }
+.repo-tools { display:flex; gap:12px; flex-wrap:wrap }
+.repo-tools .search { flex:1; min-width:180px; background:var(--panel) }
+.repo-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr)); gap:var(--gap) }
+.repo-card { padding:21px; display:flex; flex-direction:column; transition:transform .2s,border-color .2s }
+.repo-card:hover { transform:translateY(-3px); border-color:var(--faint) }
+.repo-card p { margin:7px 0 18px; font-size:13px; flex:1 }
+.repo-card footer { display:flex; align-items:center; gap:7px; border-top:1px solid var(--line); margin-top:20px; padding-top:15px; color:var(--muted); font-size:12px }
+.repo-card footer svg { width:14px }
+.feature-link { padding:22px; font-size:14px }
+.feature-link svg:first-child { color:var(--accent) }
+@media(max-width:1320px) {
+  .dashboard-grid { grid-template-columns:1.48fr 1fr }
+  .repo-row { gap:10px }
+  .repo-row > small { min-width:69px; font-size:11px }
+  .repo-list,.activity { padding-inline:17px }
+  .activity a { gap:10px }
+  .welcome p { max-width:min(455px,50vw) }
+  .quick > div { grid-template-columns:repeat(2,1fr) }
+  .dashboard { --gap:17px }
+}
+@media(min-width:961px) and (max-width:1150px), (min-width:761px) and (max-width:880px) {
+  .repo-list .badge { display:none }
+  .dashboard-grid { grid-template-columns:1.26fr 1fr }
+  .activity a > small { font-size:10px }
+  .activity strong { font-size:12px }
+  .stat { padding:14px; gap:10px }
+  .stat .tile { width:28px; height:28px }
+  .stat > div { gap:7px }
+  .stat strong { font-size:23px }
+  .welcome p { max-width:390px }
+  .stack-art { width:49% }
+  .sparkline { width:38%; height:31px }
+}
+@media(max-width:760px) {
+  .dashboard { --gap:15px; padding-top:4px }
+  .stats { grid-template-columns:repeat(2,1fr) }
+  .dashboard-grid { grid-template-columns:1fr }
+  .welcome h1 { font-size:clamp(25px,5.5vw,32px) }
+  .welcome p { max-width:63%; font-size:13.5px; margin-bottom:18px }
+  .stack-art { width:44%; right:-5%; top:58% }
+  .welcome .button { padding:0 12px }
+  .repo-tools .search { flex-basis:100% }
+  .repo-tools { gap:8px }
+  .repo-tools .select { flex:1 }
+  .repo-tools .select select { font-size:12px; padding-left:9px; padding-right:20px }
+  .repo-tools .select svg { right:5px }
+  .quick > div { padding:0 16px 16px; gap:10px }
+}
+@media(max-width:570px) {
+  .welcome { min-height:0; padding:24px 0 9px }
+  .welcome h1 { max-width:72%; font-size:clamp(27px,7.8vw,36px) }
+  .welcome p { max-width:100%; line-height:1.55; margin-top:15px }
+  .stack-art { width:61%; top:24%; right:-14% }
+  .stat { padding:13px; gap:11px }
+  .stat > div { gap:7px }
+  .stat .tile { width:28px; height:28px; border-radius:7px }
+  .stat .tile svg { width:16px; height:16px }
+  .stat span + span { font-size:11.5px }
+  .stat strong { font-size:23px }
+  .sparkline { width:37%; height:26px }
+  .repo-row .badge,.repo-row > svg { display:none }
+  .quick > div { grid-template-columns:1fr }
+  .quick a { padding:10px }
+  .overview { min-height:0; padding:16px 10px }
+  .ring { width:115px; height:115px; padding:10px }
+  .repo-row strong { font-size:13px }
+}
+@media(max-width:380px) {
+  .welcome .button { font-size:12px; padding:0 8px; gap:5px }
+  .repo-tools { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .repo-tools .search { grid-column:1/-1 }
+  .repo-tools .tabs { justify-self:start }
+  .repo-row > small { display:none }
+  .repo-card footer { font-size:11px }
+  .sparkline { width:30% }
+  .stat strong { font-size:21px }
+}

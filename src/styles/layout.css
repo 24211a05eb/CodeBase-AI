@@ -1,0 +1,78 @@
+.shell { --rail:248px }
+.sidebar { position:fixed; left:0; top:0; height:100dvh; width:var(--rail); display:flex; flex-direction:column; z-index:45; background:var(--side); border-right:1px solid var(--line); transition:width .24s, transform .24s }
+.brand { display:flex; align-items:center; flex-shrink:0; gap:10px; height:var(--top); padding:0 24px; font-size:21px; letter-spacing:-.05em; font-weight:680; white-space:nowrap; overflow:hidden }
+.brand b { color:var(--accent); font-weight:650 }
+.brand img { width:33px; height:33px }
+.sidebar nav { padding:4px 15px 18px; display:flex; flex:1; flex-direction:column; gap:5px; overflow-y:auto }
+.group-name { margin:28px 13px 8px; text-transform:uppercase; color:var(--faint); letter-spacing:.105em; font-size:10.5px; font-weight:620 }
+.group-name:first-child { margin-top:22px }
+.nav-item { position:relative; display:flex; align-items:center; padding:0 13px; height:43px; color:var(--body); gap:13px; border-radius:9px; white-space:nowrap; font-size:14px; letter-spacing:-.012em; font-weight:475; overflow:hidden }
+.nav-item svg { position:relative; width:18px; height:18px }
+.nav-text { position:relative }
+.nav-item:hover { color:var(--text); background:var(--raised) }
+.nav-item[aria-current] { color:var(--accent); font-weight:560 }
+.nav-active { position:absolute; inset:0; border-radius:9px; background:var(--active) }
+.settings-nav { margin-top:auto; padding-top:26px }
+.profile { display:flex; align-items:center; gap:11px; padding:21px 23px; border-top:1px solid var(--line); overflow:hidden; flex-shrink:0 }
+.profile:hover { background:var(--raised) }
+.profile div { flex:1; overflow:hidden }
+.profile strong,.profile small { display:block; text-overflow:ellipsis; white-space:nowrap; overflow:hidden }
+.profile strong { font-size:14px }
+.profile > svg { color:var(--muted); width:16px }
+.avatar { width:36px; height:36px; display:inline-grid; place-items:center; border-radius:50%; flex-shrink:0; color:#103429; background:linear-gradient(145deg,#aff8e6,#56c9a8); font-size:13px; font-weight:660; letter-spacing:-.02em }
+.content { margin-left:var(--rail); transition:margin .24s; min-width:0 }
+.topbar { position:sticky; top:0; z-index:32; height:var(--top); padding:0 var(--pad) 0 calc(var(--pad) - 8px); display:flex; align-items:center; gap:10px; border-bottom:1px solid var(--line); background:color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter:blur(20px) }
+.topbar .icon-button svg,.topbar .notifications .trigger svg { width:19px; height:19px }
+.crumb { font-size:15px; font-weight:560; letter-spacing:-.015em; margin-right:auto; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.divider { height:19px; width:1px; margin:0 8px; background:var(--line); flex-shrink:0 }
+.global-search { height:37px; width:clamp(225px,23vw,340px); display:flex; align-items:center; gap:10px; background:var(--panel); padding:0 10px 0 13px; border-radius:9px; border:1px solid var(--line); color:var(--muted); font-size:13px; transition:background .2s,border-color .2s }
+.global-search:hover { background:var(--raised); border-color:var(--faint) }
+.global-search svg { width:16px }
+.global-search kbd { margin-left:auto; border:1px solid var(--line); background:var(--raised); padding:1px 5px; border-radius:5px; font:500 11px/17px "Inter Variable",sans-serif }
+.topbar .dropdown:last-child .trigger { width:auto; gap:9px; margin-left:5px }
+.topbar .avatar { width:33px; height:33px; font-size:12px }
+.notifications i { width:8px; height:8px; border-radius:50%; position:absolute; background:var(--accent); right:6px; top:6px; border:1.5px solid var(--bg) }
+.notifications .popover { width:305px }
+.results { padding:0 12px 14px; overflow:auto; max-height:51vh }
+.results small { margin-left:auto; flex-shrink:0 }
+.menu, .close-menu,.scrim { display:none }
+@media(min-width:961px) {
+  .collapsed { --rail:76px }
+  .collapsed .brand span,.collapsed .nav-text,.collapsed .profile div,.collapsed .profile svg,.collapsed .group-name span { display:none }
+  .collapsed .profile,.collapsed .brand { justify-content:center; padding-inline:0 }
+  .collapsed .nav-item { justify-content:center; padding:0 }
+  .collapsed .group-name { border-top:1px solid var(--line); margin-block:13px }
+  .collapsed .group-name:first-child { border:0; margin-top:19px }
+  @media(min-height:690px) { .collapsed nav { overflow:visible } }
+}
+@media(max-width:1180px) and (min-width:961px) {
+  .shell:not(.collapsed) { --rail:226px }
+  .sidebar nav { padding-inline:10px }
+  .nav-item { font-size:13px; gap:10px }
+}
+@media(max-width:960px) {
+  .sidebar { transform:translateX(-100%); visibility:hidden }
+  .content { margin:0 }
+  .drawer-open .sidebar { transform:none; visibility:visible }
+  .menu,.close-menu { display:inline-flex }
+  .close-menu { position:absolute; right:6px; top:calc(var(--top) / 2 - 17px) }
+  .sidebar-toggle { display:none }
+  .scrim { display:block; position:fixed; inset:0; z-index:40 }
+  body:has(.drawer-open) { overflow:hidden }
+}
+@media(max-width:700px) {
+  .topbar { gap:3px }
+  .divider,.global-search span,.global-search kbd,.topbar .dropdown:last-child .trigger > svg { display:none }
+  .global-search { width:32px; flex-shrink:0; background:transparent; border:0; padding:6px }
+  .global-search svg { width:19px; color:var(--body) }
+  .crumb { margin-left:4px; font-size:14px }
+  .notifications .popover { right:-39px }
+}
+@media(max-height:760px) {
+  .group-name { margin-top:16px }
+  .group-name:first-child { margin-top:8px }
+  .sidebar nav { gap:3px; padding-bottom:10px }
+  .settings-nav { padding-top:10px }
+  .profile { padding-block:13px }
+  .nav-item { height:39px }
+}

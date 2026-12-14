@@ -1,0 +1,15 @@
+.settings-page { max-width:995px }
+.settings-page form { padding:22px; display:grid; gap:17px; grid-template-columns:1fr 1fr }
+.setting { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-inline:22px; padding-block:18px }
+.setting + .setting { border-top:1px solid var(--line) }
+.setting h3 { font-size:14px; margin-bottom:4px }
+.setting p { font-size:13px }
+.setting button[role=switch] { width:40px; height:23px; background:var(--faint); border-radius:22px; padding:3px; flex-shrink:0 }
+.setting button i { display:block; background:var(--panel); width:17px; height:17px; border-radius:50%; transition:transform .2s }
+.setting button[aria-checked=true] { background:var(--accent) }
+.setting button[aria-checked=true] i { transform:translateX(17px) }
+#preferences { scroll-margin-top:calc(var(--top) + 20px) }
+@media(max-width:600px) {
+  .settings-page form { grid-template-columns:1fr }
+  #preferences .setting:has(.tabs) { align-items:flex-start; flex-direction:column }
+}
