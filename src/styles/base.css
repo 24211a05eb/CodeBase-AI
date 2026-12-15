@@ -9,24 +9,30 @@
 :root {
   font-family: "Inter Variable", "Segoe UI", sans-serif;
   color-scheme: dark;
-  --bg: #0b0e13;
-  --side: #0f1218;
-  --panel: #12161e;
-  --raised: #191e28;
-  --hover: #1c222d;
-  --line: #262c36;
-  --subline: #212630;
-  --text: #f2f5fa;
-  --body: #b5bdcb;
-  --muted: #909aaa;
-  --faint: #788396;
-  --accent: #42e4b3;
-  --active: #11332d;
-  --blue: #6daaff;
-  --purple: #b092ff;
-  --orange: #ffab63;
-  --red: #fa8590;
-  --cyan: #59d4e9;
+  --bg: #080D1A;
+  --side: #0B1222;
+  --panel: #111B30;
+  --raised: #17243A;
+  --hover: #151F35;
+  --line: #25324A;
+  --subline: color-mix(in srgb,var(--line) 72%,transparent);
+  --text: #E2E8F0;
+  --body: #94A3B8;
+  --muted: var(--body);
+  --faint: #64748B;
+  --accent: var(--cyan);
+  --primary:#7C3AED;
+  --selected:#C4B5FD;
+  --success:#22C55E;
+  --warning:#FBBF24;
+  --frontend:#3B82F6;
+  --database:#14B8A6;
+  --active: #27204A;
+  --blue: color-mix(in srgb,var(--frontend),white 35%);
+  --purple: #A78BFA;
+  --orange: var(--selected);
+  --red: #F87171;
+  --cyan: #06B6D4;
   --radius: 15px;
   --top: 70px;
   --pad: clamp(24px, 3vw, 54px);
@@ -36,13 +42,13 @@
   color-scheme: light;
   --bg: #f5f7fa; --side:#fff; --panel:#fff; --raised:#f2f5f8; --hover:#e9eef3;
   --line:#dce2e8; --subline:#e6ebef; --text:#121c26; --body:#405066;
-  --muted:#5e6c80; --faint:#637188; --accent:#008264; --active:#daf6ed;
+  --muted:#5e6c80; --faint:#637188; --accent:#036C82; --selected:#6036be; --success:#13763a; --warning:#945000; --active:#eee8ff;
   --blue:#2867c4; --purple:#7348c7; --orange:#bb5713; --red:#c52c43; --cyan:#037892;
 }
 :root.compact { --gap: 14px; --top:60px; --pad:22px; --radius:11px }
 body { background:var(--bg); color:var(--text); margin:0; font-size:14px; -webkit-font-smoothing:antialiased; }
 * { box-sizing:border-box; scrollbar-color:var(--line) transparent; scrollbar-width:thin; }
-::selection { background:#29b99055 }
+::selection { background:color-mix(in srgb,var(--purple) 28%,transparent) }
 button, a, input, select, textarea { font:inherit; transition:color .16s, border-color .16s, background-color .16s, box-shadow .16s; }
 button, select { cursor:pointer }
 button:disabled { opacity:.48; cursor:default }
@@ -55,6 +61,11 @@ h3 { font-size:15px }
 p { color:var(--muted); line-height:1.65 }
 small { color:var(--muted); font-size:12px; display:block }
 code,pre,kbd { font-family:Consolas, "Courier New", monospace }
+.frontend { --tone:var(--frontend); color:var(--blue) }
+.backend { --tone:var(--primary); color:var(--selected) }
+.database { --tone:var(--database); color:var(--database) }
+.success { --tone:var(--success); color:var(--tone) }
+.warning { --tone:var(--warning); color:var(--tone) }
 .mint { --tone:var(--accent); color:var(--tone) }
 .blue { --tone:var(--blue); color:var(--tone) }
 .purple { --tone:var(--purple); color:var(--tone) }
@@ -69,10 +80,10 @@ code,pre,kbd { font-family:Consolas, "Courier New", monospace }
 .card-header { padding:19px 22px; border-bottom:1px solid var(--subline); min-height:63px }
 .button,.icon-button,.trigger,.tabs button, .tile,.badge,.accent-link { display:inline-flex; justify-content:center; align-items:center; flex-shrink:0 }
 .button { min-height:40px; padding:0 16px; gap:9px; border-radius:9px; font-size:13.5px; font-weight:550; letter-spacing:-.012em; border:1px solid transparent; white-space:nowrap }
-.button.primary { color:#062019; background:#46e4b2; border-color:#63edc1; box-shadow:inset 0 1px #ffffff25,0 2px 5px #0001 }
-.button.primary:hover:enabled { background:#72f0c8; box-shadow:0 3px 16px #38d7a229 }
+.button.primary { color:white; background:var(--primary); border-color:color-mix(in srgb,var(--primary),white 16%); box-shadow:inset 0 1px #ffffff25,0 2px 5px #0001 }
+.button.primary:hover:enabled { background:color-mix(in srgb,var(--primary),white 8%); box-shadow:0 4px 18px color-mix(in srgb,var(--primary) 24%, transparent) }
 .button.secondary { background:var(--raised); border-color:color-mix(in srgb,var(--line),var(--body) 14%); box-shadow:0 2px 3px #0001 }
-.button.secondary:hover:enabled { background:var(--hover); border-color:var(--faint) }
+.button.secondary:hover:enabled { background:var(--hover); border-color:var(--muted) }
 .button.danger { color:var(--red); background:color-mix(in srgb,var(--red) 13%, transparent) }
 .button.ghost { color:var(--body) }
 .button.ghost:hover:enabled, .icon-button:hover:enabled,.trigger:hover,.trigger[aria-expanded=true] { background:var(--hover); color:var(--text) }
@@ -88,7 +99,7 @@ code,pre,kbd { font-family:Consolas, "Courier New", monospace }
 .badge svg { width:13px; height:13px; stroke-width:2 }
 .field,.select select { width:100%; background:var(--bg); color:var(--text); border:1px solid var(--line); padding:0 13px; height:41px; border-radius:9px; font-size:13.5px; min-width:0 }
 .field:focus,.field:focus-within, .select select:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 10%,transparent) }
-input::placeholder, textarea::placeholder { color:var(--faint) }
+input::placeholder, textarea::placeholder { color:var(--muted) }
 label { display:grid; gap:8px; font-size:13px; color:var(--body); min-width:0; font-weight:500 }
 .search { display:flex; align-items:center; gap:10px; color:var(--muted); min-width:0 }
 .search input { flex:1; color:var(--text); min-width:0; outline:none; font-weight:400 }

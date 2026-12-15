@@ -45,7 +45,7 @@
 .recent-file small { margin-left:auto; text-align:right }
 .recent-file + .recent-file { border-top:1px solid var(--subline) }
 .overview { display:flex; flex-wrap:wrap; justify-content:space-evenly; align-items:center; gap:18px; min-height:216px; padding:22px }
-.ring { width:138px; height:138px; padding:13px; background:conic-gradient(var(--accent) var(--done),var(--orange) 0); border-radius:50% }
+.ring { width:138px; height:138px; padding:13px; background:conic-gradient(var(--success) var(--done),var(--warning) 0); border-radius:50% }
 .ring strong { display:flex; justify-content:center; align-items:center; flex-direction:column; height:100%; border-radius:50%; background:var(--panel); font-size:25px }
 .overview span { display:flex; align-items:center; font-size:13px; color:var(--body); gap:8px }
 .overview i { background:currentColor }
@@ -53,8 +53,8 @@
 .repo-tools { display:flex; gap:12px; flex-wrap:wrap }
 .repo-tools .search { flex:1; min-width:180px; background:var(--panel) }
 .repo-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr)); gap:var(--gap) }
-.repo-card { padding:21px; display:flex; flex-direction:column; transition:transform .2s,border-color .2s }
-.repo-card:hover { transform:translateY(-3px); border-color:var(--faint) }
+.repo-card { padding:21px; display:flex; flex-direction:column; transition:translate .2s,border-color .2s }
+.repo-card:hover { border-color:var(--faint) }
 .repo-card p { margin:7px 0 18px; font-size:13px; flex:1 }
 .repo-card footer { display:flex; align-items:center; gap:7px; border-top:1px solid var(--line); margin-top:20px; padding-top:15px; color:var(--muted); font-size:12px }
 .repo-card footer svg { width:14px }

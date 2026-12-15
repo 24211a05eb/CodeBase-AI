@@ -1,3 +1,4 @@
+import Spotlight from './Spotlight'
 import { Fragment, useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
@@ -47,7 +48,7 @@ function Navbar({ title, toggle, open, search }) {
   return <header className="topbar">
     <IconButton icon={PanelLeft} className="sidebar-toggle" label="Toggle sidebar" onClick={toggle}/>
     <IconButton icon={Menu} className="menu" label="Open menu" onClick={open}/>
-    <span className="divider"/><span className="crumb">{title}</span>
+    <span className="divider"/><span className="breadcrumb"><Link to="/">Workspace</Link> / </span><span className="crumb">{title}</span>
     <button className="global-search" onClick={search} aria-label="Global search"><Search/><span>Search anything...</span><kbd>Ctrl K</kbd></button>
     <span className="divider end"/>
     <IconButton icon={dark ? Sun : Moon} label={'Use ' + (dark ? 'light' : 'dark') + ' theme'} onClick={() => update({theme:dark ? 'light' : 'dark'})}/>
@@ -125,6 +126,7 @@ export default function Layout({ children }) {
     return () => window.removeEventListener('keydown', key)
   }, [])
   return <div className={'shell' + (small ? ' collapsed' : '') + (drawer ? ' drawer-open' : '')}>
+    <Spotlight/>
     {drawer && <button className="scrim" aria-label="Dismiss menu" onClick={() => setDrawer(false)}/>}
     <Sidebar small={small && !drawer} close={() => setDrawer(false)}/>
     <div className="content">

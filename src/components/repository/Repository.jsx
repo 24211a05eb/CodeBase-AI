@@ -9,7 +9,7 @@ export function Language({ name }) {
 }
 
 export function Status({ status }) {
-  return <Badge color={status === 'Analysed' ? 'mint' : 'orange'} icon={status === 'Analysed' ? CircleCheck : Clock3}>{status}</Badge>
+  return <Badge color={status === 'Analysed' ? 'success' : 'warning'} icon={status === 'Analysed' ? CircleCheck : Clock3}>{status}</Badge>
 }
 
 export function RepoIcon({ repo }) {

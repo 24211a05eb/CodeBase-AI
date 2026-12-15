@@ -8,7 +8,7 @@ export const transition = {
 }
 
 export function Button({ icon: Icon, kind = 'secondary', children, className = '', loading, ...props }) {
-  return <motion.button type="button" whileTap={{ scale: 0.97 }} {...props}
+  return <motion.button type="button" whileHover={{ y:-1 }} whileTap={{ scale: 0.97 }} {...props}
     disabled={props.disabled || loading} className={`button ${kind} ${className}`}>
     {loading ? <LoaderCircle className="spin"/> : Icon && <Icon/>}{children}
   </motion.button>
@@ -68,9 +68,9 @@ export function RepoSelect() {
 export function Tabs({ options, value, onChange, label }) {
   return <div className="tabs" role="group" aria-label={label}>
     {options.map(({ id, label: title, icon: Icon, iconOnly }) =>
-      <button type="button" key={id} title={title} aria-label={title} aria-pressed={id === value} onClick={() => onChange(id)}>
+      <motion.button whileTap={{scale:0.97}} type="button" key={id} title={title} aria-label={title} aria-pressed={id === value} onClick={() => onChange(id)}>
         {Icon && <Icon/>}{!iconOnly && title}
-      </button>)}
+      </motion.button>)}
   </div>
 }
 

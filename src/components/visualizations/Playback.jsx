@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { animate, useMotionValue } from 'motion/react'
 import { ChevronLeft, ChevronRight, Pause, Play, RotateCcw } from 'lucide-react'
 import { sequence } from '../../data/mock/graphs'
-import { Badge, Button, Card, IconButton } from '../common/UI'
+import { Badge, Button, Card, IconButton, Select } from '../common/UI'
 import { Details, Graph } from './Graph'
 
 export default function Playback({ items, lanes, label }) {
@@ -47,6 +47,7 @@ export default function Playback({ items, lanes, label }) {
         <span aria-live="polite">Step {index+1} of {items.length}</span>
         <IconButton label="Next step" icon={ChevronRight} onClick={()=>jump(index+1)} disabled={index===last}/>
       </div>
+      {!lanes && <Select label="Jump to function" options={items.map(n=>({label:n.title,value:n.id}))} value={current.id} onChange={id=>jump(items.findIndex(n=>n.id===id))}/>}
       <Badge color={index===last ? current.color : 'blue'}>{index===last ? 'Complete' : label}</Badge>
     </div>
     <div className="timeline">{items.map((n,i)=>

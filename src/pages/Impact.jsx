@@ -14,7 +14,7 @@ function Results({ sample }) {
   return <>
     <Card className="risk">
       <div className="flex gap-3 flex-wrap items-center"><h2>{sample.name}()</h2>
-        <Badge color={sample.risk==='High'?'red':'orange'}>{sample.risk} impact</Badge><small>Mock results</small>
+        <Badge color={sample.risk==='High'?'red':'warning'}>{sample.risk} impact</Badge><small>Mock results</small>
       </div>
       <div className="risk-list">
         <div><h3>Direct callers</h3>{sample.callers.map(c=>c[1]+'()').join(', ')}</div>

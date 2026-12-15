@@ -37,8 +37,8 @@ function Overview() {
     <div className="overview">
       <div className="ring" style={{'--done':(done/repos.length*100) + '%'}}><strong>{repos.length}<small>Repositories</small></strong></div>
       <div className="grid gap-4">
-        <span><i className="mint"/>Analysed <strong>{done}</strong></span>
-        <span><i className="orange"/>Needs update <strong>{repos.length - done}</strong></span>
+        <span><i className="success"/>Analysed <strong>{done}</strong></span>
+        <span><i className="warning"/>Needs update <strong>{repos.length - done}</strong></span>
       </div>
     </div>
   </Card>

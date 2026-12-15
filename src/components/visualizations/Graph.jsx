@@ -21,20 +21,22 @@ function NodeCard({ data }) {
 }
 
 function Lane({data}) {
-  return <div className={'lane '+data.color}><strong>{data.title}</strong></div>
+  return <div className={'lane '+data.color}><strong>{data.title}</strong>
+    {data.id==='api-lane' && <div className="directions"><span>Request →</span><span>← Response</span></div>}
+  </div>
 }
 
-function Traveller({path, progress}) {
+function Traveller({path, progress, color}) {
   const distance = useTransform(progress, v => (v * 100) + '%')
-  return <motion.circle r="5.5" stroke="var(--panel)" strokeWidth={2} fill="var(--accent)"
-    style={{offsetPath:'path("'+path+'")',offsetDistance:distance,filter:'drop-shadow(0 0 4px var(--accent))'}}/>
+  return <motion.circle r="5.5" stroke="var(--panel)" strokeWidth={2} fill={color}
+    style={{offsetPath:'path("'+path+'")',offsetDistance:distance,filter:'drop-shadow(0 0 3px '+color+')'}}/>
 }
 
 function Connection({id,data,markerEnd,style,...props}) {
   const [path] = getSmoothStepPath({...props, borderRadius:16})
   return <>
     <BaseEdge id={id} path={path} style={style} markerEnd={markerEnd} interactionWidth={22}/>
-    {data.progress && <Traveller path={path} progress={data.progress}/>}
+    {data.progress && <Traveller path={path} progress={data.progress} color={style.stroke}/>}
   </>
 }
 
@@ -90,9 +92,10 @@ function Canvas({ items, links, selected, choose, step, progress, playing, lanes
     const outgoing = sides[from] || (horizontal ? (a.x < b.x ? Position.Right:Position.Left) : (a.y < b.y ? Position.Bottom:Position.Top))
     const incoming = sides[to] || (horizontal ? (a.x < b.x ? Position.Left:Position.Right) : (a.y < b.y ? Position.Top:Position.Bottom))
     const active = source===selected || (!step && target===selected)
-    const color = active ? 'var(--accent)' : 'var(--faint)'
+    const returning = step && (target === 'response' || source === 'response')
+    const color = returning ? 'var(--purple)' : active || step ? 'var(--accent)' : 'var(--faint)'
     return {id:source+'-'+target,type:'connection',source,target,sourceHandle:'source'+outgoing,targetHandle:'target'+incoming,
-      animated:animate && (!step || playing) && (!selected || active), style:{stroke:color,strokeWidth:active ? 2.6:1.8,opacity:active || !selected ? 1:.57},
+      animated:animate && (!step || playing) && (!selected || active), style:{stroke:color,strokeWidth:active ? 2.6:1.8,opacity:active || !selected ? 1:.69},
       markerEnd:{type:MarkerType.ArrowClosed,color,width:16,height:16},
       data:{progress:active && animate && progress ? progress : null} }
   }),[items, links, selected, step, animate, progress, playing])
@@ -102,7 +105,7 @@ function Canvas({ items, links, selected, choose, step, progress, playing, lanes
       onPaneClick={()=>!step && choose(null)} onNodeDoubleClick={(_,n)=>n.type==='card' && choose(n.id)}
       nodesConnectable={false} deleteKeyCode={null} minZoom={0.18} maxZoom={2.2} fitView fitViewOptions={fit}
       colorMode={prefs.theme} zoomOnDoubleClick={false} elevateNodesOnSelect>
-      <Background gap={21} size={1.1} color="var(--line)"/>
+      <Background gap={19} size={1.25} color="var(--line)"/>
       <Controls showInteractive={false} fitViewOptions={fit}/>
     </ReactFlow>
     <IconButton className="enlarge" icon={expanded ? Minimize2:Maximize2} label={expanded ? 'Restore diagram':'Expand diagram'} onClick={()=>setExpanded(!expanded)}/>
@@ -123,7 +126,7 @@ export function Graph(props) {
 
 export function Details({item, items, links, choose, close, children}) {
   return <aside className="graph-details">
-    <header><h2>{item ? 'Stage details':'Diagram guide'}</h2>{close && item && <IconButton icon={X} label="Clear selection" onClick={close}/>}</header>
+    <header><h2>{item ? links ? 'Node details' : 'Stage details':'Diagram guide'}</h2>{close && item && <IconButton icon={X} label="Clear selection" onClick={close}/>}</header>
     {item ? <motion.div key={item.id} {...transition}>
       <Tile icon={item.icon} color={item.color}/>
       <h2>{item.title}</h2><Badge color={item.color}>{item.type}</Badge>

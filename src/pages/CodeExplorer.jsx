@@ -43,7 +43,7 @@ export default function CodeExplorer() {
       <section className="source-panel">
         <header><FileIcon name={file.name}/><strong className="truncate">{file.name}</strong><CopyCode code={file.code}/></header>
         <small className="path">{file.folder} / {file.name}</small>
-        <CodeBlock key={file.name} code={file.code} language={file.name.split('.').pop()} selection={symbol} onLine={n=>choose(file.name,n)}/>
+        <CodeBlock key={file.name} code={file.code} language={file.name.split('.').pop()} selection={symbol} line={line} onLine={n=>choose(file.name,n)}/>
         <footer>{line ? 'Ln ' + line : file.code.split('\n').length+' lines'}<span>{symbol?.name}</span><span>{file.name.split('.').pop().toUpperCase()}</span></footer>
       </section>
       <section className="info-panel">
@@ -56,7 +56,7 @@ export default function CodeExplorer() {
               <Braces/>{s.name}<small>L{s.start}–{s.end}</small>
             </button>
             {symbol === s && <motion.div {...transition} className="symbol-info"><p>{s.info}</p>
-              <Link className="accent-link" to={codeURL(file.name,s.start)} onClick={()=>setTab('code')}>View source · L{s.start}–{s.end}<ArrowUpRight/></Link>
+              <details open><summary>Source reference</summary><Link className="accent-link" to={codeURL(file.name,s.start)} onClick={()=>setTab('code')}>View source · L{s.start}–{s.end}<ArrowUpRight/></Link></details>
             </motion.div>}
           </div>)}
           <h3>Related files</h3>

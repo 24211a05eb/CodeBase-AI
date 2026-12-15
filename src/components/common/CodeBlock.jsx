@@ -27,19 +27,19 @@ export function CopyCode({ code }) {
   return <IconButton icon={copied ? Check : Copy} label={copied ? 'Copied' : 'Copy code'} onClick={copy}/>
 }
 
-export function CodeBlock({code, language='jsx', selection, onLine, start=1}) {
+export function CodeBlock({code, language='jsx', selection, line, onLine, start=1}) {
   const {prefs} = useWorkspace()
   const ref = useRef()
   useEffect(() => {
-    const line = ref.current?.querySelector('.highlight')
+    const line = ref.current?.querySelector('[data-active=true], .highlight')
     if (line) ref.current.scrollTop = Math.max(0,line.offsetTop - 65)
-  }, [selection,code])
-  return <Highlight code={code} language={language} theme={prefs.theme === 'dark' ? themes.vsDark : themes.github}>
+  }, [selection,code,line])
+  return <Highlight code={code} language={language} theme={prefs.theme === 'dark' ? themes.nightOwl : themes.github}>
     {({tokens,getLineProps,getTokenProps}) => <pre ref={ref} className="source" tabIndex={0}>
       {tokens.map((tokens,i) => {
         const number = start + i
         const selected = selection && number >= selection.start && number <= selection.end
-        return <div key={i} {...getLineProps({line:tokens})} className={selected ? 'highlight' : ''} onClick={() => onLine?.(number)}>
+        return <div key={i} {...getLineProps({line:tokens})} data-active={number===line} className={selected ? 'highlight' : ''} onClick={() => onLine?.(number)}>
           {prefs.lines && <span className="line-number">{number}</span>}
           {tokens.map((token,j) => <span key={j} {...getTokenProps({token})}/>)}
         </div>

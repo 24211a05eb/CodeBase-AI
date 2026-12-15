@@ -19,7 +19,7 @@
 .tree .branch svg + svg { color:var(--blue) }
 .tree svg,.explanation button svg { width:15px; height:15px }
 .tree-nested { overflow:hidden; margin-left:12px; border-left:1px solid var(--line); padding-left:10px }
-.tree button[aria-current=true],.explanation button[aria-pressed=true] { background:var(--active); color:var(--accent) }
+.tree button[aria-current=true],.explanation button[aria-pressed=true] { background:var(--active); color:var(--selected) }
 .source-panel { background:var(--bg) }
 .source-panel header,.source-panel footer { background:var(--side) }
 .source-panel footer { display:flex; padding:8px 16px; font-size:11.5px; color:var(--muted); border-top:1px solid var(--line); justify-content:space-between }
@@ -35,6 +35,11 @@ pre.source > div:before { display:inline-block; width:15px; content:"" }
 .explanation h3 { margin:22px 0 8px; font-size:14px }
 .explanation h3:first-child { margin-top:0 }
 .explanation button > :last-child { margin-left:auto; color:var(--muted) }
+pre.source > div[data-active=true] { background:color-mix(in srgb,var(--purple) 19%,var(--bg)); border-left-color:var(--purple) }
+pre.source > div[data-active=true] .line-number { color:var(--selected) }
+pre.source { font-family:"Cascadia Code",Consolas,monospace; font-variant-ligatures:none; scrollbar-gutter:stable }
+.line-number { color:var(--muted) }
+.symbol-info summary { cursor:pointer; margin-bottom:6px; color:var(--body) }
 .symbol-info { padding:12px 5px; display:grid; gap:10px; justify-items:start; font-size:12px }
 .symbol svg { color:var(--purple) }
 @media(min-width:1051px) {

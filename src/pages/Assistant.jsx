@@ -103,10 +103,10 @@ export default function Assistant() {
             <Tile icon={Sparkles}/><h1>Ask about your codebase</h1>
             <p>Explore the sample login module in <strong>{repo.name}</strong>.</p>
             <div>{questions.map(q=><button key={q} onClick={()=>send(q)}>{q}<ArrowUpRight/></button>)}</div>
-          </motion.div> : messages.map(({question,answer},i)=><div className="exchange" key={i}>
+          </motion.div> : messages.map(({question,answer},i)=><motion.div className="exchange" key={i} initial={{opacity:0,y:6}} animate={{opacity:1,y:0}}>
             <div className="question">{question}</div>
             <Response answer={answer} partial={i===messages.length-1 && stream ? answer.body.slice(0,stream.count) : null}/>
-          </div>)}
+          </motion.div>)}
           {messages.length>0 && !stream && <div className="followups">{questions.filter(q=>!messages.some(m=>m.question===q)).slice(0,2).map(q=><button key={q} onClick={()=>send(q)}>{q}</button>)}</div>}
         </div>
         <form className="composer" onSubmit={e=>{e.preventDefault();send(input)}}>
