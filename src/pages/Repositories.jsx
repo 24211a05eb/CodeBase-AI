@@ -23,11 +23,11 @@ function Details({ id }) {
   return <div className="page">
     <Link to="/repositories" className="accent-link self-start"><ArrowLeft/>All repositories</Link>
     <Card className="p-6">
-      <div className="flex items-center gap-4 flex-wrap"><RepoIcon repo={repo}/><h1 className="break-all">{repo.name}</h1><Status status={repo.status}/></div>
+      <div className="flex items-center gap-4 flex-wrap"><RepoIcon repo={repo}/><h1 className="break-all">{repo.name}</h1><Status status={repo.status} demo={repo.demo}/></div>
       <p className="mt-4">{repo.description}</p>
       <div className="flex gap-4 mt-4 flex-wrap items-center">
         {repo.languages.map(l => <Language key={l} name={l}/>)}
-        <small>Last analysed {repo.time}</small>
+        <small>{repo.demo ? 'Added' : 'Last analysed'} {repo.time}</small>
       </div>
       <div className="grid gap-3 sm:grid-cols-3 mt-6">
         {metrics.slice(1).map(m => <div className="metric" key={m.key}><Tile icon={m.icon} color={m.color}/><div><strong>{repo[m.key].toLocaleString('en-US')}</strong><small>{m.title}</small></div></div>)}
@@ -52,7 +52,7 @@ export default function Repositories() {
   const [status,setStatus] = useState('All statuses')
   if (id) return <Details id={id}/>
   const items = repos.filter(r => r.name.toLowerCase().includes(query.trim().toLowerCase()) &&
-    (lang === 'All languages' || r.languages.includes(lang)) && (status === 'All statuses' || r.status === status))
+    (lang === 'All languages' || r.languages.includes(lang)) && (status === 'All statuses' || (r.demo ? 'Demo' : r.status) === status))
   return <div className="page">
     <PageTitle title="Repositories" description={repos.length + ' projects in your workspace'}>
       <Button icon={Plus} kind="primary" onClick={() => navigate('/import')}>Import Repository</Button>
@@ -60,7 +60,7 @@ export default function Repositories() {
     <div className="repo-tools">
       <SearchBar placeholder="Search repositories…" value={query} onChange={setQuery}/>
       <Select label="Language" options={['All languages', ...new Set(repos.flatMap(r=>r.languages))]} value={lang} onChange={setLang}/>
-      <Select label="Status" options={['All statuses','Analysed','Needs update']} value={status} onChange={setStatus}/>
+      <Select label="Status" options={['All statuses','Analysed','Needs update', ...(repos.some(r=>r.demo) ? ['Demo'] : [])]} value={status} onChange={setStatus}/>
       <Tabs label="Repository view" options={[{id:'grid',label:'Grid view',icon:LayoutGrid,iconOnly:true},{id:'list',label:'List view',icon:List,iconOnly:true}]} value={view} onChange={setView}/>
     </div>
     {items.length ? view === 'grid' ? <div className="repo-grid">{items.map(r => <RepoCard key={r.id} repo={r}/>)}</div>

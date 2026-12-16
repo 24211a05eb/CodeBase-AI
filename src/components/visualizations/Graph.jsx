@@ -2,20 +2,25 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion, useTransform } from 'motion/react'
 import { ReactFlow, Background, Controls, Handle, Position, BaseEdge, getSmoothStepPath, MarkerType, useNodesState, useReactFlow, ReactFlowProvider } from '@xyflow/react'
-import { ArrowUpRight, Maximize2, Minimize2, X } from 'lucide-react'
+import { ArrowUpRight, Focus, Maximize2, Minimize2, X } from 'lucide-react'
 import '@xyflow/react/dist/style.css'
 import '../../styles/graphs.css'
 import { useWorkspace } from '../../hooks/workspace'
 import { Tile, IconButton, Badge, Select, transition } from '../common/UI'
-import { codeURL, filePath } from '../../data/mock/files'
+import { codeURL, getFile } from '../../data/mock/files'
+
+const isDependency = node => node.type === 'File' || node.type === 'Function'
 
 function NodeCard({ data }) {
   const { title, type, icon, color, active, faded, index, step } = data
-  return <div className={`graph-node ${color} ${active?'chosen':''} ${faded?'faded':''}`}>
+  return <div data-type={type} className={`graph-node ${color} ${active?'chosen':''} ${faded?'faded':''}`}>
     {Object.values(Position).flatMap(pos => ['source','target'].map(t =>
       <Handle key={t+pos} type={t} isConnectable={false} position={pos} id={t+pos}/>))}
+    {isDependency(data) && [Position.Top,Position.Bottom].flatMap(pos => ['source','target'].map(t =>
+      <Handle key={t+pos+'-offset'} type={t} isConnectable={false} position={pos} id={t+pos+'-offset'}
+        style={{left:t==='source' ? '74%' : '26%', opacity:0}}/>))}
     <Tile icon={icon} color={color}/>
-    <div><small>{type}</small><strong>{title}</strong></div>
+    <div><small>{type}</small><strong className={title.length > 17 ? 'long-name' : undefined}>{title}</strong></div>
     {step && <span className="node-index">{index+1}</span>}
   </div>
 }
@@ -43,7 +48,7 @@ function Connection({id,data,markerEnd,style,...props}) {
 const nodeTypes = { card:NodeCard, lane:Lane }
 const edgeTypes = { connection:Connection }
 const blank = []
-const fit = {padding:0.11, maxZoom:1.2, duration:0}
+const fit = {padding:0.12, maxZoom:1.2, duration:0}
 const sides = {l:Position.Left, r:Position.Right, t:Position.Top, b:Position.Bottom}
 
 function Canvas({ items, links, selected, choose, step, progress, playing, lanes=blank }) {
@@ -55,6 +60,21 @@ function Canvas({ items, links, selected, choose, step, progress, playing, lanes
 
   const layout = items.map(n=>n.id+n.x+','+n.y).join('|')
   const [expanded,setExpanded] = useState(false)
+  const [follow,setFollow] = useState(false)
+  const focusId = follow && selected
+  const view = useRef(fit)
+  function showAll() {
+    setFollow(false)
+    fitView(fit)
+  }
+  function activateNode(event) {
+    if (event.key !== 'Enter' && event.key !== ' ') return
+    const { nodeId, edgeTarget } = event.target.dataset
+    if (!nodeId && !edgeTarget) return
+    event.preventDefault()
+    event.stopPropagation()
+    choose(nodeId || edgeTarget)
+  }
   useEffect(() => {
     setNodes([])
   },[layout,setNodes])
@@ -63,17 +83,33 @@ function Canvas({ items, links, selected, choose, step, progress, playing, lanes
     setNodes(old => [
       ...lanes.map(l => ({id:l.id, type:'lane',position:{x:l.x,y:-74}, selectable:false, draggable:false, focusable:false, data:l,zIndex:-2})),
       ...items.map((n,i) => ({
-        id:n.id, type:'card', ariaLabel:n.title, selected:n.id===selected,
+        id:n.id, type:'card', ariaLabel:n.title, ariaRole:'button', selected:n.id===selected,
+        domAttributes:{'data-node-id':n.id, 'aria-pressed':n.id===selected},
         position:old.find(p=>p.id===n.id)?.position || {x:n.x,y:n.y},
         data:{ ...n, index:i, step, active:n.id===selected, faded:!step && selected && !contacts.includes(n.id) && selected!==n.id },
       })),
     ])
   },[items, links, selected, step, lanes, setNodes])
   useEffect(() => {
+    if (!selected && follow) {
+      setFollow(false)
+      fitView(fit)
+    }
+  },[selected,follow,fitView])
+  useEffect(() => {
+    // User pan or zoom should leave follow mode without resetting their viewport.
+    view.current = focusId ? {
+      ...fit, nodes:[{id:focusId}], padding:.2, maxZoom:1.35, duration:animate ? 240 : 0,
+    } : fit
+    if (!focusId) return
+    const frame = requestAnimationFrame(()=>fitView(view.current))
+    return ()=>cancelAnimationFrame(frame)
+  },[focusId,fitView,animate])
+  useEffect(() => {
     let timer
     const resize = () => {
       clearTimeout(timer)
-      timer = setTimeout(()=>fitView(fit),70)
+      timer = setTimeout(()=>fitView(view.current),60)
     }
     const observer = new ResizeObserver(resize)
     observer.observe(box.current)
@@ -88,27 +124,45 @@ function Canvas({ items, links, selected, choose, step, progress, playing, lanes
   },[expanded])
   const edges = useMemo(()=>links.map(([source,target,from,to])=>{
     const a = items.find(n=>n.id===source), b = items.find(n=>n.id===target)
-    const horizontal = a.x!==b.x
+    // Fan diagonal dependencies in from above or below instead of hiding the
+    // horizontal link behind a second arrow on the same handle.
+    const diagonal = !step && isDependency(a) && isDependency(b) && a.x!==b.x && a.y!==b.y
+    const port = diagonal ? '-offset' : ''
+    const horizontal = a.x!==b.x && !diagonal
     const outgoing = sides[from] || (horizontal ? (a.x < b.x ? Position.Right:Position.Left) : (a.y < b.y ? Position.Bottom:Position.Top))
     const incoming = sides[to] || (horizontal ? (a.x < b.x ? Position.Left:Position.Right) : (a.y < b.y ? Position.Top:Position.Bottom))
     const active = source===selected || (!step && target===selected)
     const returning = step && (target === 'response' || source === 'response')
-    const color = returning ? 'var(--purple)' : active || step ? 'var(--accent)' : 'var(--faint)'
-    return {id:source+'-'+target,type:'connection',source,target,sourceHandle:'source'+outgoing,targetHandle:'target'+incoming,
-      animated:animate && (!step || playing) && (!selected || active), style:{stroke:color,strokeWidth:active ? 2.6:1.8,opacity:active || !selected ? 1:.69},
-      markerEnd:{type:MarkerType.ArrowClosed,color,width:16,height:16},
+    const indirect = target.startsWith('indirect')
+    const color = returning ? 'var(--selected)' : indirect ? 'var(--blue)' :
+      active || step ? 'var(--accent)' : 'var(--edge)'
+    const dashed = returning || indirect
+    return {id:source+'-'+target,type:'connection',source,target,sourceHandle:'source'+outgoing+port,targetHandle:'target'+incoming+port,
+      ariaLabel:a.title+' to '+b.title, domAttributes:{'data-edge-target':target},
+      animated:animate && (!step || playing) && (!selected || active),
+      style:{stroke:color,strokeWidth:active ? 2.8 : 2,strokeDasharray:dashed ? '6 5' : step && active && playing ? '18 3' : undefined},
+      markerEnd:{type:MarkerType.ArrowClosed,color,width:15,height:15},
       data:{progress:active && animate && progress ? progress : null} }
   }),[items, links, selected, step, animate, progress, playing])
-  return <div ref={box} className={'canvas '+(expanded ? 'enlarged':'')}>
+  return <div ref={box} onKeyDownCapture={activateNode} className={'canvas '+(expanded ? 'enlarged':'')}>
     <ReactFlow nodes={nodes} edges={edges} onNodesChange={onNodesChange} nodeTypes={nodeTypes} edgeTypes={edgeTypes}
+      onMoveStart={event=>{ if (event) setFollow(false) }}
       onNodeClick={(_,n)=>n.type === 'card' && choose(n.id)} onEdgeClick={(_,e)=>choose(e.target)}
       onPaneClick={()=>!step && choose(null)} onNodeDoubleClick={(_,n)=>n.type==='card' && choose(n.id)}
       nodesConnectable={false} deleteKeyCode={null} minZoom={0.18} maxZoom={2.2} fitView fitViewOptions={fit}
       colorMode={prefs.theme} zoomOnDoubleClick={false} elevateNodesOnSelect>
       <Background gap={19} size={1.25} color="var(--line)"/>
-      <Controls showInteractive={false} fitViewOptions={fit}/>
+      <Controls showInteractive={false} fitViewOptions={fit} onFitView={showAll}
+        onZoomIn={()=>setFollow(false)} onZoomOut={()=>setFollow(false)}/>
     </ReactFlow>
-    <IconButton className="enlarge" icon={expanded ? Minimize2:Maximize2} label={expanded ? 'Restore diagram':'Expand diagram'} onClick={()=>setExpanded(!expanded)}/>
+    <div className="canvas-actions">
+      <button type="button" className="focus-node" disabled={!selected} aria-pressed={follow}
+        title={follow ? 'Show the full diagram' : 'Zoom to the selected node and follow changes'}
+        onClick={()=>follow ? showAll() : setFollow(true)}>
+        <Focus/>{follow ? 'Show all' : 'Focus'}
+      </button>
+      <IconButton className="enlarge" icon={expanded ? Minimize2:Maximize2} label={expanded ? 'Restore diagram':'Expand diagram'} onClick={()=>setExpanded(!expanded)}/>
+    </div>
   </div>
 }
 
@@ -125,7 +179,9 @@ export function Graph(props) {
 }
 
 export function Details({item, items, links, choose, close, children}) {
-  return <aside className="graph-details">
+  const details = useRef()
+  useEffect(()=>{ details.current.scrollTop = 0 },[item?.id])
+  return <aside ref={details} className="graph-details">
     <header><h2>{item ? links ? 'Node details' : 'Stage details':'Diagram guide'}</h2>{close && item && <IconButton icon={X} label="Clear selection" onClick={close}/>}</header>
     {item ? <motion.div key={item.id} {...transition}>
       <Tile icon={item.icon} color={item.color}/>
@@ -133,7 +189,7 @@ export function Details({item, items, links, choose, close, children}) {
       <p>{item.info}</p>
       {item.fields && <dl>{Object.entries(item.fields).map(([label,value]) =>
         <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
-      {item.file && <><h3>Source reference</h3><Link className="reference" to={codeURL(item.file,item.line)}>{filePath(item.file)} · L{item.line}<ArrowUpRight/></Link></>}
+      {item.file && <><h3>Source reference</h3><Link className="reference" to={codeURL(item.file,item.line)}><span>{getFile(item.file).folder}/<wbr/>{item.file} <b>L{item.line}</b></span><ArrowUpRight/></Link></>}
       {children}
       {links && <><h3>Connected nodes</h3>
         {items.filter(n=>links.some(([a,b])=>a===item.id && b===n.id || a===n.id && b===item.id)).map(n => <button className="neighbor" key={n.id} onClick={()=>choose(n.id)}><n.icon className={n.color}/>{n.title}</button>)}

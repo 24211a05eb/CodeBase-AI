@@ -3,25 +3,37 @@
 .graph-page .page-title .select { max-width: min(240px,100%) }
 .graph-workspace { display:grid; grid-template-columns:minmax(0,1fr) clamp(260px,21vw,345px); min-height:530px; height:calc(100dvh - var(--top) - 175px); overflow:hidden; border-radius:var(--radius) }
 .playback .graph-workspace { height:calc(100dvh - var(--top) - 239px) }
-.canvas { background:var(--side); position:relative; min-width:0; min-height:0; overflow:hidden }
+.canvas { --edge:color-mix(in srgb,var(--faint),var(--body) 32%); background:var(--workspace); position:relative; min-width:0; min-height:0; overflow:hidden }
 .canvas.enlarged { position:fixed; inset:0; z-index:60; height:100dvh!important; width:100vw }
 body:has(.enlarged) { overflow:hidden }
-.canvas .enlarge { position:absolute; right:14px; top:14px; background:var(--panel); border:1px solid var(--line) }
+.canvas-actions { position:absolute; right:12px; top:12px; display:flex; align-items:center; gap:6px }
+.canvas-actions > button { background:var(--panel); border:1px solid var(--line); color:var(--text); box-shadow:var(--card-shadow); height:35px; border-radius:9px }
+.focus-node { display:inline-flex; align-items:center; gap:6px; padding:0 10px; font-size:12px; font-weight:550 }
+.focus-node svg { width:16px }
+.focus-node[aria-pressed=true] { border-color:var(--purple); color:var(--selected) }
+.focus-node:enabled:hover { background:var(--raised); color:var(--selected) }
 .canvas .react-flow { --xy-background-color:transparent; --xy-controls-button-background-color:var(--panel); --xy-controls-button-background-color-hover:var(--hover); --xy-controls-button-color:var(--text); --xy-controls-button-border-color:var(--line); --xy-edge-stroke:var(--faint); --xy-attribution-background-color:transparent }
-.canvas .react-flow__controls { border-radius:10px; overflow:hidden; border:1px solid var(--line); box-shadow:0 3px 9px #0001 }
-.canvas .react-flow__controls-button { width:32px; height:32px }
+.canvas .react-flow__controls { border-radius:10px; overflow:hidden; border:1px solid var(--line); box-shadow:var(--card-shadow) }
+.canvas .react-flow__controls-button { width:35px; height:35px }
+.canvas .react-flow__controls-button:focus-visible { outline-offset:-3px }
+.canvas .react-flow__edge:focus-visible path.react-flow__edge-path { stroke:var(--selected)!important; stroke-width:4!important }
 .canvas .react-flow__attribution a { color:var(--muted) }
-.canvas .react-flow__node:focus-visible .graph-node { outline:2px solid var(--accent) }
-.graph-node { min-height:82px; width:218px; display:flex; align-items:center; gap:11px; background:var(--panel); border:1.6px solid color-mix(in srgb,var(--tone) 47%,var(--line)); border-radius:14px; padding:15px 12px; box-shadow:0 6px 16px #0001; transition:opacity .24s,background .2s,box-shadow .2s; cursor:grab }
-.directions { position:absolute; inset:180px 0 0; display:grid; justify-content:center; align-content:start; gap:186px; font:600 16px/1.5 "Inter Variable",sans-serif }
-.directions span:last-child { color:var(--purple) }
+.canvas .react-flow__node:focus-visible .graph-node { outline:3px solid var(--accent); outline-offset:5px }
+.graph-node { min-height:86px; width:222px; display:flex; align-items:center; gap:11px; background:var(--panel); border:1.6px solid color-mix(in srgb,var(--tone) 47%,var(--line)); border-radius:14px; padding:15px 12px; box-shadow:0 6px 16px #0001; transition:opacity .24s,background .2s,box-shadow .2s; cursor:grab }
+.directions { position:absolute; inset:177px 0 auto; display:grid; justify-items:center; gap:239px; font:620 15px/1.5 "Inter Variable",sans-serif }
+.directions span { color:var(--link); padding:2px 10px; background:var(--panel); border-radius:8px; border:1px solid var(--line) }
+.directions span:last-child { color:var(--selected); border-style:dashed }
 .graph-node.backend .tile,.graph-node.backend small,.backend .node-index,.lane.backend strong,.graph-details .backend { color:var(--selected) }
 .graph-node.frontend .tile,.graph-node.frontend small,.frontend .node-index,.lane.frontend strong,.graph-details .frontend { color:var(--blue) }
 .graph-node.chosen .node-index { color:white; background:var(--primary); border-color:var(--purple) }
-.graph-node.chosen::before { position:absolute; content:''; inset:-5px; border:1px solid var(--purple); border-radius:18px; pointer-events:none }
-.graph-node small { font-size:12.5px; color:var(--tone); margin-bottom:4px; font-weight:540 }
-.graph-node strong { font-size:15.5px; display:block; line-height:1.25 }
-.graph-node.faded { opacity:.68 }
+.graph-node.chosen::before { position:absolute; content:''; inset:-5px; border:2px solid var(--purple); border-radius:18px; pointer-events:none }
+.graph-node small { font-size:13px; color:var(--tone); margin-bottom:4px; font-weight:540 }
+.graph-node strong { font-size:16px; display:block; line-height:1.25; overflow-wrap:anywhere }
+.graph-node .long-name { font-size:14.5px; letter-spacing:-.015em }
+.graph-node.faded { box-shadow:none; background:color-mix(in srgb,var(--panel) 55%,var(--workspace)); border-color:var(--line) }
+.graph-node.faded strong { color:var(--ink) }
+.graph-node.faded small { color:var(--ink) }
+.graph-node.faded .tile { opacity:.82 }
 .graph-node.chosen,.graph-node:hover { background:color-mix(in srgb,var(--tone) 9%,var(--panel)); border-color:var(--tone); box-shadow:0 0 0 4px color-mix(in srgb,var(--tone) 13%,transparent),0 4px 20px #0002; opacity:1 }
 .graph-node .react-flow__handle { background:var(--tone); border:none; width:6px; height:6px; opacity:.8 }
 .node-index { position:absolute; right:-6px; top:-10px; display:grid; place-items:center; background:var(--raised); color:var(--tone); font-size:12px; border:1px solid var(--tone); width:23px; height:23px; border-radius:50% }
@@ -29,7 +41,7 @@ body:has(.enlarged) { overflow:hidden }
 .lane { width:262px; height:616px; border-radius:19px; padding:17px 24px; background:color-mix(in srgb,var(--tone) 3%,transparent); border:1px dashed color-mix(in srgb,var(--tone) 28%,transparent); pointer-events:none }
 .lane strong { color:var(--tone); font-size:15px; letter-spacing:.055em; text-transform:uppercase }
 .graph-details { background:var(--panel); border-left:1px solid var(--line); overflow-y:auto }
-.graph-details header { display:flex; justify-content:space-between; align-items:center; padding:14px 20px; height:59px; border-bottom:1px solid var(--line) }
+.graph-details header { position:sticky; top:0; background:var(--surface-soft); z-index:1; display:flex; justify-content:space-between; align-items:center; padding:14px 20px; height:59px; border-bottom:1px solid var(--line) }
 .graph-details header h2 { font-size:15px }
 .graph-details > div { padding:20px; overflow-wrap:anywhere }
 .graph-details h2 { font-size:19px }
@@ -38,11 +50,23 @@ body:has(.enlarged) { overflow:hidden }
 .graph-details p { color:var(--body); font-size:13px; margin-bottom:14px }
 .graph-details dl { display:grid; gap:10px; border-block:1px solid var(--line); padding:15px 0 }
 .graph-details dt { font-size:12px; color:var(--muted) }
-.graph-details dd { margin-top:3px; font:13px/1.5 Consolas,monospace; white-space:pre-wrap }
+.graph-details dd { margin-top:5px; padding:8px 10px; background:var(--surface-soft); border:1px solid var(--subline); border-radius:7px; font:12.5px/1.5 Consolas,monospace; white-space:pre-wrap }
+.graph-details .reference b { display:inline-block; font-weight:620; white-space:nowrap; color:var(--selected) }
+.graph-details .reference { border:1px solid var(--line) }
+[data-theme=light] .canvas {
+  --edge:var(--body);
+  & .graph-node { box-shadow:var(--card-shadow) }
+  & .graph-node small, & .graph-node:not(.chosen) .node-index, & .lane strong { color:color-mix(in srgb,var(--tone),var(--text) 35%) }
+  & .graph-node.faded small { color:var(--ink) }
+  & .graph-node.chosen { background:color-mix(in srgb,var(--tone) 7%,var(--panel)); box-shadow:var(--lift-shadow) }
+  & .lane { background:color-mix(in srgb,var(--panel) 37%,transparent); border-color:color-mix(in srgb,var(--tone) 46%,var(--line)) }
+}
+[data-theme=light] .graph-details .badge { color:color-mix(in srgb,var(--tone),var(--text) 35%) }
+.playbar .steps span { color:var(--ink) }
 .graph-details h3 { font-size:13px; margin:20px 0 9px }
 
 .neighbor { font-size:13px; color:var(--body); display:flex; align-items:center; gap:8px; width:100%; padding:8px 0 }
-.neighbor:hover { color:var(--accent) }
+.neighbor:hover { color:var(--selected); background:var(--raised); border-radius:6px }
 .playbar,.graph-tools { display:flex; align-items:center; gap:10px; padding:15px 18px; flex-wrap:wrap }
 .playbar .button { min-height:35px; font-size:13px; padding:0 12px }
 .playbar .badge { margin-left:auto }
@@ -56,7 +80,8 @@ body:has(.enlarged) { overflow:hidden }
 @media(max-width:620px) {
   .canvas .react-flow__controls { flex-direction:row; margin:7px; bottom:0 }
   .canvas .react-flow__controls-button { width:30px; height:30px }
-  .canvas .enlarge { right:7px; top:7px }
+  .canvas-actions { right:7px; top:7px }
+  .playbar > .select { display:none }
   .canvas:not(.enlarged) { height:clamp(320px,86vw,465px) }
   .mobile-node-picker { display:block; padding:10px 13px 0; border-top:1px solid var(--line) }
   .mobile-node-picker + .graph-details { border-top:none }
@@ -78,10 +103,12 @@ body:has(.enlarged) { overflow:hidden }
   .graph-page { padding-block:20px }
   .playbar { padding:12px; gap:5px }
   .playbar .badge { display:none }
-  .playbar .button { font-size:12px; gap:5px; padding:0 8px }
-  .playbar .steps { gap:0; font-size:11px; margin-left:auto }
-  .playbar .icon-button { width:25px }
+  .playbar .button { font-size:12px; gap:5px; padding:0 8px; flex-shrink:1 }
+  .playbar .steps { gap:0; font-size:11px; margin-left:auto; border-color:transparent; background:none }
+  .playbar .icon-button { width:29px; min-width:29px }
   .graph-tools .search { max-width:none }
   .graph-tools .select { flex:1 }
   .graph-tools .select select { font-size:12px }
+  .graph-tools small { flex-basis:100% }
+  .graph-page .tabs button { min-height:36px }
 }

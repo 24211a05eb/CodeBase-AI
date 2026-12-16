@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react'
+import { createContext, useContext, useState, useEffect, useLayoutEffect, useCallback, useRef } from 'react'
 import { repositories } from '../data/mock/repositories'
 
 const Workspace = createContext(null)
@@ -37,11 +37,13 @@ export function WorkspaceProvider({ children }) {
   const update = (values) => setPrefs(prev => ({ ...prev, ...values }))
   const repos = [...imports, ...repositories]
   const repo = repos.find(r => r.id === repoId) || repos[0]
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.dataset.theme = prefs.theme
+    const themeColor = document.querySelector('meta[name="theme-color"]')
+    if (themeColor) themeColor.content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()
     document.documentElement.classList.toggle('compact', prefs.compact)
     document.documentElement.classList.toggle('still', !prefs.motion)
-  }, [prefs])
+  }, [prefs.theme, prefs.compact, prefs.motion])
   return <Workspace.Provider value={{ prefs, update, repos, repo, setRepoId, imports, setImports,
     read, setRead, toast, setToast, notify, recent, setRecent, threads, setThreads }}>
     {children}

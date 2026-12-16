@@ -8,7 +8,7 @@ import '../styles/import.css'
 
 const example = 'https://github.com/vercel/next.js'
 const gitUrl = /^https:\/\/github\.com\/([a-z0-9-]+)\/([a-z0-9_.-]+)\/?$/i
-const tabs = [{id:'github',label:'GitHub URL',icon:GitBranch},{id:'zip',label:'Upload ZIP',icon:FileArchive}]
+const tabs = [{id:'github',label:'GitHub URL',icon:GitBranch},{id:'zip',label:'ZIP file',icon:FileArchive}]
 
 function ZipPicker({ file, select }) {
   const input = useRef()
@@ -63,23 +63,30 @@ export default function Import() {
     },1500)
   }
   return <div className="page import-page">
-    <PageTitle title="Import Repository" description="Add a project to your demo workspace."/>
+    <PageTitle title="Import Repository" description="Create a demo project with sample code and statistics."/>
     <Card className="import-box">
-      <form noValidate onSubmit={submit}>
+      <div className="notice" id="demo-scope">
+        <Info/><div><strong>Local demo</strong>
+          <p>{zip
+            ? 'Only the ZIP name and size are checked. The archive stays on your device. Its contents are never extracted, uploaded or analysed.'
+            : 'The URL supplies a project name. This demo checks its format without contacting GitHub, fetching code or running an analysis.'}</p>
+        </div>
+      </div>
+      <form noValidate onSubmit={submit} aria-describedby="demo-scope">
         <fieldset disabled={busy}>
           <Tabs label="Import source" options={tabs} value={zip ? 'zip' : 'github'} onChange={v=>{setError(''); setParams({tab:v},{replace:true})}}/>
-          <div><h2>{zip ? 'Upload a ZIP archive' : 'Import from GitHub'}</h2>
-            <p>{zip ? 'Select a local project archive to preview the import.' : 'Enter the HTTPS link to a GitHub repository.'}</p></div>
-          {zip ? <ZipPicker file={file} select={select}/> : <label>Repository URL
-            <input className="field" value={url} placeholder="https://github.com/owner/project" onChange={e => {setUrl(e.target.value);setError('')}}/>
+          <div><h2>{zip ? 'Choose a ZIP archive' : 'GitHub repository'}</h2>
+            <p>{zip ? 'The file name will be used for your project.' : 'Use an HTTPS repository URL or try the example below.'}</p></div>
+          {zip ? <ZipPicker file={file} select={select}/> : <div className="url-field"><label htmlFor="github-url">Repository URL</label>
+            <input id="github-url" aria-invalid={Boolean(error)} aria-describedby={error ? 'import-error' : undefined} className="field" value={url} placeholder="https://github.com/owner/project" onChange={e => {setUrl(e.target.value);setError('')}}/>
             <button type="button" className="accent-link justify-self-start" onClick={() => {setUrl(example);setError('')}}>Try {example}</button>
-          </label>}
-          {error && <p role="alert" className="red">{error}</p>}
+          </div>}
+          {error && <p role="alert" className="red" id="import-error">{error}</p>}
           {busy && <div role="progressbar" aria-label="Preparing demo" className="progress"><motion.div initial={{width:'0%'}} animate={{width:'100%'}} transition={{duration:1.45}}/></div>}
-          <Button kind="primary" icon={ArrowRight} type="submit" loading={busy}>{busy ? 'Preparing demo…' : zip ? 'Upload ZIP' : 'Import Repository'}</Button>
+          <Button kind="primary" icon={ArrowRight} type="submit" loading={busy}>{busy ? 'Preparing demo…' : 'Add demo repository'}</Button>
         </fieldset>
       </form>
-      <div className="notice"><Info/>Demo mode saves only a project name and sample data in this browser. No files are uploaded or analysed.</div>
+      <small className="demo-storage">The project name and sample data are saved in this browser. You can remove the entry from its details page.</small>
     </Card>
   </div>
 }

@@ -78,9 +78,15 @@ export function Modal({ title, close, children }) {
   const ref = useRef(null)
   useEffect(() => {
     const dialog = ref.current
+    const previous = document.activeElement
     dialog.showModal()
+    dialog.querySelector('input')?.focus()
     document.body.classList.add('modal-open')
-    return () => { dialog.close(); document.body.classList.remove('modal-open') }
+    return () => {
+      dialog.close()
+      document.body.classList.remove('modal-open')
+      if (previous?.isConnected) previous.focus({preventScroll:true})
+    }
   }, [])
   return <dialog ref={ref} aria-label={title} onCancel={close} onClick={e => e.target === ref.current && close()}>
     <motion.div {...transition} className="dialog-body">
@@ -104,13 +110,18 @@ export function Dropdown({ label, trigger, children, className = '' }) {
   useEffect(() => {
     if (!open) return
     const handle = e => {
-      if (e.key === 'Escape' || (e.type === 'pointerdown' && !ref.current.contains(e.target))) setOpen(false)
+      if (e.key === 'Escape') {
+        setOpen(false)
+        ref.current.querySelector('.trigger').focus()
+      } else if (e.type !== 'keydown' && !ref.current.contains(e.target)) setOpen(false)
     }
     document.addEventListener('keydown', handle)
     document.addEventListener('pointerdown', handle)
+    document.addEventListener('focusin', handle)
     return () => {
       document.removeEventListener('keydown', handle)
       document.removeEventListener('pointerdown', handle)
+      document.removeEventListener('focusin', handle)
     }
   }, [open])
   return <div className={'dropdown ' + className} ref={ref}>

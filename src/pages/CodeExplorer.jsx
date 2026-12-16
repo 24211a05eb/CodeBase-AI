@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams, Link } from 'react-router-dom'
-import { Braces, ChevronRight, FolderTree, PanelLeft, PanelRight, Sparkles, SquareCode, ArrowUpRight } from 'lucide-react'
+import { Braces, ChevronRight, FolderTree, PanelLeft, PanelRight, Sparkles, SquareCode, ArrowUpRight, WrapText } from 'lucide-react'
 import { motion } from 'motion/react'
 import { useWorkspace } from '../hooks/workspace'
 import { files, getFile, codeURL } from '../data/mock/files'
@@ -14,14 +14,17 @@ export default function CodeExplorer() {
   const [params,setParams] = useSearchParams()
   const [tab,setTab] = useState('code')
   const [left,setLeft] = useState(true)
+  const [wrap,setWrap] = useState(false)
   const [right,setRight] = useState(true)
   const {setRecent} = useWorkspace()
   const file = getFile(params.get('file'))
-  const line = Number(params.get('line'))
+  const requested = Number(params.get('line'))
+  const line = Number.isInteger(requested) && requested > 0 && requested <= file.code.split('\n').length ? requested : 0
   const symbol = file.symbols.findLast(s=>s.start <= line && s.end >= line)
   useEffect(() => {
     setRecent(old => [file.name,...old.filter(n=>n!==file.name)].slice(0,4))
   },[file,setRecent])
+  useEffect(() => { setTab('code') }, [file])
   function choose(name, line) {
     setParams(line ? {file:name, line} : {file:name})
     setTab('code')
@@ -41,10 +44,16 @@ export default function CodeExplorer() {
         <FileTree selected={file.name} choose={choose}/>
       </section>
       <section className="source-panel">
-        <header><FileIcon name={file.name}/><strong className="truncate">{file.name}</strong><CopyCode code={file.code}/></header>
+        <header>
+          <FileIcon name={file.name}/><strong className="truncate">{file.name}</strong>
+          <div className="ml-auto flex gap-1">
+            <IconButton label="Wrap lines" icon={WrapText} aria-pressed={wrap} onClick={()=>setWrap(!wrap)}/>
+            <CopyCode code={file.code}/>
+          </div>
+        </header>
         <small className="path">{file.folder} / {file.name}</small>
-        <CodeBlock key={file.name} code={file.code} language={file.name.split('.').pop()} selection={symbol} line={line} onLine={n=>choose(file.name,n)}/>
-        <footer>{line ? 'Ln ' + line : file.code.split('\n').length+' lines'}<span>{symbol?.name}</span><span>{file.name.split('.').pop().toUpperCase()}</span></footer>
+        <CodeBlock key={file.name} code={file.code} language={file.name.split('.').pop()} selection={symbol} line={line} wrap={wrap} onLine={n=>choose(file.name,n)}/>
+        <footer aria-live="polite">{line ? 'Ln ' + line : file.code.split('\n').length+' lines'}<span>{symbol?.name}</span><span>{file.name.split('.').pop().toUpperCase()}</span></footer>
       </section>
       <section className="info-panel">
         <header><Sparkles className="mint"/>AI explanation</header>

@@ -1,7 +1,13 @@
 .impact-form { padding:19px; display:grid; grid-template-columns:1.15fr 1fr 1fr auto; gap:14px; align-items:end }
-.impact-form select { background:var(--bg) }
+.impact-form select { background:var(--field,var(--bg)) }
+.impact-map .graph-node[data-type="Direct caller"] { border-left:5px solid var(--tone) }
+.impact-map .graph-node[data-type="Indirect impact"] { border:2px dashed var(--blue) }
+.impact-legend .badge { border:1px solid color-mix(in srgb,var(--tone) 40%,var(--line)) }
+.impact-legend .blue { border-style:dashed; border-color:var(--blue) }
+.impact-legend .orange { border-left:4px solid var(--tone) }
+.impact-legend { display:flex; gap:10px; flex-wrap:wrap }
 .risk { padding:22px }
-.risk-list { display:grid; grid-template-columns:repeat(4,1fr); padding-block:20px; gap:15px; color:var(--body); font-size:13px; overflow-wrap:anywhere }
+.risk-list { display:grid; grid-template-columns:repeat(4,1fr); padding-block:20px; gap:15px; color:var(--ink); font-size:13px; overflow-wrap:anywhere }
 .risk h3 { font-size:13px; margin-bottom:4px }
 .risk p { border-top:1px solid var(--line); padding-top:14px; font-size:13px }
 .impact-map { height:520px; min-height:0 }

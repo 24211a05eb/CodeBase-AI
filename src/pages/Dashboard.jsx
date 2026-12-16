@@ -32,13 +32,15 @@ function Activity({ all }) {
 
 function Overview() {
   const { repos } = useWorkspace()
-  const done = repos.filter(r => r.status === 'Analysed').length
+  const done = repos.filter(r => !r.demo && r.status === 'Analysed').length
+  const demos = repos.filter(r => r.demo).length
   return <Card title="Repository Analysis Overview">
     <div className="overview">
-      <div className="ring" style={{'--done':(done/repos.length*100) + '%'}}><strong>{repos.length}<small>Repositories</small></strong></div>
+      <div className="ring" style={{'--done':(done/repos.length*100) + '%','--current':((repos.length-demos)/repos.length*100)+'%'}}><strong>{repos.length}<small>Repositories</small></strong></div>
       <div className="grid gap-4">
         <span><i className="success"/>Analysed <strong>{done}</strong></span>
-        <span><i className="warning"/>Needs update <strong>{repos.length - done}</strong></span>
+        <span><i className="warning"/>Needs update <strong>{repos.length - done - demos}</strong></span>
+        {demos>0 && <span><i className="purple"/>Demo <strong>{demos}</strong></span>}
       </div>
     </div>
   </Card>

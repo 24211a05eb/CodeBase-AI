@@ -26,6 +26,7 @@ function Sparkline({ points, id, enabled }) {
     <path d={path+' V44 H0 Z'} fill={`url(#${id})`}/>
     <motion.path d={path} initial={{pathLength:enabled ? 0 : 1}} animate={{pathLength:1}} transition={{duration:.85}}
       stroke="currentColor" fill="none" strokeLinejoin="round" strokeLinecap="round" strokeWidth="2"/>
+    <circle cx="110" cy={y(points.length-1)} r="3" fill="currentColor" stroke="var(--panel)" strokeWidth="1.3"/>
   </svg>
 }
 

@@ -23,11 +23,11 @@ export default function StackArt() {
       <radialGradient id="fade"><stop offset="20%" stopColor="white"/><stop offset="100%" stopColor="white" stopOpacity="0"/></radialGradient>
       <mask id="artMask"><ellipse cx="303" cy="125" rx="290" ry="147" fill="url(#fade)"/></mask>
       <linearGradient id="surface" x1="0" y1="1" x2="1" y2="0">
-        <stop stopColor="#27204A"/><stop offset=".48" stopColor="#5736ac"/><stop offset="1" stopColor="#17243A"/>
+        <stop stopColor="var(--active)"/><stop offset=".48" stopColor="var(--plate-center, #5736ac)"/><stop offset="1" stopColor="var(--raised)"/>
       </linearGradient>
       <linearGradient id="side">
-        <stop stopColor="#7C3AED"/><stop offset=".08" stopColor="#352061"/><stop offset=".46" stopColor="#6335b0"/>
-        <stop offset=".5" stopColor="#A78BFA"/><stop offset=".54" stopColor="#482886"/><stop offset=".94" stopColor="#201a49"/><stop offset="1" stopColor="#06B6D4"/>
+        <stop stopColor="#7C3AED"/><stop offset=".08" stopColor="var(--plate-side, #352061)"/><stop offset=".46" stopColor="var(--plate-left, #6335b0)"/>
+        <stop offset=".5" stopColor="#A78BFA"/><stop offset=".54" stopColor="var(--plate-right, #482886)"/><stop offset=".94" stopColor="var(--plate-side, #201a49)"/><stop offset="1" stopColor="#06B6D4"/>
       </linearGradient>
       <linearGradient id="edge"><stop stopColor="#7C3AED"/><stop offset=".5" stopColor="#C4B5FD"/><stop offset="1" stopColor="#06B6D4"/></linearGradient>
       <filter id="soft" x="-55%" y="-80%" width="210%" height="260%"><feGaussianBlur stdDeviation="7"/></filter>
@@ -39,7 +39,7 @@ export default function StackArt() {
         <path d="M57 25 65 21 M70 18.5 78 14.5" stroke="#67e8f9" strokeWidth="2" strokeLinecap="round"/>
       </g>
       <g id="chip" stroke="#A78BFA" strokeWidth=".9" strokeLinejoin="round">
-        <path d="M0 -8 14 -1 0 6 -14 -1Z" fill="#7C3AED"/><path d="M0 6 14 -1V9L0 16 -14 9V-1L0 6V16" fill="#27204A"/>
+        <path d="M0 -8 14 -1 0 6 -14 -1Z" fill="#7C3AED"/><path d="M0 6 14 -1V9L0 16 -14 9V-1L0 6V16" fill="var(--plate-right, #27204A)"/>
       </g>
     </defs>
     <g mask="url(#artMask)">
@@ -49,13 +49,13 @@ export default function StackArt() {
     </g>
     {[[183,89],[135,158],[430,196],[452,104],[202,56],[366,212],[191,102],[358,51],[472,175],[461,66],[115,126],[246,188],[504,87]].map(([x,y],i) =>
       <g key={x+','+y} transform={`translate(${x} ${y})`}>
-        <circle r="6" fill="#06B6D4" opacity=".45" filter="url(#soft)"/><circle r={i%2 ? 2 : 2.7} fill="#67e8f9"/>
+        <circle r="6" fill="#06B6D4" opacity=".45" filter="url(#soft)"/><circle r={i%2 ? 2 : 2.7} fill="var(--trace-dot, #67e8f9)"/>
       </g>)}
     <use href="#chip" transform="translate(163 136) scale(.82)"/>
     <use href="#chip" transform="translate(423 66) scale(.8)"/>
     <use href="#chip" transform="translate(449 147) scale(.54)"/>
     <g transform="translate(308 158)">
-      <use href="#plate" transform="translate(0 9) scale(1.16)" fill="#111B30" stroke="#7C3AED" opacity=".75"/>
+      <use href="#plate" transform="translate(0 9) scale(1.16)" fill="var(--panel)" stroke="#7C3AED" opacity=".75"/>
       <use href="#plate" fill="#7C3AED" opacity=".32" filter="url(#soft)"/>
       <use href="#layer" y="-10" opacity=".84"/>
       <use href="#plate" y="-20" stroke="#06B6D4" strokeWidth="6" filter="url(#soft)"/>
@@ -63,7 +63,7 @@ export default function StackArt() {
       <motion.g animate={reduced || !prefs.motion ? {y:0} : {y:[0,-4,0]}} transition={{duration:5, repeat:Infinity, ease:'easeInOut'}}>
         <use href="#plate" y="-51" stroke="#A78BFA" strokeWidth="5" filter="url(#soft)"/>
         <use href="#layer" y="-78"/>
-        <path d="M-24 -10 -43 0 -24 10 M24 -10 43 0 24 10 M12 -18 -12 18" transform="translate(0 -78)" stroke="#E2E8F0" strokeWidth="6.6" strokeLinecap="round" strokeLinejoin="round"/>
+        <path d="M-24 -10 -43 0 -24 10 M24 -10 43 0 24 10 M12 -18 -12 18" transform="translate(0 -78)" stroke="var(--plate-code, #E2E8F0)" strokeWidth="6.6" strokeLinecap="round" strokeLinejoin="round"/>
       </motion.g>
     </g>
   </svg>

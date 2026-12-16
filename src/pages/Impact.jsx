@@ -24,7 +24,7 @@ function Results({ sample }) {
       </div>
       <p><strong>Suggested testing</strong> · {sample.advice}</p>
     </Card>
-    <div className="flex gap-4 flex-wrap">{roles.map((role,i)=><Badge key={role} color={colors[i]}>{role}</Badge>)}</div>
+    <div className="impact-legend">{roles.map((role,i)=><Badge key={role} color={colors[i]}>{role}</Badge>)}</div>
     <Card className="graph-workspace impact-map">
       <Graph items={items} links={links} selected={id} choose={setId}/>
       <Details items={items} links={links} item={items.find(n=>n.id===id)} choose={setId} close={()=>setId(null)}/>

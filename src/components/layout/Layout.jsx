@@ -1,5 +1,5 @@
 import Spotlight from './Spotlight'
-import { Fragment, useEffect, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { Bell, ChevronDown, ChevronsUpDown, FileCode2, FolderGit2, Menu, Moon,
@@ -15,9 +15,9 @@ function Avatar() {
   return <span className="avatar">{prefs.name.trim().split(/\s+/).slice(0,2).map(n => n[0]).join('').toUpperCase()}</span>
 }
 
-function Sidebar({ small, close }) {
+function Sidebar({ small, close, panel }) {
   const { prefs } = useWorkspace()
-  return <aside className="sidebar" aria-label="Sidebar">
+  return <aside className="sidebar" aria-label="Sidebar" ref={panel} id="site-sidebar">
     <Link to="/" className="brand" aria-label="CodeBase AI home" onClick={close}>
       <img src="/logo.svg" alt=""/><span>CodeBase <b>AI</b></span>
     </Link>
@@ -42,12 +42,12 @@ function Sidebar({ small, close }) {
   </aside>
 }
 
-function Navbar({ title, toggle, open, search }) {
+function Navbar({ title, toggle, open, search, menu, expanded, small }) {
   const { prefs, update, read, setRead, setRepoId } = useWorkspace()
   const dark = prefs.theme === 'dark'
   return <header className="topbar">
-    <IconButton icon={PanelLeft} className="sidebar-toggle" label="Toggle sidebar" onClick={toggle}/>
-    <IconButton icon={Menu} className="menu" label="Open menu" onClick={open}/>
+    <IconButton icon={PanelLeft} className="sidebar-toggle" aria-expanded={!small} aria-controls="site-sidebar" label="Toggle sidebar" onClick={toggle}/>
+    <IconButton icon={Menu} className="menu" ref={menu} aria-expanded={expanded} aria-controls="site-sidebar" label="Open menu" onClick={open}/>
     <span className="divider"/><span className="breadcrumb"><Link to="/">Workspace</Link> / </span><span className="crumb">{title}</span>
     <button className="global-search" onClick={search} aria-label="Global search"><Search/><span>Search anything...</span><kbd>Ctrl K</kbd></button>
     <span className="divider end"/>
@@ -107,6 +107,8 @@ export default function Layout({ children }) {
   const { pathname } = useLocation()
   const [small, setSmall] = useStored('collapsed', false)
   const [drawer, setDrawer] = useState(false)
+  const menu = useRef()
+  const panel = useRef()
   const [search, setSearch] = useState(false)
   const title = navigation.find(n => n.path === pathname)?.title || (pathname.startsWith('/repositories/') ? 'Repository Details' : 'Dashboard')
   useEffect(() => {
@@ -115,9 +117,21 @@ export default function Layout({ children }) {
     setDrawer(false)
   }, [pathname, title])
   useEffect(() => {
+    if (!drawer) return
+    panel.current.querySelector('.close-menu')?.focus()
+    const desktop = matchMedia('(min-width:961px)')
+    const reset = () => setDrawer(false)
+    desktop.addEventListener('change',reset)
+    return () => {
+      desktop.removeEventListener('change',reset)
+      menu.current?.focus({preventScroll:true})
+    }
+  },[drawer])
+  useEffect(() => {
     function key(e) {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && !document.querySelector('dialog[open]')) {
         e.preventDefault()
+        setDrawer(false)
         setSearch(true)
       }
       if (e.key === 'Escape') setDrawer(false)
@@ -127,10 +141,10 @@ export default function Layout({ children }) {
   }, [])
   return <div className={'shell' + (small ? ' collapsed' : '') + (drawer ? ' drawer-open' : '')}>
     <Spotlight/>
-    {drawer && <button className="scrim" aria-label="Dismiss menu" onClick={() => setDrawer(false)}/>}
-    <Sidebar small={small && !drawer} close={() => setDrawer(false)}/>
-    <div className="content">
-      <Navbar title={title} toggle={() => setSmall(!small)} open={() => setDrawer(true)} search={() => setSearch(true)}/>
+    {drawer && <button className="scrim" tabIndex={-1} aria-label="Dismiss menu" onClick={() => setDrawer(false)}/>}
+    <Sidebar panel={panel} small={small && !drawer} close={() => setDrawer(false)}/>
+    <div className="content" inert={drawer}>
+      <Navbar menu={menu} expanded={drawer} small={small} title={title} toggle={() => setSmall(!small)} open={() => setDrawer(true)} search={() => setSearch(true)}/>
       <main>{children}</main>
     </div>
     <AnimatePresence>{search && <GlobalSearch close={() => setSearch(false)}/>}</AnimatePresence>
