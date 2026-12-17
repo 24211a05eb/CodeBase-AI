@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigationType, useSearchParams } from 'react-router-dom'
-import { motion, useReducedMotion } from 'motion/react'
+import { motion } from 'motion/react'
 import { ArrowUp, ArrowUpRight, ChevronDown, History, MessageSquare, Plus, Sparkles, Trash2, X, KeyRound, Workflow, Waypoints, MousePointerClick, Share2, FileCode2, BookOpen, CodeXml, Route, PlayCircle } from 'lucide-react'
 import { Button, Card, Confirm, IconButton, RepoSelect, Tile, Tabs, Select } from '../components/common/UI'
 import { askGemini } from '../api/chat'
@@ -29,7 +29,7 @@ const modes = [
   {id:'developer', label:'Developer Explanation', icon:CodeXml},
 ]
 
-function Response({answer,partial,mode,showVisual}) {
+function Response({answer,mode,showVisual}) {
   const {body,refs} = answer
   const [name,start,end] = refs[0] || []
   const code = name && getFile(name).code.split('\n').slice(start-1,end).join('\n')
@@ -37,8 +37,8 @@ function Response({answer,partial,mode,showVisual}) {
     <Tile icon={Sparkles}/>
     <div className="min-w-0 flex-1">
       <strong>CodeBase AI</strong>
-      {partial === '' ? <div className="typing" aria-label="Typing"><i/><i/><i/></div> : <p>{partial ?? (mode==='simple' ? answer.simple || body : body)}</p>}
-      {partial == null && name && <>
+      <p>{mode==='simple' ? answer.simple || body : body}</p>
+      {name && <>
         {answer.walkthrough && <button className="watch-explanation" onClick={showVisual}>
           <PlayCircle/>View {walkthroughs[answer.walkthrough].length}-step walkthrough
         </button>}
@@ -80,14 +80,13 @@ export default function Assistant() {
     setParams(next)
   }
   const context = params.get('file')
-  const { threads,setThreads,repo,prefs } = useWorkspace()
+  const { threads,setThreads,repo } = useWorkspace()
   const id = Number(params.get('thread')) || null
   const mode = modes.find(m=>m.id===params.get('mode'))?.id || 'simple'
   const visual = mode==='visual'
   const [input,setInput] = useState(context ? 'Explain '+context : '')
   const [history,setHistory] = useState(false)
   const [remove,setRemove] = useState(null)
-  const [stream,setStream] = useState(null)
   const activeRequest = useRef()
   const [pending,setPending] = useState(false)
   const [failure,setFailure] = useState(null)
@@ -96,7 +95,6 @@ export default function Assistant() {
   const historyPanel = useRef()
   const follow = useRef(true)
   const field = useRef()
-  const reduced = useReducedMotion() || !prefs.motion
   const current = threads.find(t=>t.id===id && t.repo===repo.id)
   const sample = params.has('sample') ? questions[Number(params.get('sample'))] : null
   const messages = current?.messages || (sample ? [{question:sample,answer:responseFor(sample)}] : [])
@@ -136,12 +134,11 @@ export default function Assistant() {
       next.delete('step')
       next.delete('outcome')
     }
-    setStream(null)
     follow.current = true
     setParams(next)
   }
 
-  useEffect(()=>{ setStream(null);setHistory(false) },[repo.id])
+  useEffect(()=>{ setHistory(false) },[repo.id])
   useEffect(()=>{
     if (!history) return
     historyPanel.current.querySelector('button')?.focus()
@@ -166,14 +163,7 @@ export default function Assistant() {
     // Keep the question in view even when the answer is taller than the pane.
     const exchange = pane.querySelectorAll('.exchange')[selected]
     pane.scrollTop = exchange ? exchange.offsetTop - 12 : 0
-  },[stream,messages.length,id,mode,selected,visual])
-  useEffect(()=>{
-    if (!stream) return
-    const timer = setTimeout(()=>{
-      setStream(old=>old && old.count < old.length ? {...old,count:old.count+6} : null)
-    }, stream.count ? 23 : 450)
-    return ()=>clearTimeout(timer)
-  },[stream])
+  },[messages.length,id,mode,selected,visual])
 
   function saveAnswer(question,answer,index) {
     const updated = [...messages]
@@ -188,11 +178,10 @@ export default function Assistant() {
 
   async function send(question,index) {
     const q = question.trim()
-    if (!q || stream || pending) return
+    if (!q || pending) return
     if (demo) {
       const answer = responseFor(q,context)
       saveAnswer(q,answer)
-      if (!reduced && !visual) setStream({count:0,length:(mode==='simple' ? answer.simple || answer.body : answer.body).length})
       return
     }
 
@@ -222,7 +211,6 @@ export default function Assistant() {
     follow.current = true
     const lastMode = conversations.find(t=>t.id===next)?.messages.at(-1)?.answer.lastMode
     setParams(next ? {thread:next,mode:lastMode || mode} : showDemo ? {demo:1,mode} : {mode})
-    setStream(null)
     setHistory(false)
     setInput('')
     requestAnimationFrame(()=>field.current?.focus())
@@ -271,27 +259,26 @@ export default function Assistant() {
             initialStep={Number(params.get('step'))}
             onStep={step=>updateView({step})} changeScenario={outcome=>updateView({outcome})}
             question={messages[selected]?.question || (context ? 'Explain '+context : 'What happens when I click Log in?')}/>
-          : visual && demo ? <div className="chat-intro"><Tile icon={Route}/><h2>No walkthrough for this question</h2>
-            <p>This demo covers login and profile requests. Choose an example to see the code step by step.</p>
+          : visual && demo ? <div className="chat-intro"><Tile icon={Route}/><h2>Choose a sample walkthrough</h2>
+            <p>See how the sample app signs someone in or loads a profile.</p>
             <Button onClick={()=>send(questions[3])}>Explore login</Button>
             <Button onClick={()=>send(questions[2])}>Explore profile data</Button>
           </div>
-          : !messages.length ? <motion.div className="chat-intro" initial={{opacity:0,y:10}} animate={{opacity:1,y:0}}>
+          : !messages.length ? <motion.div className="chat-intro" initial={{opacity:0,y:3}} animate={{opacity:1,y:0}}>
             <Tile icon={visual ? Route : Sparkles}/><h1>{demo ? 'Ask about the sample code' : visual ? 'Explore a concept step by step' : 'Ask Gemini a question'}</h1>
             {demo ? <p>Explore the <strong>{repo.name}</strong> demo with local sample answers.</p>
-              : <p>{visual ? 'Get an illustration of how something works.' : mode==='developer' ? 'Get technical details and example code.' : 'Get a plain-language explanation.'} Gemini has no access to your repository.</p>}
+              : <p>{visual ? 'Get an illustration of how something works.' : mode==='developer' ? 'See how it works, with code examples when useful.' : 'Get a plain-language explanation.'} Gemini has no access to your repository.</p>}
             <div>{suggestions.map((q,i)=>{
               const Icon = questionIcons[i] || MessageSquare
               return <button key={q} disabled={pending} onClick={()=>send(q)}><Icon/><span>{q}</span><ArrowUpRight/></button>
             })}</div>
-          </motion.div> : messages.map(({question},i)=><motion.div className="exchange" key={id+'-'+i} initial={{opacity:0,y:6}} animate={{opacity:1,y:0}}>
+          </motion.div> : messages.map(({question},i)=><motion.div className="exchange" key={id+'-'+i} initial={{opacity:0,y:3}} animate={{opacity:1,y:0}}>
             <div className="question"><span className="sr-only">You asked </span>{question}</div>
             {answers[i].responses ? <GeminiAnswer answer={answers[i]} mode={mode} busy={pending}
               generate={()=>send(question,i)} showVisual={()=>changeView('visual',i)}/>
-            : <Response answer={i===selected ? {...answers[i],walkthrough:scenario} : answers[i]} mode={mode} showVisual={()=>changeView('visual',i)}
-              partial={i===messages.length-1 && stream ? (mode==='simple' ? answers[i].simple || answers[i].body : answers[i].body).slice(0,stream.count) : null}/>}
+            : <Response answer={i===selected ? {...answers[i],walkthrough:scenario} : answers[i]} mode={mode} showVisual={()=>changeView('visual',i)}/>}
           </motion.div>)}
-          {!visual && messages.length>0 && !stream && !pending && <div className="followups">{suggestions.filter(q=>!messages.some(m=>m.question===q)).slice(0,2).map(q=><button key={q} onClick={()=>send(q)}>{q}</button>)}</div>}
+          {!visual && messages.length>0 && !pending && <div className="followups">{suggestions.filter(q=>!messages.some(m=>m.question===q)).slice(0,2).map(q=><button key={q} onClick={()=>send(q)}>{q}</button>)}</div>}
         </div>
         {pending && <div className="chat-status" role="status">
           <div className="typing"><i/><i/><i/></div>{visual ? 'Preparing your walkthrough…' : 'Asking Gemini…'}
@@ -305,7 +292,7 @@ export default function Assistant() {
           <div><textarea rows={visual ? 1 : 2} ref={field} aria-label="Ask a question" placeholder={demo ? 'Ask about the sample code…' : 'Ask a general question…'}
             maxLength={demo ? undefined : 4000} readOnly={pending} value={input} onChange={e=>{setFailure(null);setInput(e.target.value)}}
             onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();send(input)}}}/>
-            <Button icon={ArrowUp} type="submit" aria-label="Send question" disabled={!input.trim()||!!stream||pending} kind="primary"/>
+            <Button icon={ArrowUp} type="submit" aria-label="Send question" disabled={!input.trim()||pending} kind="primary"/>
           </div>
           <small>{demo ? 'Local sample answers only' : 'Only this question goes to Gemini · No repository access'} · <button type="button"
             onClick={()=>open(null,!demo)}>{demo ? 'Ask Gemini' : 'Try sample code'}</button></small>

@@ -33,7 +33,7 @@ function Details({ id }) {
         {metrics.slice(1).map(m => <div className="metric" key={m.key}><Tile icon={m.icon} color={m.color}/><div><strong>{repo[m.key].toLocaleString('en-US')}</strong><small>{m.title}</small></div></div>)}
       </div>
     </Card>
-    <div><h2>Explore repository</h2><p className="mt-1">Each repository uses the same sample login module for the interactive demos.</p></div>
+    <div><h2>Explore repository</h2><p className="mt-1">All projects use the same sample login code. The counts above are examples.</p></div>
     <div className="repo-grid">
       {navigation.slice(2,9).map(n => <Link className="card feature-link" key={n.path} to={n.path}><n.icon/>{n.title}<ArrowUpRight/></Link>)}
     </div>

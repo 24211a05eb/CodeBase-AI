@@ -1,5 +1,11 @@
-import { createContext, useContext, useState, useEffect, useLayoutEffect, useCallback, useRef } from 'react'
+import { createContext, useContext, useState, useEffect, useLayoutEffect, useCallback, useRef, useSyncExternalStore } from 'react'
 import { repositories } from '../data/mock/repositories'
+
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+function subscribeMotion(update) {
+  reducedMotion.addEventListener('change',update)
+  return ()=>reducedMotion.removeEventListener('change',update)
+}
 
 const Workspace = createContext(null)
 export const useWorkspace = () => useContext(Workspace)
@@ -22,6 +28,8 @@ export function WorkspaceProvider({ children }) {
     name: 'Asif Khan', email: 'asif@example.com', theme: 'dark', compact: false,
     motion: true, lines: true, notifications: true,
   })
+  const reduced = useSyncExternalStore(subscribeMotion,()=>reducedMotion.matches)
+  const motionEnabled = prefs.motion && !reduced
   const [imports, setImports] = useStored('imports', [])
   const [repoId, setRepoId] = useStored('repo', repositories[0].id)
   const [read, setRead] = useStored('read', false)
@@ -42,9 +50,9 @@ export function WorkspaceProvider({ children }) {
     const themeColor = document.querySelector('meta[name="theme-color"]')
     if (themeColor) themeColor.content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()
     document.documentElement.classList.toggle('compact', prefs.compact)
-    document.documentElement.classList.toggle('still', !prefs.motion)
-  }, [prefs.theme, prefs.compact, prefs.motion])
-  return <Workspace.Provider value={{ prefs, update, repos, repo, setRepoId, imports, setImports,
+    document.documentElement.classList.toggle('still', !motionEnabled)
+  }, [prefs.theme, prefs.compact, motionEnabled])
+  return <Workspace.Provider value={{ prefs, motionEnabled, update, repos, repo, setRepoId, imports, setImports,
     read, setRead, toast, setToast, notify, recent, setRecent, threads, setThreads }}>
     {children}
   </Workspace.Provider>

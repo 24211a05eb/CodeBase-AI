@@ -38,6 +38,13 @@
 .stat .tile svg { width:18px; height:18px }
 .stat span + span { color:var(--body); font-size:clamp(12.5px,.98vw,15px); font-weight:500; line-height:1.25; letter-spacing:-.012em }
 .stat strong { font-size:clamp(27px,2.1vw,35px); line-height:1.2; letter-spacing:-.045em; font-weight:640 }
+.stat .tip-wrap { min-width:0; position:relative }
+.stat .tip-wrap > [tabindex] { cursor:help }
+.stat .tip-wrap [role=tooltip] { top:calc(100% + 8px); left:0; width:min(195px,40vw); transform:none; white-space:normal; font-size:12px; line-height:1.5; padding:9px 11px; background:var(--raised); border:1px solid var(--line); box-shadow:var(--overlay-shadow); color:var(--text) }
+.stat:last-child .tip-wrap [role=tooltip] { left:auto; right:0 }
+@media(max-width:800px) { .stat:nth-child(even) .tip-wrap [role=tooltip] { left:auto; right:0 } }
+.chart-note { margin-top:9px; font-size:12.5px; color:var(--ink); line-height:1.5 }
+.status-note { margin:0; padding:0 20px 18px }
 .sparkline { width:43%; height:38px; overflow:visible; max-width:150px }
 .dashboard-grid { display:grid; grid-template-columns:minmax(0,1.53fr) minmax(0,1fr); gap:var(--gap) }
 .repo-list { padding:0 22px }

@@ -7,7 +7,7 @@ import '../styles/settings.css'
 
 const options = [
   ['compact','Compact layout','Reduce spacing around cards and page controls.'],
-  ['motion','Interface animations','Use transitions and animated previews when allowed by your device.'],
+  ['motion','Interface animations','Use short transitions and show progress during playback. Your device’s reduced motion setting takes priority.'],
   ['lines','Line numbers','Show line numbers in the explorer and assistant snippets.'],
   ['notifications','Activity notifications','Show sample activity in the notification menu.'],
 ]
@@ -24,7 +24,7 @@ export default function Settings() {
     notify('Profile saved in this browser')
   }
   return <div className="page settings-page">
-    <PageTitle title="Settings" description="Manage your local profile and workspace preferences."/>
+    <PageTitle title="Settings" description="Choose how your workspace looks and works."/>
     <Card title="Your profile" action={<Tile icon={UserRound}/>}>
       <form onSubmit={save}>
         <label>Display name<input className="field" required maxLength={50} value={name} onChange={e=>setName(e.target.value)}/></label>
@@ -44,7 +44,7 @@ export default function Settings() {
     </Card>
     <Card title="About CodeBase AI">
       <div className="setting"><div><h3>CodeBase AI · v1.0.0</h3>
-        <p>Frontend demonstration using sample repositories, source snippets, diagrams and prepared answers. Profile, preferences, demo projects and conversations are stored in this browser.</p>
+        <p>Projects and diagrams use sample code. The assistant can send individual questions to Gemini. This browser saves your profile, settings, demo projects and chats.</p>
       </div></div>
     </Card>
   </div>

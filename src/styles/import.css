@@ -29,5 +29,6 @@
 .import-feedback.problem { border:1px solid color-mix(in srgb,var(--red) 42%,var(--line)); background:color-mix(in srgb,var(--red) 5%,var(--panel)) }
 .import-feedback.problem svg { color:var(--red) }
 .import-box input[aria-invalid=true] { border-color:var(--red) }
-.progress { background:var(--raised); height:5px; border-radius:5px; overflow:hidden }
-.progress div { height:100%; background:var(--accent) }
+
+.progress { height:4px; border-radius:4px; background:var(--accent); transform-origin:left; animation:prepare .2s ease-out }
+@keyframes prepare { from { transform:scaleX(0) } to { transform:scaleX(1) } }

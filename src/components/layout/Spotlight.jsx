@@ -6,12 +6,11 @@ const targets = '.stat,.repo-card,.dashboard-grid .card,.quick a,.feature-link,.
 
 export default function Spotlight() {
   const ref = useRef()
-  const { prefs } = useWorkspace()
+  const { motionEnabled } = useWorkspace()
   useEffect(() => {
-    if (!prefs.motion) return
+    if (!motionEnabled) return
     const light = ref.current
     const mouse = matchMedia('(hover:hover) and (pointer:fine)')
-    const reduced = matchMedia('(prefers-reduced-motion:reduce)')
     let x, y, frame, panel
     function paint() {
       frame = null
@@ -38,12 +37,9 @@ export default function Spotlight() {
       // A pending pointer frame already checks the element at the new position.
       if (frame == null) hide()
     }
-    function motionChanged() {
-      if (reduced.matches) hide()
-    }
     function move(e) {
-      if (reduced.matches) return
       if (!mouse.matches || e.pointerType !== 'mouse') return hide()
+      if (e.buttons || e.target.closest?.('.react-flow')) return hide()
       x = e.clientX
       y = e.clientY
       frame ??= requestAnimationFrame(paint)
@@ -55,7 +51,6 @@ export default function Spotlight() {
     }
     syncPointer()
     mouse.addEventListener('change',syncPointer)
-    reduced.addEventListener('change',motionChanged)
     window.addEventListener('pointercancel',hide)
     document.documentElement.addEventListener('pointerleave',hide)
     window.addEventListener('blur',hide)
@@ -63,13 +58,12 @@ export default function Spotlight() {
     return () => {
       hide()
       mouse.removeEventListener('change',syncPointer)
-      reduced.removeEventListener('change',motionChanged)
       window.removeEventListener('pointercancel',hide)
       window.removeEventListener('pointermove',move)
       document.documentElement.removeEventListener('pointerleave',hide)
       window.removeEventListener('blur',hide)
       window.removeEventListener('scroll',onScroll,true)
     }
-  },[prefs.motion])
+  },[motionEnabled])
   return <div className="ambient" aria-hidden="true"><div ref={ref}/></div>
 }

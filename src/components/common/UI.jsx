@@ -1,17 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { ChevronDown, CircleCheck, CircleAlert, Inbox, LoaderCircle, Search, X } from 'lucide-react'
+import { ChevronDown, CircleCheck, CircleAlert, Inbox, Hourglass, Search, X } from 'lucide-react'
 import { useWorkspace } from '../../hooks/workspace'
 
 export const transition = {
-  initial: { opacity: 0, y: 7 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0, y: 4 },
+  initial: { opacity: 0, y: 3 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0 },
 }
 
 export function Button({ icon: Icon, kind = 'secondary', children, className = '', loading, ...props }) {
-  return <motion.button type="button" whileHover={{ y:-1 }} whileTap={{ scale: 0.97 }} {...props}
+  return <button type="button" aria-busy={loading || undefined} {...props}
     disabled={props.disabled || loading} className={`button ${kind} ${className}`}>
-    {loading ? <LoaderCircle className="spin"/> : Icon && <Icon/>}{children}
-  </motion.button>
+    {loading ? <Hourglass/> : Icon && <Icon/>}{children}
+  </button>
 }
 
 export function IconButton({ label, icon: Icon, className = '', ...props }) {
@@ -68,9 +68,9 @@ export function RepoSelect() {
 export function Tabs({ options, value, onChange, label }) {
   return <div className="tabs" role="group" aria-label={label}>
     {options.map(({ id, label: title, icon: Icon, iconOnly }) =>
-      <motion.button whileTap={{scale:0.97}} type="button" key={id} title={title} aria-label={title} aria-pressed={id === value} onClick={() => onChange(id)}>
+      <button type="button" key={id} title={title} aria-label={title} aria-pressed={id === value} onClick={() => onChange(id)}>
         {Icon && <Icon/>}{!iconOnly && title}
-      </motion.button>)}
+      </button>)}
   </div>
 }
 

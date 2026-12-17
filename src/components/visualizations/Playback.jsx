@@ -1,17 +1,13 @@
-import { useMemo } from 'react'
-import { motion, useReducedMotion } from 'motion/react'
+import { motion } from 'motion/react'
 import { usePlayback } from '../../hooks/usePlayback'
 import { useWorkspace } from '../../hooks/workspace'
 import { ChevronLeft, ChevronRight, Pause, Play, RotateCcw } from 'lucide-react'
-import { sequence } from '../../data/mock/graphs'
 import { Badge, Button, Card, IconButton, Select } from '../common/UI'
-import { Details, Graph } from './Graph'
+import { Graph } from './Graph'
 
-export default function Playback({ items, lanes, label }) {
-  const links = useMemo(()=>sequence(items),[items])
-  const {prefs} = useWorkspace()
-  const reduced = useReducedMotion() || !prefs.motion
-  const {index,playing,jump,toggle,progress,last} = usePlayback(items.length, lanes ? 2.2 : 1.9)
+export default function Playback({ items, links, lanes, label }) {
+  const {motionEnabled} = useWorkspace()
+  const {index,playing,jump,toggle,progress,last,pause} = usePlayback(items.length, lanes ? 2.2 : 1.9)
   const current = items[index]
   const next = items[index+1]
   return <Card className="playback">
@@ -28,16 +24,18 @@ export default function Playback({ items, lanes, label }) {
     </div>
     <div className="timeline">{items.map((n,i)=>
       <button key={n.id} title={n.title} aria-label={'Go to '+n.title} aria-current={i===index} className={i<=index ? 'reached':''} onClick={()=>jump(i)}>
-        {index===i && !reduced && <motion.i style={{scaleX:progress}}/>}
+        {index===i && motionEnabled && <motion.i style={{scaleX:progress}}/>}
       </button>)}</div>
     <div className="graph-workspace">
-      <Graph items={items} links={links} selected={current.id} choose={id=>jump(items.findIndex(n=>n.id===id))} step progress={progress} playing={playing} lanes={lanes}/>
-      <Details item={current}>
+      <Graph items={items} links={links} selected={current.id} choose={id=>jump(items.findIndex(n=>n.id===id))} step progress={progress} playing={playing} lanes={lanes} pause={pause}
+        guide={lanes
+          ? 'Follow the numbers from browser to server. Solid arrows carry the request. Dashed arrows show the reply and what the browser does next.'
+          : 'Each box is a step in the sample login. Select Play to follow the arrows and see what runs next.'}>
         <h3>{next ? 'Next step' : 'End of walkthrough'}</h3>
         <button className="neighbor next-stage" onClick={()=>jump(next ? index+1 : 0)}>
           {next ? <><ChevronRight/>{next.title}</> : <><RotateCcw/>Back to the start</>}
         </button>
-      </Details>
+      </Graph>
     </div>
   </Card>
 }

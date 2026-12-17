@@ -35,7 +35,7 @@ export default function CodeExplorer() {
   }
   return <div className="page editor-page">
     <div className="editor-tools">
-      <RepoSelect/><Badge color="blue">Sample module</Badge>
+      <RepoSelect/><Badge color="blue">Sample code</Badge>
       <div className="panel-toggles">
         <IconButton label="Toggle project files" icon={PanelLeft} aria-pressed={left} onClick={()=>setLeft(!left)}/>
         <IconButton label="Toggle explanation" icon={PanelRight} aria-pressed={right} onClick={()=>setRight(!right)}/>
@@ -60,7 +60,7 @@ export default function CodeExplorer() {
         <footer aria-live="polite">{line ? 'Ln ' + line : file.code.split('\n').length+' lines'}<span>{symbol?.name}</span><span>{file.name.split('.').pop().toUpperCase()}</span></footer>
       </section>
       <section className="info-panel">
-        <header><Sparkles className="mint"/>AI explanation</header>
+        <header><Sparkles className="mint"/>Sample explanation</header>
         <motion.div className="explanation" key={file.name} {...transition}>
           <h3>File summary</h3><p>{file.summary}</p>
           <h3>Functions & classes</h3>
@@ -81,7 +81,7 @@ export default function CodeExplorer() {
           </div>)}
           <h3>Related files</h3>
           {file.related.map(name => <button key={name} onClick={()=>choose(name)}><FileIcon name={name}/>{name}<ChevronRight/></button>)}
-          <Link className="accent-link mt-6" to={'/assistant?file='+file.name}><Sparkles/>Ask about this file</Link>
+          <Link className="accent-link mt-6" to={'/assistant?file='+file.name}><Sparkles/>Ask about this sample file</Link>
         </motion.div>
       </section>
     </div>

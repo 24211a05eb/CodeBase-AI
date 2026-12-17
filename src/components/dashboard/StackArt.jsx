@@ -1,10 +1,5 @@
-import { motion, useReducedMotion } from 'motion/react'
-import { useWorkspace } from '../../hooks/workspace'
-
 // A small isometric illustration. Paths share a 2:1 grid with the circuit traces.
 export default function StackArt() {
-  const reduced = useReducedMotion()
-  const { prefs } = useWorkspace()
   const paths = [
     'M287 141 183 89 120 121 49 85', 'M289 167 222 201 135 158 72 190 12 160',
     'M309 136 202 82 202 56 142 26', 'M243 127 180 158 115 126 66 150',
@@ -58,13 +53,13 @@ export default function StackArt() {
       <use href="#plate" transform="translate(0 9) scale(1.16)" fill="var(--panel)" stroke="#7C3AED" opacity=".75"/>
       <use href="#plate" fill="#7C3AED" opacity=".32" filter="url(#soft)"/>
       <use href="#layer" y="-10" opacity=".84"/>
-      <use href="#plate" y="-20" stroke="#06B6D4" strokeWidth="6" filter="url(#soft)"/>
+      <use href="#plate" y="-20" stroke="#06B6D4" strokeWidth="4" opacity=".6" filter="url(#soft)"/>
       <use href="#layer" y="-43"/>
-      <motion.g animate={reduced || !prefs.motion ? {y:0} : {y:[0,-4,0]}} transition={{duration:5, repeat:Infinity, ease:'easeInOut'}}>
-        <use href="#plate" y="-51" stroke="#A78BFA" strokeWidth="5" filter="url(#soft)"/>
+      <g>
+        <use href="#plate" y="-51" stroke="#A78BFA" strokeWidth="3" opacity=".65" filter="url(#soft)"/>
         <use href="#layer" y="-78"/>
         <path d="M-24 -10 -43 0 -24 10 M24 -10 43 0 24 10 M12 -18 -12 18" transform="translate(0 -78)" stroke="var(--plate-code, #E2E8F0)" strokeWidth="6.6" strokeLinecap="round" strokeLinejoin="round"/>
-      </motion.g>
+      </g>
     </g>
   </svg>
 }

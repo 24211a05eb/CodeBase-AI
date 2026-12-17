@@ -34,7 +34,7 @@ function Overview() {
   const { repos } = useWorkspace()
   const done = repos.filter(r => !r.demo && r.status === 'Analysed').length
   const demos = repos.filter(r => r.demo).length
-  return <Card title="Repository Analysis Overview">
+  return <Card title="Project status">
     <div className="overview">
       <div className="ring" style={{'--done':(done/repos.length*100) + '%','--current':((repos.length-demos)/repos.length*100)+'%'}}><strong>{repos.length}<small>Repositories</small></strong></div>
       <div className="grid gap-4">
@@ -43,6 +43,7 @@ function Overview() {
         {demos>0 && <span><i className="purple"/>Demo <strong>{demos}</strong></span>}
       </div>
     </div>
+    <p className="chart-note status-note">The ring groups sample projects by status. A project marked “Needs update” has an older analysis.</p>
   </Card>
 }
 
@@ -54,7 +55,7 @@ export default function Dashboard() {
     <section className="welcome">
       <div className="relative z-1">
         <h1>Understand your codebase<span>.</span></h1>
-        <p>Explore sample repositories, trace a function call or watch a login unfold one step at a time.</p>
+        <p>Explore sample projects, follow a function call or see how a login works step by step.</p>
         <div className="flex gap-3 flex-wrap">
           <Button icon={Plus} kind="primary" onClick={() => navigate('/import')}>Import Repository</Button>
           <Button icon={Upload} onClick={() => navigate('/import?tab=zip')}>Upload ZIP</Button>

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { CircleAlert, CircleCheck } from 'lucide-react'
 import { PageTitle, Tabs } from '../components/common/UI'
 import Playback from '../components/visualizations/Playback'
-import { lanes, loginMapping } from '../data/mock/mapping'
+import { lanes, loginMapping, mappingLinks } from '../data/mock/mapping'
 
 const scenarios = [
   {id:'success',label:'Successful login',icon:CircleCheck},
@@ -11,10 +11,11 @@ const scenarios = [
 export default function Mapping() {
   const [scenario,setScenario] = useState('success')
   const items = useMemo(()=>loginMapping(scenario==='failure'),[scenario])
+  const links = useMemo(()=>mappingLinks(scenario==='failure'),[scenario])
   return <div className="page graph-page">
-    <PageTitle title="Frontend–Backend Mapping" description="Follow a simulated request and response. No live requests are sent.">
+    <PageTitle title="Frontend–Backend Mapping" description="Follow a sample login request to the server and see what the browser gets back.">
       <Tabs label="Scenario" value={scenario} onChange={setScenario} options={scenarios}/>
     </PageTitle>
-    <Playback key={scenario} items={items} lanes={lanes} label="Login demo"/>
+    <Playback key={scenario} items={items} links={links} lanes={lanes} label="Login demo"/>
   </div>
 }

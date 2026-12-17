@@ -1,6 +1,6 @@
 import Spotlight from './Spotlight'
 import { Fragment, useEffect, useRef, useState } from 'react'
-import { motion, AnimatePresence } from 'motion/react'
+import { AnimatePresence } from 'motion/react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { Bell, ChevronDown, ChevronsUpDown, FileCode2, FolderGit2, Menu, Moon,
   PanelLeft, Search, Settings, Sun, UserRound, X, ArrowUpRight } from 'lucide-react'
@@ -25,7 +25,7 @@ function Sidebar({ small, close, panel }) {
     <nav>{navigation.slice(0,-1).map(({ title, short, path, icon: Icon, group }) => {
       const item = <NavLink to={path} aria-label={title} title={title} onClick={close} className="nav-item">
         {({ isActive }) => <>
-          {isActive && <motion.span className="nav-active" layoutId="nav-active" transition={{duration:0.24}}/>}
+          {isActive && <span className="nav-active"/>}
           <Icon/><span className="nav-text">{short || title}</span>
         </>}
       </NavLink>
@@ -49,7 +49,7 @@ function Navbar({ title, toggle, open, search, menu, expanded, small }) {
     <IconButton icon={PanelLeft} className="sidebar-toggle" aria-expanded={!small} aria-controls="site-sidebar" label="Toggle sidebar" onClick={toggle}/>
     <IconButton icon={Menu} className="menu" ref={menu} aria-expanded={expanded} aria-controls="site-sidebar" label="Open menu" onClick={open}/>
     <span className="divider"/><span className="breadcrumb"><Link to="/">Workspace</Link> / </span><span className="crumb">{title}</span>
-    <button className="global-search" onClick={search} aria-label="Global search"><Search/><span>Search anything...</span><kbd>Ctrl K</kbd></button>
+    <button className="global-search" onClick={search} aria-label="Global search"><Search/><span>Find a page or file…</span><kbd>Ctrl K</kbd></button>
     <span className="divider end"/>
     <IconButton icon={dark ? Sun : Moon} label={'Use ' + (dark ? 'light' : 'dark') + ' theme'} onClick={() => update({theme:dark ? 'light' : 'dark'})}/>
     <Dropdown label="Notifications" className="notifications" trigger={<><Bell/>{!read && prefs.notifications && <i/>}</>}>
@@ -98,7 +98,7 @@ function GlobalSearch({ close }) {
       {options.map((item,i) => <button key={item.path} id={'option-'+i} className={index === i ? 'focused' : ''} onClick={() => go(item)}>
         <item.icon/><span className="truncate">{item.title}</span><small>{item.type}</small><ArrowUpRight/>
       </button>)}
-      {!options.length && <Empty title="No matches"><p>Try a file name or a page title.</p></Empty>}
+      {!options.length && <Empty title="No matches"><p>Try a project name, file name or page title.</p></Empty>}
     </div>
   </Modal>
 }

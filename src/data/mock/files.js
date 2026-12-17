@@ -7,9 +7,9 @@ const sample = (folder, name, summary, symbols, related, code) => ({
 })
 
 export const files = [
-  sample(components, 'Login.jsx', 'Renders the sign-in form, submits credentials and switches to the dashboard when authentication succeeds.', [
-    ['Login', 6, 33, 'A React component that owns the error message and passes the signed-in user to the session store.'],
-    ['handleLogin', 10, 22, 'Prevents a page reload and reads both form fields. It awaits authenticateUser, then navigates on success or sets an inline error on failure.'],
+  sample(components, 'Login.jsx', 'Shows the sign-in form and opens the dashboard after a successful login.', [
+    ['Login', 6, 33, 'This component shows login errors and saves the user after sign-in.'],
+    ['handleLogin', 10, 22, 'Reads the form without reloading the page. It waits for authenticateUser, then opens the dashboard or shows an error.'],
   ], ['api.js', 'Dashboard.jsx', 'Login.test.jsx'], `
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
@@ -46,7 +46,7 @@ export default function Login() {
 }
 `),
   sample(components,'Dashboard.jsx','Displays the current user and loads their profile after sign-in.', [
-    ['Dashboard', 5, 14, 'Reads the session and requests profile details using getUser when the component mounts.'],
+    ['Dashboard', 5, 14, 'Starts with the saved user and calls getUser when the dashboard opens.'],
   ], ['session.js', 'api.js'], `
 import { useEffect, useState } from 'react'
 import { getUser } from '../services/api'
@@ -64,7 +64,7 @@ export default function Dashboard() {
 }
 `),
   sample(components,'Profile.jsx','Displays the details returned by the user API.',[
-    ['Profile', 4, 10, 'Loads the user record on mount and displays the profile email.'],
+    ['Profile', 4, 10, 'Calls getUser when the page opens and shows the email address.'],
   ],['api.js','Dashboard.jsx'],`
 import { useEffect, useState } from 'react'
 import { getUser } from '../services/api'
@@ -77,7 +77,7 @@ export default function Profile() {
   return <p>{user?.email}</p>
 }
 `),
-  sample(services, 'api.js','Centralises the sample requests used by the login, dashboard and profile components.', [
+  sample(services, 'api.js','Contains the request helpers shared by the login form, dashboard and profile page.', [
     ['authenticateUser', 3, 10, 'Sends credentials to the login endpoint and returns a success flag with the response body.'],
     ['getUser', 12, 15, 'Reads the signed-in user profile from the user endpoint.'],
   ], ['Login.jsx','AuthController.java', 'Profile.jsx'], `
@@ -127,9 +127,9 @@ class AuthController {
     }
 }
 `),
-  sample(server + '/services','AuthService.java','Coordinates user lookup and credential verification before returning a public profile.',[
+  sample(server + '/services','AuthService.java','Looks up the account and checks the password before returning a public profile.',[
     ['AuthService', 1, 11, 'Owns the rules for authenticating a user.'],
-    ['authenticate', 5, 10, 'Looks up the account by email. A matching credential yields a public profile, otherwise the result is empty.'],
+    ['authenticate', 5, 10, 'Finds the account by email. Returns a public profile if the password matches, or an empty result if it fails.'],
   ],['AuthController.java','UserRepository.java','AuthServiceTest.java'],`
 class AuthService {
     private final UserRepository users;
@@ -143,7 +143,7 @@ class AuthService {
     }
 }
 `),
-  sample(server + '/repositories','UserRepository.java','Defines the interface for looking up a user in the sample database.',[
+  sample(server + '/repositories','UserRepository.java','Defines how the app looks up a user by email in the sample database.',[
     ['findByEmail', 2, 3, 'Returns the matching user or an empty result when no account is found.'],
   ],['AuthService.java','users.sql'],`
 interface UserRepository {

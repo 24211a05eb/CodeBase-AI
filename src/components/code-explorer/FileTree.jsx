@@ -22,7 +22,7 @@ function Branch({ name, items, selected, choose, force }) {
         <span key={i}>{i>0 && <>/<wbr/></>}{part}</span>)}</span><small>{items.length}</small>
     </button>
     <AnimatePresence initial={false}>
-      {open && <motion.div className="tree-nested" initial={{height:0,opacity:0}} animate={{height:'auto',opacity:1}} exit={{height:0,opacity:0}}>
+      {open && <motion.div className="tree-nested" initial={{opacity:0}} animate={{opacity:1}}>
         {items.map(f => <button key={f.name} onClick={()=>choose(f.name)} aria-current={f.name === selected} title={f.folder+'/'+f.name}>
           <FileIcon name={f.name}/><span className="truncate">{f.name}</span>
         </button>)}
@@ -39,6 +39,6 @@ export default function FileTree({ selected, choose }) {
     <SearchBar value={search} onChange={setSearch} placeholder="Search files…"/>
     {folders.map(path => <Branch key={path} name={path} items={matches.filter(f=>f.folder === path)}
       selected={selected} choose={choose} force={Boolean(search)}/>)}
-    {!matches.length && <Empty title="No files found"/>}
+    {!matches.length && <Empty title="No files found"><p>Try part of a file or folder name.</p></Empty>}
   </div>
 }

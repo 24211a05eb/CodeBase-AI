@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useReducedMotion, useTransform } from 'motion/react'
+import { motion, useTransform } from 'motion/react'
 import { ArrowUpRight, Braces, Check, ChevronDown, ChevronLeft, ChevronRight, CircleAlert, Database,
   Globe, LayoutDashboard, Monitor, MousePointerClick, PanelsTopLeft, Pause, Play, RotateCcw,
   Server, ShieldCheck, SquareCode } from 'lucide-react'
@@ -38,7 +38,7 @@ function Illustration({step, progress, reduced}) {
     <div className={'lesson-path'+(reverse ? ' reverse':'')}>
       <strong>{step.label}</strong>
       <motion.div className="lesson-line" style={{transformOrigin:reverse ? 'right' : 'left'}}
-        initial={reduced ? false : {scaleX:0}} animate={{scaleX:1}} transition={{duration:.32,ease:'easeOut'}}>
+        initial={reduced ? false : {scaleX:0}} animate={{scaleX:1}} transition={{duration:.18,ease:'easeOut'}}>
         {!reduced && <motion.i style={{left:position}}/>}
       </motion.div>
       <span>{reverse ? 'Response' : ({
@@ -50,8 +50,8 @@ function Illustration({step, progress, reduced}) {
 }
 
 export default function VisualExplain({steps, overview, scenario, changeScenario, question, initialStep, onStep}) {
-  const {prefs} = useWorkspace()
-  const reduced = useReducedMotion() || !prefs.motion
+  const {motionEnabled} = useWorkspace()
+  const reduced = !motionEnabled
   const start = steps.findIndex(s=>s.stepNumber===initialStep)
   const {index,playing,jump,toggle,progress,last,pause} = usePlayback(steps.length,6,Math.max(0,start))
   const step = steps[index]

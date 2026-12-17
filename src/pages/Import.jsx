@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { motion } from 'motion/react'
 import { ArrowRight, FileArchive, GitBranch, Info, CircleAlert, CircleCheck, UploadCloud, X } from 'lucide-react'
 import { Button, Card, IconButton, PageTitle, Tabs, Tile } from '../components/common/UI'
 import { useWorkspace } from '../hooks/workspace'
@@ -23,7 +22,7 @@ function ZipPicker({ file, select }) {
     onDrop={e => { e.preventDefault(); setOver(false); select(e.dataTransfer.files[0], e.dataTransfer.files.length) }}>
     <input ref={input} type="file" accept=".zip" hidden onChange={e => {select(e.target.files[0]); e.target.value=''}}/>
     <Tile icon={UploadCloud}/><h3>Drop a ZIP archive here</h3>
-    <p>Choose one non-empty .zip file from your computer.</p>
+    <p>Choose one .zip file that contains your project.</p>
     <Button onClick={() => input.current.click()}>Browse Files</Button>
   </div>
 }
@@ -54,7 +53,7 @@ export default function Import() {
     e.preventDefault()
     if (busy) return
     if (!name) return setError(zip ? 'Choose a ZIP file with a project name, such as project.zip.' :
-      url.trim() ? 'Use the HTTPS repository root, such as https://github.com/owner/project. Remove file paths and query parameters.' : 'Paste a GitHub repository URL or try the example.')
+      url.trim() ? 'Use a project link like https://github.com/owner/project. Leave out any file names or extra parameters.' : 'Paste a GitHub repository URL or try the example.')
     if (duplicate) return setError('A project with this name is already here. Open it below or choose another name.')
     setError('')
     setBusy(true)
@@ -66,7 +65,7 @@ export default function Import() {
       setRepoId(id)
       notify('Demo repository added to your workspace')
       navigate('/repositories/' + id, { replace:true })
-    },1500)
+    },220)
   }
   return <div className="page import-page">
     <PageTitle title="Import Repository" description="Create a demo project with sample code and statistics."/>
@@ -74,8 +73,8 @@ export default function Import() {
       <div className="notice" id="demo-scope">
         <Info/><div><strong>Local demo</strong>
           <p>{zip
-            ? 'Only the ZIP name and size are checked. The archive stays on your device. Its contents are never extracted, uploaded or analysed.'
-            : 'The URL supplies a project name. This demo checks its format without contacting GitHub, fetching code or running an analysis.'}</p>
+            ? 'This demo checks the file name and size. Your ZIP stays on your device and the app never opens it.'
+            : 'This demo uses the project name from the link. It checks the format locally and never contacts GitHub.'}</p>
         </div>
       </div>
       <form noValidate onSubmit={submit} aria-describedby="demo-scope">
@@ -93,7 +92,7 @@ export default function Import() {
           </div> : name && <div role="status" className="import-feedback">
             <CircleCheck/><span>{busy ? 'Preparing sample data for ' : 'Demo project name · '}<strong>{name}</strong></span>
           </div>}
-          {busy && <div role="progressbar" aria-label="Preparing demo" className="progress"><motion.div initial={{width:'0%'}} animate={{width:'100%'}} transition={{duration:1.45}}/></div>}
+          {busy && <div role="progressbar" aria-label="Preparing demo" className="progress"/>}
           <Button kind="primary" icon={ArrowRight} type="submit" loading={busy}>{busy ? 'Preparing demo…' : 'Add demo repository'}</Button>
         </fieldset>
       </form>

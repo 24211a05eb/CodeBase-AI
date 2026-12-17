@@ -12,8 +12,8 @@
 .sidebar .nav-item:not([aria-current]):hover { color:var(--text); background:var(--hover) }
 .nav-item[aria-current] { color:var(--selected); font-weight:560 }
 .nav-active::before { content:""; position:absolute; inset:9px auto 9px 0; width:3px; border-radius:0 4px 4px 0; background:var(--primary) }
-.nav-item svg { transition:color .2s,transform .2s }
-.nav-item:hover svg { transform:translateX(1px); color:var(--purple) }
+.nav-item svg { transition:color .18s }
+.nav-item:hover svg { color:var(--purple) }
 .breadcrumb { display:flex; gap:14px; color:var(--muted); font-size:13px }
 .breadcrumb a:hover { color:var(--accent) }
 @media(max-width:1150px) { .breadcrumb { display:none } }

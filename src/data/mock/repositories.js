@@ -30,8 +30,8 @@ export const activity = [
 ]
 
 export const metrics = [
-  { title:'Total Repositories', key:'total', color:'mint', icon:FolderGit2, points:[8,11,10,18,17,18,25,24,27,34,33,39] },
-  { title:'Files Analysed', key:'files', color:'blue', icon:FileCode2, points:[7,10,18,16,20,17,24,32,28,33,31,40] },
-  { title:'Functions Identified', key:'functions', color:'purple', icon:Braces, points:[9,12,10,19,17,24,26,23,31,28,36,40] },
-  { title:'Dependencies Mapped', key:'dependencies', color:'orange', icon:Share2, points:[6,12,10,19,17,23,21,28,25,32,30,39] },
+  { title:'Repositories', key:'total', color:'mint', icon:FolderGit2, points:[8,11,10,18,17,18,25,24,27,34,33,39] },
+  { title:'Files analysed', key:'files', color:'blue', icon:FileCode2, points:[7,10,18,16,20,17,24,32,28,33,31,40] },
+  { title:'Functions', key:'functions', color:'purple', icon:Braces, points:[9,12,10,19,17,24,26,23,31,28,36,40] },
+  { title:'Dependencies', key:'dependencies', color:'orange', icon:Share2, points:[6,12,10,19,17,23,21,28,25,32,30,39] },
 ]

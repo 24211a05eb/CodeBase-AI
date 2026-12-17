@@ -1,36 +1,33 @@
 .shell {
   isolation:isolate;
-  --ambient-cyan:color-mix(in srgb,var(--cyan) 10%,transparent);
-  --ambient-violet:color-mix(in srgb,var(--primary) 14%,transparent);
-  --card-cyan:color-mix(in srgb,var(--accent) 10%,transparent);
-  --card-violet:color-mix(in srgb,var(--primary) 5%,transparent);
+  --ambient-cyan:color-mix(in srgb,var(--cyan) 5%,transparent);
+  --ambient-violet:color-mix(in srgb,var(--primary) 7%,transparent);
+  --card-cyan:color-mix(in srgb,var(--accent) 5%,transparent);
+  --card-violet:color-mix(in srgb,var(--primary) 3%,transparent);
 }
 [data-theme=light] .shell {
-  --ambient-cyan:color-mix(in srgb,var(--cyan) 5%,transparent);
-  --ambient-violet:color-mix(in srgb,var(--purple) 10%,transparent);
-  --card-cyan:color-mix(in srgb,var(--purple) 8%,transparent);
-  --card-violet:color-mix(in srgb,var(--cyan) 3%,transparent);
+  --ambient-cyan:color-mix(in srgb,var(--cyan) 3%,transparent);
+  --ambient-violet:color-mix(in srgb,var(--purple) 5%,transparent);
+  --card-cyan:color-mix(in srgb,var(--purple) 4%,transparent);
+  --card-violet:color-mix(in srgb,var(--cyan) 2%,transparent);
 }
 .ambient { position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden }
 .ambient > div {
   position:absolute; width:900px; height:760px; top:-380px; left:-450px;
   background:radial-gradient(ellipse at 45% 49%,var(--ambient-cyan),transparent 59%),
              radial-gradient(ellipse at 56% 54%,var(--ambient-violet),transparent 60%);
-  opacity:0; transition:opacity .38s,transform .13s ease-out;
+  opacity:0; transition:opacity .2s ease-out;
 }
 :is(.stat,.repo-card,.dashboard-grid .card,.quick a,.feature-link,.graph-details,.explanation,.risk,.settings-page .card,.import-box,.chat-intro button) {
   position:relative; isolation:isolate;
-  transition:translate .2s,box-shadow .2s,border-color .2s,background-color .2s;
+  transition:box-shadow .18s,border-color .2s,background-color .2s;
   &::before {
     content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
-    z-index:-1; opacity:0; transition:opacity .25s;
+    z-index:-1; opacity:0; transition:opacity .18s;
     background:radial-gradient(280px circle at var(--mx) var(--my),var(--card-cyan),var(--card-violet) 50%,transparent);
   }
   &[data-lit]::before { opacity:1 }
-  &[data-lit] { border-color:color-mix(in srgb,var(--purple) 42%,var(--line)); box-shadow:var(--lift-shadow) }
-}
-@media(hover:hover) and (prefers-reduced-motion:no-preference) {
-  :root:not(.still) :is(.repo-card,.dashboard-grid .card,.quick a,.feature-link,.risk,.chat-intro button):hover { translate:0 -2px }
+  &[data-lit] { border-color:color-mix(in srgb,var(--purple) 28%,var(--line)); box-shadow:var(--card-shadow) }
 }
 @media(prefers-reduced-motion:reduce),(hover:none),(pointer:coarse) { .ambient { display:none } }
 .dashboard .welcome::before { content:""; position:absolute; inset:-10% -6%; pointer-events:none; background:radial-gradient(ellipse at 76% 50%,color-mix(in srgb,var(--primary) 12%,transparent),transparent 47%) }

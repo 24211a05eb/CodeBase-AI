@@ -123,7 +123,7 @@ code,pre,kbd { font-family:Consolas, "Courier New", monospace }
 .button,.icon-button,.trigger,.tabs button, .tile,.badge,.accent-link { display:inline-flex; justify-content:center; align-items:center; flex-shrink:0 }
 .button { min-height:40px; padding:0 16px; gap:9px; border-radius:9px; font-size:13.5px; font-weight:550; letter-spacing:-.012em; border:1px solid transparent; white-space:nowrap }
 .button.primary { color:white; background:var(--primary); border-color:color-mix(in srgb,var(--primary),white 16%); box-shadow:inset 0 1px #ffffff25,0 2px 5px #0001 }
-.button.primary:hover:enabled { background:color-mix(in srgb,var(--primary),white 8%); box-shadow:0 4px 18px color-mix(in srgb,var(--primary) 24%, transparent) }
+.button.primary:hover:enabled { background:color-mix(in srgb,var(--primary),white 8%); box-shadow:0 2px 7px color-mix(in srgb,var(--primary) 18%, transparent) }
 .button.secondary { background:var(--raised); border-color:color-mix(in srgb,var(--line),var(--body) 14%); box-shadow:0 2px 3px #0001 }
 .button.secondary:hover:enabled { background:var(--hover); border-color:var(--muted) }
 .button.danger { color:var(--red); background:color-mix(in srgb,var(--red) 13%, transparent) }
@@ -191,10 +191,9 @@ dialog::backdrop,.scrim { background:#030611aa; backdrop-filter:blur(5px) }
 .tip-wrap { position:relative; display:block }
 .tip-wrap [role=tooltip] { position:absolute; z-index:80; top:50%; left:calc(100% + 8px); transform:translateY(-50%); padding:6px 10px; border-radius:6px; font-size:12px; white-space:nowrap; background:var(--hover); color:var(--text); opacity:0; pointer-events:none; transition:opacity .15s }
 .tip-wrap:is(:hover,:focus-within) [role=tooltip] { opacity:1 }
-.spin { animation:spin .9s linear infinite }
-.skeleton { border-radius:var(--radius); background:linear-gradient(100deg,var(--panel) 20%,var(--hover) 50%,var(--panel) 80%); background-size:200% 100%; animation:shimmer 1.4s infinite }
-@keyframes spin { to { transform:rotate(360deg) } }
-@keyframes shimmer { to { background-position:-200% 0 } }
+.page-entry { animation:page-enter .19s ease-out }
+@keyframes page-enter { from { opacity:0; transform:translateY(4px) } to { opacity:1; transform:none } }
+.skeleton { border-radius:var(--radius); background:var(--panel); border:1px solid var(--subline) }
 @media(max-width:760px) {
   :root,:root.compact { --top:58px; --pad:16px; --gap:16px; --radius:13px }
   .page { padding-top:23px; padding-bottom:32px }
