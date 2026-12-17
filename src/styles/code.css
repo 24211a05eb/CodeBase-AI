@@ -23,8 +23,18 @@
 .tree .branch { font-size:12px; letter-spacing:-.01em; font-weight:540; color:var(--text); gap:6px }
 .tree .branch svg:first-child { transition:transform .18s; width:13px }
 .tree .branch svg + svg { color:var(--blue) }
+.tree .branch small { margin-left:auto; color:var(--ink); font-size:11px }
+.tree .branch > span > span:not(:last-child) { color:var(--ink); font-weight:430 }
+.tree .branch > span > span:last-child { font-weight:630 }
+.tree .branch[aria-disabled=true] { cursor:default }
+.tree-nested button[aria-current=true] svg { color:var(--selected) }
+.path b { color:var(--selected); font-weight:590 }
+.symbol-links { width:100%; display:grid; gap:6px }
+.symbol-links .reference { width:100%; padding:7px 9px; background:var(--panel); border:1px solid var(--line); border-radius:7px }
+.symbol-links small { color:var(--ink); font-size:11px; margin-top:2px }
+.symbol-links .reference:hover { border-color:var(--purple) }
 .tree svg,.explanation button svg { width:15px; height:15px }
-.tree-nested { overflow:hidden; margin-left:12px; border-left:1px solid var(--line); padding-left:7px }
+.tree-nested { overflow:hidden; margin-left:12px; border-left:1px solid var(--line); padding-left:9px; margin-bottom:6px }
 .tree button[aria-current=true],.explanation button[aria-pressed=true] { background:var(--active); color:var(--selected) }
 .source-panel { background:var(--source) }
 .source-panel header,.source-panel footer { background:var(--side) }
@@ -43,19 +53,21 @@ pre.source.wrap > div { width:100%; white-space:pre-wrap; overflow-wrap:anywhere
 .line-text { padding-left:14px; min-width:0 }
 .line-number { width:39px; flex-shrink:0; position:sticky; left:0; background:var(--source); padding:2px 9px 0 0; font-size:12px; text-align:right; color:var(--ink); user-select:none; border-right:1px solid var(--line) }
 .source-panel .line-number { cursor:pointer }
+.source-panel .highlight .line-number { background:color-mix(in srgb,var(--source),var(--accent) 7%) }
+.source-panel [data-active=true] .line-number { font-weight:700; background:var(--active) }
 .source-panel .line-number:hover { color:var(--selected) }
 .explanation { padding:18px }
 .explanation p { font-size:13px; color:var(--body) }
 .explanation h3 { margin:22px 0 8px; font-size:14px }
 .explanation h3:first-child { margin-top:0 }
 .explanation button > :last-child { margin-left:auto; color:var(--muted) }
-pre.source > div[data-active=true] { background:color-mix(in srgb,var(--purple) 12%,var(--source)); border-left-color:var(--purple) }
+pre.source > div[data-active=true] { background:color-mix(in srgb,var(--purple) 14%,var(--source)); border-left-color:var(--purple) }
 pre.source > div[data-active=true] .line-number { color:var(--selected) }
 [data-theme=light] pre.source { --ink:color-mix(in srgb,var(--text),var(--body) 42%) }
 .symbol-info summary { cursor:pointer; margin-bottom:6px; color:var(--ink); font-weight:550 }
 .symbol-info details { border-top:1px solid var(--line); width:100%; padding-top:9px }
 .symbol-info a { white-space:normal; text-align:left; font-size:12px }
-.symbol-info { padding:12px 5px; display:grid; gap:10px; justify-items:start; font-size:12px }
+.symbol-info { margin-top:4px; border:1px solid var(--line); padding:12px 5px; display:grid; gap:10px; justify-items:start; font-size:12px }
 .symbol svg { color:var(--purple) }
 @media(min-width:1051px) {
   .editor.no-tree { grid-template-columns:minmax(0,1fr) clamp(260px,21vw,360px) }

@@ -48,33 +48,33 @@
 }
 :root[data-theme=light] {
   color-scheme: light;
-  /* Aurora Mist */
-  --bg: #F3F2FA;
-  --side: #ECEAF5;
-  --panel: #FFFFFF;
-  --raised: #F8F7FC;
-  --hover: #E9E6F4;
-  --line: #DDD9EA;
-  --text: #20243A;
-  --body: #667085;
-  --muted: #667085;
-  --faint: #8A8FA3;
+  /* Soft Lavender */
+  --bg: #F9F7FF;
+  --side: #F1EDFF;
+  --panel: #F6F3FF;
+  --raised: #ECE6FF;
+  --hover: #E5DCFF;
+  --line: #DED6F2;
+  --text: #24213A;
+  --body: #625D78;
+  --muted: #68617F;
+  --faint: #918BA7;
   --accent: #087E9B;
-  --primary: #6941C6;
+  --primary: #7651D6;
   --selected: #6941C6;
   --purple: #8064D6;
   --cyan: #087E9B;
   --success: #16845B;
   --warning: #945000;
   --red: #C43D55;
-  --active: #EAE4FA;
+  --active: #E5DCFF;
   --blue: #315FC0;
   --orange: #A55524;
   --database: #08756E;
   /* Tinted work areas and stronger inks for small text on coloured surfaces. */
-  --surface-soft:var(--raised);
-  --workspace:color-mix(in srgb,var(--bg),var(--blue) 3%);
-  --source:color-mix(in srgb,var(--panel),var(--workspace) 32%);
+  --surface-soft:color-mix(in srgb,var(--raised) 65%,var(--panel));
+  --workspace:color-mix(in srgb,var(--side),var(--blue) 2%);
+  --source:color-mix(in srgb,var(--bg),white 25%);
   --ink:color-mix(in srgb,var(--body),var(--text) 24%);
   --link:color-mix(in srgb,var(--accent),var(--text) 18%);
   --card-shadow:0 1px 2px #26205206, 0 6px 18px -8px #38296a20;
@@ -157,17 +157,18 @@ label { display:grid; gap:8px; font-size:13px; color:var(--body); min-width:0; f
 .reference:hover { text-decoration:underline }
 .reference svg { width:15px }
 [data-theme=light] {
-  --field:var(--raised);
+  --field:var(--bg);
   & .tabs button[aria-pressed=false]:not(:hover), & .page > div > h2 + p { color:var(--ink) }
   & :where(.graph-tools small,label,.feature-link small,.editor header small,.chat-shell aside .icon-button) { color:var(--ink) }
-  & .badge { color:color-mix(in srgb,var(--tone),var(--text) 29%); background:color-mix(in srgb,var(--tone) 9%,var(--panel)) }
+  & .badge { color:color-mix(in srgb,var(--tone),var(--text) 35%); background:color-mix(in srgb,var(--tone) 9%,var(--panel)) }
   & .button.danger { color:color-mix(in srgb,var(--red),var(--text) 25%) }
   & .sidebar .nav-item:not([aria-current]):not(:hover), & .group-name, & .profile small, & .welcome p, & .page-title p { color:var(--ink) }
   & .button.primary { box-shadow:inset 0 1px #ffffff25,0 3px 7px -2px color-mix(in srgb,var(--primary) 40%,transparent) }
   & .button.secondary { background:var(--panel); box-shadow:var(--card-shadow) }
-  & .tabs { background:var(--hover) }
-  & .tabs button:hover { color:var(--primary) }
-  & .tabs button[aria-pressed=true] { background:var(--panel); box-shadow:0 1px 4px #38296a24 }
+  & .tabs { background:var(--raised) }
+  & .button.primary:enabled:hover { background:var(--selected) }
+  & .tabs button:hover { color:var(--selected) }
+  & .tabs button[aria-pressed=true] { background:var(--bg); box-shadow:0 1px 4px #38296a24 }
   & .card-header { border-radius:var(--radius) var(--radius) 0 0; background:var(--surface-soft) }
   & .popover > div { margin-bottom:4px; border-radius:9px; background:var(--raised) }
   & .popover small { color:var(--ink) }

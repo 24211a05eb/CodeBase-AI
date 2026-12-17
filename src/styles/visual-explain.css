@@ -1,0 +1,94 @@
+.visual-messages { gap:10px; padding:18px clamp(12px,2vw,30px); scrollbar-gutter:stable }
+.visual-lesson, .visual-messages > .select { width:min(100%,800px); margin-inline:auto }
+.visual-messages > .select { flex:none }
+.visual-messages > .select select { height:34px; font-size:13px }
+.lesson-heading,.lesson-toolbar,.lesson-stepper,.lesson-source > strong,.lesson-source summary { display:flex; align-items:center; gap:10px }
+.lesson-heading { justify-content:space-between; flex-wrap:wrap; margin-bottom:14px }
+.lesson-heading > div:first-child { flex:1 1 255px; min-width:0; overflow-wrap:anywhere }
+.lesson-heading small { color:var(--link); font-size:11px; letter-spacing:.075em; text-transform:uppercase; font-weight:640; margin-bottom:3px }
+.lesson-heading h2 { font-size:18px; letter-spacing:-.03em; line-height:1.3 }
+.lesson-heading .select select { height:34px; background:var(--surface-soft); font-size:12px }
+.lesson-card { border:1px solid var(--line); border-radius:14px; background:var(--panel); box-shadow:var(--card-shadow); overflow:clip; --inset:clamp(14px,2vw,24px) }
+.lesson-toolbar { padding:10px var(--inset) 6px; gap:5px; position:sticky; top:-1px; z-index:2; background:var(--panel) }
+.lesson-toolbar .button { min-width:84px }
+.lesson-toolbar .icon-button { border-radius:50% }
+.lesson-stepper { margin-left:auto; gap:6px; color:var(--ink); font-size:13px; font-weight:550; font-variant-numeric:tabular-nums }
+.lesson-stepper button { border:1px solid var(--line); background:var(--surface-soft) }
+.lesson-track { display:flex; padding:2px var(--inset) 9px }
+.lesson-track button { flex:1; display:flex; align-items:center; min-height:38px; border-radius:6px; font-size:12px; font-weight:590; color:var(--ink) }
+.lesson-track button:last-child { flex:none }
+.lesson-track span { display:grid; place-items:center; width:25px; height:25px; border:1px solid var(--line); border-radius:50%; background:var(--surface-soft) }
+.lesson-track span svg { width:15px }
+.lesson-track i { flex:1; height:2px; background:var(--line); margin:0 4px }
+.lesson-track .passed i,.lesson-track i b { display:block; width:100%; height:2px; background:var(--accent); transform-origin:left }
+.lesson-track .passed span { background:color-mix(in srgb,var(--accent) 10%,var(--panel)); color:var(--link); border-color:var(--accent) }
+.lesson-track button:hover span { border-color:var(--selected) }
+.lesson-track [aria-current] span { background:var(--primary); color:white; border-color:var(--primary); box-shadow:0 0 0 4px color-mix(in srgb,var(--purple) 18%,transparent) }
+.illustration {
+  display:grid; grid-template-columns:1fr minmax(135px,30%) 1fr; align-items:center; isolation:isolate;
+  padding:20px 9%; position:relative; border-block:1px solid var(--line); background:var(--workspace);
+  background-image:radial-gradient(circle,color-mix(in srgb,var(--faint) 28%,transparent) 1px,transparent 1px);
+  background-size:15px 15px;
+}
+.illustration::before { content:''; inset:0; position:absolute; z-index:-1; background:radial-gradient(ellipse at 25% 50%,color-mix(in srgb,var(--cyan) 10%,transparent),transparent 43%),radial-gradient(ellipse at 75% 50%,color-mix(in srgb,var(--purple) 13%,transparent),transparent 42%) }
+.lesson-node { display:grid; gap:7px; justify-items:center; text-align:center; min-width:0 }
+.lesson-node > div {
+  display:grid; place-items:center; width:65px; height:57px; border:1px solid color-mix(in srgb,var(--tone) 55%,var(--line));
+  background:linear-gradient(145deg,color-mix(in srgb,var(--tone) 13%,var(--panel)),var(--panel));
+  border-radius:14px; box-shadow:0 4px 0 -1px var(--panel),0 4px 0 color-mix(in srgb,var(--tone) 55%,var(--line)),0 12px 26px -10px color-mix(in srgb,var(--tone) 45%,transparent)
+}
+.lesson-node svg { width:28px; height:28px; stroke-width:1.7 }
+.lesson-node strong { font-size:13px; margin-top:6px; overflow-wrap:anywhere }
+.lesson-path { color:var(--link); display:grid; gap:10px; text-align:center; position:relative; bottom:12px }
+.lesson-path strong,.lesson-path span { font-size:12px; background:var(--workspace); width:fit-content; padding-inline:6px; justify-self:center }
+.lesson-path strong { color:currentColor; font-family:Consolas,monospace; letter-spacing:0 }
+.lesson-path span { color:var(--ink) }
+.lesson-path.reverse { color:var(--selected) }
+.error .lesson-path { color:var(--red) }
+[data-theme=light] .error .lesson-path { color:color-mix(in srgb,var(--red),var(--text) 18%) }
+.lesson-line { height:2px; width:120%; justify-self:center; position:relative; background:currentColor }
+.reverse .lesson-line { background:repeating-linear-gradient(to right,currentColor 0 6px,transparent 6px 10px) }
+.lesson-line::after { content:''; width:9px; height:9px; border-right:2px solid; border-top:2px solid; transform:rotate(45deg); position:absolute; right:0; top:-3.5px }
+.reverse .lesson-line::after { transform:rotate(-135deg); left:0; right:auto }
+.lesson-line i { width:10px; height:10px; position:absolute; border-radius:50%; background:currentColor; top:-4px; margin-left:-5px; box-shadow:0 0 0 4px color-mix(in srgb,currentColor 15%,transparent) }
+.lesson-caption { padding:16px var(--inset) 12px }
+.lesson-caption h3 { font-size:18px; letter-spacing:-.03em }
+.lesson-caption p,.lesson-source p { font-size:14px; line-height:1.65; color:var(--ink); margin-top:5px }
+.lesson-source { padding:0 var(--inset) 12px }
+.lesson-source > strong { font-size:13px; color:var(--selected); font-family:Consolas,monospace; overflow-wrap:anywhere }
+.lesson-source .snippet { margin:9px 0 }
+.lesson-source .source { font-size:13px; line-height:1.55; padding-block:8px }
+.lesson-source .source > div { min-height:1.55em }
+.lesson-source .reference { justify-content:flex-start; margin-block:10px }
+.lesson-source details { border-top:1px solid var(--line); margin-top:13px; padding-top:9px }
+.lesson-source summary { cursor:pointer; font-size:13px; font-weight:560; padding-block:5px; color:var(--ink) }
+.lesson-source summary svg:last-child { margin-left:auto }
+.lesson-source [open] summary svg:last-child { transform:rotate(180deg) }
+@media(max-width:660px) {
+  .visual-messages { padding:10px; scrollbar-gutter:auto }
+  .lesson-heading { gap:7px; margin-bottom:9px }
+  .lesson-heading h2,.lesson-caption h3 { font-size:16px }
+  .lesson-heading .select select { height:30px }
+  .lesson-card { --inset:12px }
+  .illustration { padding:14px 4px; grid-template-columns:minmax(0,1fr) 34% minmax(0,1fr) }
+  .lesson-node > div { width:46px; height:42px; border-radius:10px }
+  .lesson-node svg { width:21px; height:21px }
+  .lesson-node strong { font-size:11px }
+  .lesson-path { gap:6px }
+  .lesson-path span,.lesson-path strong { font-size:10px; padding:0 1px }
+  .lesson-line { width:100% }
+  .lesson-caption p,.lesson-source p { font-size:13px }
+  .lesson-caption { padding-top:12px }
+  .lesson-stepper { font-size:11px; gap:5px }
+  .lesson-track span { width:22px; height:22px; font-size:11px }
+  .lesson-source .source { font-size:12px; scrollbar-gutter:auto }
+  .lesson-toolbar .button { min-width:64px; font-size:12px; padding-inline:7px; gap:4px }
+  .lesson-track i { margin-inline:2px }
+}
+@media(max-width:370px) {
+  .lesson-card { --inset:9px }
+  .lesson-toolbar,.lesson-stepper { gap:3px }
+  .lesson-toolbar .icon-button { width:30px; min-width:30px }
+  .lesson-toolbar .button svg { display:none }
+  .lesson-node strong { font-size:10px }
+}

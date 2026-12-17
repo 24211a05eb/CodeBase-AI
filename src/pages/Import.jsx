@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { motion } from 'motion/react'
-import { ArrowRight, FileArchive, GitBranch, Info, UploadCloud, X } from 'lucide-react'
+import { ArrowRight, FileArchive, GitBranch, Info, CircleAlert, CircleCheck, UploadCloud, X } from 'lucide-react'
 import { Button, Card, IconButton, PageTitle, Tabs, Tile } from '../components/common/UI'
 import { useWorkspace } from '../hooks/workspace'
 import '../styles/import.css'
@@ -20,10 +20,10 @@ function ZipPicker({ file, select }) {
   </div>
   return <div className={'dropzone ' + (over ? 'over' : '')}
     onDragOver={e => { e.preventDefault(); setOver(true) }} onDragLeave={() => setOver(false)}
-    onDrop={e => { e.preventDefault(); setOver(false); select(e.dataTransfer.files[0]) }}>
+    onDrop={e => { e.preventDefault(); setOver(false); select(e.dataTransfer.files[0], e.dataTransfer.files.length) }}>
     <input ref={input} type="file" accept=".zip" hidden onChange={e => {select(e.target.files[0]); e.target.value=''}}/>
     <Tile icon={UploadCloud}/><h3>Drop a ZIP archive here</h3>
-    <p>Choose one .zip file from your computer.</p>
+    <p>Choose one non-empty .zip file from your computer.</p>
     <Button onClick={() => input.current.click()}>Browse Files</Button>
   </div>
 }
@@ -39,24 +39,30 @@ export default function Import() {
   const timer = useRef()
   const navigate = useNavigate()
   useEffect(() => () => clearTimeout(timer.current), [])
-  function select(f) {
-    const invalid = f && (!/^.+\.zip$/i.test(f.name) || f.size === 0)
-    setError(invalid ? 'Choose a non-empty file with a .zip extension.' : '')
-    setFile(invalid ? null : f)
+  const project = (zip ? file?.name.replace(/\.zip$/i,'') : url.trim().match(gitUrl)?.[2].replace(/\.git$/i,''))?.trim()
+  const name = project && !/^\.+$/.test(project) ? project : ''
+  const duplicate = repos.find(r=>r.name.toLowerCase()===name.toLowerCase())
+
+  function select(f, count=1) {
+    const issue = count!==1 ? 'Drop one archive at a time.' :
+      f && !/^.+\.zip$/i.test(f.name) ? 'Choose a file ending in .zip, such as project.zip.' :
+      f && !f.size ? 'The selected archive is empty. Choose a ZIP file with content.' : ''
+    setError(issue)
+    setFile(issue ? null : f)
   }
   function submit(e) {
     e.preventDefault()
     if (busy) return
-    const name = zip ? file?.name.replace(/\.zip$/i,'') : url.trim().match(gitUrl)?.[2].replace(/\.git$/i,'')
-    if (!name || /^\.+$/.test(name)) return setError(zip ? 'Choose a ZIP archive first.' : 'Enter a repository URL like https://github.com/owner/project.')
-    if (repos.some(r => r.name.toLowerCase() === name.toLowerCase())) return setError('This repository name is already in your workspace.')
+    if (!name) return setError(zip ? 'Choose a ZIP file with a project name, such as project.zip.' :
+      url.trim() ? 'Use the HTTPS repository root, such as https://github.com/owner/project. Remove file paths and query parameters.' : 'Paste a GitHub repository URL or try the example.')
+    if (duplicate) return setError('A project with this name is already here. Open it below or choose another name.')
     setError('')
     setBusy(true)
     timer.current = setTimeout(() => {
       const id = 'demo-' + Date.now()
       setImports(prev => [{id, name, demo:true, files:482, functions:1284, dependencies:156, languages:['JavaScript','Java'],
         time:'Just now', description:'Demo project from a ' + (zip ? 'ZIP selection' : 'GitHub URL') + '. All metrics and code are samples.',
-        color:'mint',status:'Analysed'}, ...prev])
+        color:'mint',status:'Demo'}, ...prev])
       setRepoId(id)
       notify('Demo repository added to your workspace')
       navigate('/repositories/' + id, { replace:true })
@@ -78,10 +84,15 @@ export default function Import() {
           <div><h2>{zip ? 'Choose a ZIP archive' : 'GitHub repository'}</h2>
             <p>{zip ? 'The file name will be used for your project.' : 'Use an HTTPS repository URL or try the example below.'}</p></div>
           {zip ? <ZipPicker file={file} select={select}/> : <div className="url-field"><label htmlFor="github-url">Repository URL</label>
-            <input id="github-url" aria-invalid={Boolean(error)} aria-describedby={error ? 'import-error' : undefined} className="field" value={url} placeholder="https://github.com/owner/project" onChange={e => {setUrl(e.target.value);setError('')}}/>
+            <input id="github-url" type="url" autoCapitalize="none" spellCheck={false} aria-invalid={Boolean(error)} aria-describedby={error ? 'import-error' : undefined} className="field" value={url} placeholder="https://github.com/owner/project" onChange={e => {setUrl(e.target.value);setError('')}}/>
             <button type="button" className="accent-link justify-self-start" onClick={() => {setUrl(example);setError('')}}>Try {example}</button>
           </div>}
-          {error && <p role="alert" className="red" id="import-error">{error}</p>}
+          {error ? <div role="alert" className="import-feedback problem" id="import-error">
+            <CircleAlert/><span>{error}</span>
+            {duplicate && <button className="accent-link" type="button" onClick={()=>navigate('/repositories/'+duplicate.id)}>Open project</button>}
+          </div> : name && <div role="status" className="import-feedback">
+            <CircleCheck/><span>{busy ? 'Preparing sample data for ' : 'Demo project name · '}<strong>{name}</strong></span>
+          </div>}
           {busy && <div role="progressbar" aria-label="Preparing demo" className="progress"><motion.div initial={{width:'0%'}} animate={{width:'100%'}} transition={{duration:1.45}}/></div>}
           <Button kind="primary" icon={ArrowRight} type="submit" loading={busy}>{busy ? 'Preparing demo…' : 'Add demo repository'}</Button>
         </fieldset>

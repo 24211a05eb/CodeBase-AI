@@ -31,7 +31,7 @@ export function impactGraph(sample) {
     links.push(['selected','direct'+i])
   })
   sample.affected.forEach((file,i)=>{
-    items.push(node('indirect'+i,file,roles[2],Layers,colors[2],596,i*155,getFile(file).summary,file,1))
+    items.push(node('indirect'+i,file,roles[2],Layers,colors[2],596,i*155,'Inferred from sample links. Review this file for possible effects. '+getFile(file).summary,file,1))
     links.push(['direct'+(i%sample.callers.length),'indirect'+i])
   })
   sample.tests.forEach((file,i)=>{

@@ -8,7 +8,11 @@
 .impact-legend { display:flex; gap:10px; flex-wrap:wrap }
 .risk { padding:22px }
 .risk-list { display:grid; grid-template-columns:repeat(4,1fr); padding-block:20px; gap:15px; color:var(--ink); font-size:13px; overflow-wrap:anywhere }
-.risk h3 { font-size:13px; margin-bottom:4px }
+.risk h3 { font-size:13px; margin-bottom:5px }
+.risk-list .inferred small { margin-top:4px; color:var(--ink) }
+.shell .risk-list > div.inferred { border:1px dashed var(--blue) }
+.shell .risk-list > div:nth-child(-n+2) { border-left:3px solid var(--orange) }
+.risk-list div { line-height:1.55 }
 .risk p { border-top:1px solid var(--line); padding-top:14px; font-size:13px }
 .impact-map { height:520px; min-height:0 }
 @media(max-width:1100px) {

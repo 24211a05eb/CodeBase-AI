@@ -6,10 +6,10 @@
   --card-violet:color-mix(in srgb,var(--primary) 5%,transparent);
 }
 [data-theme=light] .shell {
-  --ambient-cyan:color-mix(in srgb,var(--cyan) 4%,transparent);
-  --ambient-violet:color-mix(in srgb,var(--purple) 7%,transparent);
-  --card-cyan:color-mix(in srgb,var(--cyan) 3%,transparent);
-  --card-violet:color-mix(in srgb,var(--purple) 3%,transparent);
+  --ambient-cyan:color-mix(in srgb,var(--cyan) 5%,transparent);
+  --ambient-violet:color-mix(in srgb,var(--purple) 10%,transparent);
+  --card-cyan:color-mix(in srgb,var(--purple) 8%,transparent);
+  --card-violet:color-mix(in srgb,var(--cyan) 3%,transparent);
 }
 .ambient { position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden }
 .ambient > div {

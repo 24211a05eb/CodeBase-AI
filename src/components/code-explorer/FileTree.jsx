@@ -17,8 +17,9 @@ function Branch({ name, items, selected, choose, force }) {
   const open = force || expanded
   const Icon = open ? FolderOpen : Folder
   return <div>
-    <button className="branch" aria-expanded={open} onClick={()=>setExpanded(!expanded)}>
-      <ChevronRight className={open ? 'rotate-90':''}/><Icon/>{name}
+    <button className="branch" aria-expanded={open} aria-disabled={force} title={name} onClick={()=>!force && setExpanded(!expanded)}>
+      <ChevronRight className={open ? 'rotate-90':''}/><Icon/><span>{name.split('/').map((part,i)=>
+        <span key={i}>{i>0 && <>/<wbr/></>}{part}</span>)}</span><small>{items.length}</small>
     </button>
     <AnimatePresence initial={false}>
       {open && <motion.div className="tree-nested" initial={{height:0,opacity:0}} animate={{height:'auto',opacity:1}} exit={{height:0,opacity:0}}>

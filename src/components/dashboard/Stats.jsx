@@ -8,7 +8,11 @@ function Counter({ value, enabled }) {
   const ref = useRef()
   const visible = useInView(ref, {once:true})
   useEffect(() => {
-    if (!visible || !enabled) return
+    if (!visible) return
+    if (!enabled) {
+      ref.current.textContent = value.toLocaleString('en-US')
+      return
+    }
     const controls = animate(0, value, { duration:0.75, ease:'easeOut',
       onUpdate: v => { if (ref.current) ref.current.textContent = Math.round(v).toLocaleString('en-US') } })
     return () => controls.stop()
@@ -25,7 +29,7 @@ function Sparkline({ points, id, enabled }) {
     </linearGradient></defs>
     <path d={path+' V44 H0 Z'} fill={`url(#${id})`}/>
     <motion.path d={path} initial={{pathLength:enabled ? 0 : 1}} animate={{pathLength:1}} transition={{duration:.85}}
-      stroke="currentColor" fill="none" strokeLinejoin="round" strokeLinecap="round" strokeWidth="2"/>
+      stroke="currentColor" fill="none" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" strokeWidth="2"/>
     <circle cx="110" cy={y(points.length-1)} r="3" fill="currentColor" stroke="var(--panel)" strokeWidth="1.3"/>
   </svg>
 }
@@ -36,7 +40,7 @@ export default function Stats() {
   return <motion.div className="stats" initial="off" animate="on" variants={{on:{transition:{staggerChildren:enabled ? .065 : 0}}}}>
     {metrics.map(({title,key,icon,color,points}) =>
       <motion.article key={key} className={'card stat ' + color}
-        variants={{off:{opacity:0,y:10},on:{opacity:1,y:0}}} whileHover={{y:-3}}>
+        variants={{off:{opacity:0,y:10},on:{opacity:1,y:0}}} whileHover={enabled ? {y:-2} : undefined}>
         <div><Tile icon={icon} color={color}/><span>{title}</span></div>
         <div><Counter enabled={enabled} value={key === 'total' ? repos.length : repos.reduce((t,r) => t + r[key],0)}/>
           <Sparkline id={key} points={points} enabled={enabled}/></div>

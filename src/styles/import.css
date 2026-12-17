@@ -23,5 +23,11 @@
 .dropzone.over > * { pointer-events:none }
 .file-choice { min-width:0 }
 .notice svg { color:var(--accent); margin-top:2px }
+.import-feedback { display:flex; flex-wrap:wrap; align-items:center; gap:10px; font-size:13px; padding:12px 14px; border-radius:10px; background:var(--surface-soft); color:var(--ink) }
+.import-feedback span { flex:1 1 155px; overflow-wrap:anywhere; line-height:1.55 }
+.import-feedback svg { color:var(--success) }
+.import-feedback.problem { border:1px solid color-mix(in srgb,var(--red) 42%,var(--line)); background:color-mix(in srgb,var(--red) 5%,var(--panel)) }
+.import-feedback.problem svg { color:var(--red) }
+.import-box input[aria-invalid=true] { border-color:var(--red) }
 .progress { background:var(--raised); height:5px; border-radius:5px; overflow:hidden }
 .progress div { height:100%; background:var(--accent) }

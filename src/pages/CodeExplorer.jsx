@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
-import { useSearchParams, Link } from 'react-router-dom'
+import { useSearchParams, useNavigationType, Link } from 'react-router-dom'
 import { Braces, ChevronRight, FolderTree, PanelLeft, PanelRight, Sparkles, SquareCode, ArrowUpRight, WrapText } from 'lucide-react'
 import { motion } from 'motion/react'
 import { useWorkspace } from '../hooks/workspace'
-import { files, getFile, codeURL } from '../data/mock/files'
+import { files, getFile, codeURL, symbolLinks } from '../data/mock/files'
 import { Badge, IconButton, RepoSelect, Tabs, transition } from '../components/common/UI'
 import { CodeBlock, CopyCode } from '../components/common/CodeBlock'
 import FileTree, { FileIcon } from '../components/code-explorer/FileTree'
@@ -12,6 +12,7 @@ const panels = [{id:'files',label:'Files',icon:FolderTree},{id:'code',label:'Cod
 
 export default function CodeExplorer() {
   const [params,setParams] = useSearchParams()
+  const navigation = useNavigationType()
   const [tab,setTab] = useState('code')
   const [left,setLeft] = useState(true)
   const [wrap,setWrap] = useState(false)
@@ -21,10 +22,13 @@ export default function CodeExplorer() {
   const requested = Number(params.get('line'))
   const line = Number.isInteger(requested) && requested > 0 && requested <= file.code.split('\n').length ? requested : 0
   const symbol = file.symbols.findLast(s=>s.start <= line && s.end >= line)
+  const connected = symbolLinks[file.name]?.[symbol?.name]
   useEffect(() => {
     setRecent(old => [file.name,...old.filter(n=>n!==file.name)].slice(0,4))
   },[file,setRecent])
-  useEffect(() => { setTab('code') }, [file])
+  useEffect(() => {
+    if (navigation === 'POP') setTab('code')
+  }, [file,navigation])
   function choose(name, line) {
     setParams(line ? {file:name, line} : {file:name})
     setTab('code')
@@ -51,7 +55,7 @@ export default function CodeExplorer() {
             <CopyCode code={file.code}/>
           </div>
         </header>
-        <small className="path">{file.folder} / {file.name}</small>
+        <small className="path">{file.folder} / <strong>{file.name}</strong>{symbol && <> / <b>{symbol.name}</b></>}</small>
         <CodeBlock key={file.name} code={file.code} language={file.name.split('.').pop()} selection={symbol} line={line} wrap={wrap} onLine={n=>choose(file.name,n)}/>
         <footer aria-live="polite">{line ? 'Ln ' + line : file.code.split('\n').length+' lines'}<span>{symbol?.name}</span><span>{file.name.split('.').pop().toUpperCase()}</span></footer>
       </section>
@@ -65,6 +69,13 @@ export default function CodeExplorer() {
               <Braces/>{s.name}<small>L{s.start}–{s.end}</small>
             </button>
             {symbol === s && <motion.div {...transition} className="symbol-info"><p>{s.info}</p>
+              {connected && <div className="symbol-links">
+                <strong>Related code</strong>
+                {connected.map(([name,target,reason])=><Link className="reference" key={name+target}
+                  to={codeURL(name,target)} onClick={()=>setTab('code')}>
+                  <span>{reason}<small>{name} · L{target}</small></span><ArrowUpRight/>
+                </Link>)}
+              </div>}
               <details open><summary>Source reference</summary><Link className="accent-link" to={codeURL(file.name,s.start)} onClick={()=>setTab('code')}>View source · L{s.start}–{s.end}<ArrowUpRight/></Link></details>
             </motion.div>}
           </div>)}

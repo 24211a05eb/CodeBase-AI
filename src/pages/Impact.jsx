@@ -10,17 +10,17 @@ import '../styles/impact.css'
 function Results({ sample }) {
   const {items,links} = useMemo(()=>impactGraph(sample),[sample])
   const [id,setId] = useState('selected')
-  const files = [...new Set([...sample.callers.map(c=>c[0]),...sample.affected])]
+  const files = [...new Set(sample.callers.map(c=>c[0]))]
   return <>
     <Card className="risk">
       <div className="flex gap-3 flex-wrap items-center"><h2>{sample.name}()</h2>
-        <Badge color={sample.risk==='High'?'red':'warning'}>{sample.risk} impact</Badge><small>Mock results</small>
+        <Badge color={sample.risk==='High'?'red':'warning'}>{sample.risk} impact</Badge><small>Demo estimate · No tests run</small>
       </div>
       <div className="risk-list">
-        <div><h3>Direct callers</h3>{sample.callers.map(c=>c[1]+'()').join(', ')}</div>
-        <div><h3>Dependent files</h3>{files.join(', ')}</div>
-        <div><h3>Potentially affected</h3>{sample.affected.map(f=>f.split('.')[0]).join(', ')}</div>
-        <div><h3>Related tests</h3>{sample.tests.join(', ')}</div>
+        <div><h3>Direct callers · {sample.callers.length}</h3>{sample.callers.map(c=>c[1]+'()').join(', ')}</div>
+        <div><h3>Direct files · {files.length}</h3>{files.join(', ')}</div>
+        <div className="inferred"><h3>Potential impact · {sample.affected.length}</h3>{sample.affected.join(', ')}<small>Inferred from sample links</small></div>
+        <div><h3>Related tests · {sample.tests.length}</h3>{sample.tests.join(', ')}</div>
       </div>
       <p><strong>Suggested testing</strong> · {sample.advice}</p>
     </Card>

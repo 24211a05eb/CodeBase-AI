@@ -13,7 +13,7 @@ const isDependency = node => node.type === 'File' || node.type === 'Function'
 
 function NodeCard({ data }) {
   const { title, type, icon, color, active, faded, index, step } = data
-  return <div data-type={type} className={`graph-node ${color} ${active?'chosen':''} ${faded?'faded':''}`}>
+  return <div data-type={type} data-indirect={data.distance>1 || undefined} className={`graph-node ${color} ${active?'chosen':''} ${faded?'faded':''}`}>
     {Object.values(Position).flatMap(pos => ['source','target'].map(t =>
       <Handle key={t+pos} type={t} isConnectable={false} position={pos} id={t+pos}/>))}
     {isDependency(data) && [Position.Top,Position.Bottom].flatMap(pos => ['source','target'].map(t =>
@@ -86,7 +86,7 @@ function Canvas({ items, links, selected, choose, step, progress, playing, lanes
         id:n.id, type:'card', ariaLabel:n.title, ariaRole:'button', selected:n.id===selected,
         domAttributes:{'data-node-id':n.id, 'aria-pressed':n.id===selected},
         position:old.find(p=>p.id===n.id)?.position || {x:n.x,y:n.y},
-        data:{ ...n, index:i, step, active:n.id===selected, faded:!step && selected && !contacts.includes(n.id) && selected!==n.id },
+        data:{ ...n, index:i, step, active:n.id===selected, faded:!step && selected && !contacts.includes(n.id) && selected!==n.id && !n.distance },
       })),
     ])
   },[items, links, selected, step, lanes, setNodes])
@@ -133,14 +133,15 @@ function Canvas({ items, links, selected, choose, step, progress, playing, lanes
     const incoming = sides[to] || (horizontal ? (a.x < b.x ? Position.Left:Position.Right) : (a.y < b.y ? Position.Top:Position.Bottom))
     const active = source===selected || (!step && target===selected)
     const returning = step && (target === 'response' || source === 'response')
-    const indirect = target.startsWith('indirect')
-    const color = returning ? 'var(--selected)' : indirect ? 'var(--blue)' :
+    const indirect = target.startsWith('indirect') || (!active && (a.distance>1 || b.distance>1) && a.distance!=null && b.distance!=null)
+    const failed = returning && (a.color==='red' || b.color==='red')
+    const color = failed ? 'var(--red)' : returning ? 'var(--selected)' : indirect ? 'var(--blue)' :
       active || step ? 'var(--accent)' : 'var(--edge)'
     const dashed = returning || indirect
     return {id:source+'-'+target,type:'connection',source,target,sourceHandle:'source'+outgoing+port,targetHandle:'target'+incoming+port,
-      ariaLabel:a.title+' to '+b.title, domAttributes:{'data-edge-target':target},
+      ariaLabel:a.title+' to '+b.title+(indirect ? ' · indirect' : ''), domAttributes:{'data-edge-target':target},
       animated:animate && (!step || playing) && (!selected || active),
-      style:{stroke:color,strokeWidth:active ? 2.8 : 2,strokeDasharray:dashed ? '6 5' : step && active && playing ? '18 3' : undefined},
+      style:{stroke:color,strokeWidth:active ? 3 : 2.1,strokeDasharray:dashed ? '6 5' : step && active && playing ? '18 3' : undefined},
       markerEnd:{type:MarkerType.ArrowClosed,color,width:15,height:15},
       data:{progress:active && animate && progress ? progress : null} }
   }),[items, links, selected, step, animate, progress, playing])
@@ -190,11 +191,13 @@ export function Details({item, items, links, choose, close, children}) {
       {item.fields && <dl>{Object.entries(item.fields).map(([label,value]) =>
         <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
       {item.file && <><h3>Source reference</h3><Link className="reference" to={codeURL(item.file,item.line)}><span>{getFile(item.file).folder}/<wbr/>{item.file} <b>L{item.line}</b></span><ArrowUpRight/></Link></>}
-      {children}
-      {links && <><h3>Connected nodes</h3>
-        {items.filter(n=>links.some(([a,b])=>a===item.id && b===n.id || a===n.id && b===item.id)).map(n => <button className="neighbor" key={n.id} onClick={()=>choose(n.id)}><n.icon className={n.color}/>{n.title}</button>)}
+      {links && <><h3>{item.distance===0 ? 'Direct connections' : 'Connected nodes'}</h3>
+        {items.filter(n=>links.some(([a,b])=>a===item.id && b===n.id || a===n.id && b===item.id)).map(n => <button className="neighbor" key={n.id} onClick={()=>choose(n.id)}><n.icon className={n.color}/><span>{n.title}
+          <small>{links.some(([a,b])=>a===item.id && b===n.id) ? 'Outgoing →' : '← Incoming'}</small>
+        </span></button>)}
         {!links.some(e=>e.includes(item.id)) && <small>No visible connections</small>}
       </>}
+      {children}
     </motion.div> : <div>
       <p>Select a node to inspect it and highlight its connections. Drag nodes to rearrange the diagram, or use the controls to zoom and fit.</p>
       {items.map(n=><button className="neighbor" key={n.id} onClick={()=>choose(n.id)}><n.icon className={n.color}/>{n.title}</button>)}

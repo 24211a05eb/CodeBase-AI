@@ -3,4 +3,6 @@ dist/
 .vite/
 *.log
 .env*
+!.env.example
+backend/target/
 .DS_Store

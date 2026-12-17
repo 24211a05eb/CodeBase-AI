@@ -181,6 +181,24 @@ class AuthServiceTest {
 }
 `),
 ]
+// Curated cross-references to declarations or call sites in the sample.
+export const symbolLinks = {
+  'Login.jsx':{
+    Login:[['Login.test.jsx',3,'Rendered by test']],
+    handleLogin:[['api.js',3,'Calls authenticateUser'],['session.js',3,'Calls saveUser']],
+  },
+  'Dashboard.jsx':{Dashboard:[['session.js',7,'Reads currentUser'],['api.js',12,'Calls getUser']]},
+  'Profile.jsx':{Profile:[['api.js',12,'Calls getUser']]},
+  'api.js':{
+    authenticateUser:[['Login.jsx',13,'Called by handleLogin'],['AuthController.java',5,'POST /api/login']],
+    getUser:[['Dashboard.jsx',9,'Called by Dashboard'],['Profile.jsx',7,'Called by Profile']],
+  },
+  'session.js':{saveUser:[['Login.jsx',20,'Saved after login']], currentUser:[['Dashboard.jsx',6,'Read by Dashboard']]},
+  'AuthController.java':{login:[['AuthService.java',5,'Calls authenticate'],['api.js',4,'Request from client']]},
+  'AuthService.java':{authenticate:[['AuthController.java',6,'Called by login'],['UserRepository.java',3,'Calls findByEmail']]},
+  'UserRepository.java':{findByEmail:[['AuthService.java',6,'Called by authenticate'],['users.sql',1,'Sample lookup']]},
+}
+
 export const getFile = name => files.find(f => f.name === name) || files[0]
 export const filePath = name => getFile(name).folder + '/' + name
 export const codeURL = (name, line) => '/code-explorer?file=' + name + (line ? '&line=' + line : '')

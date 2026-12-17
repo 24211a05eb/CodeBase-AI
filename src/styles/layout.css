@@ -40,10 +40,10 @@
 .notifications i { width:8px; height:8px; border-radius:50%; position:absolute; background:var(--accent); right:6px; top:6px; border:1.5px solid var(--bg) }
 .notifications .popover { width:305px }
 [data-theme=light] {
-  & .topbar { background:color-mix(in srgb,var(--raised) 94%,transparent) }
+  & .topbar { background:color-mix(in srgb,var(--side) 93%,transparent) }
   & .brand b { color:var(--primary) }
   & .sidebar .nav-item[aria-current] { font-weight:630 }
-  & .nav-active { box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--primary) 15%,transparent); background:linear-gradient(95deg,var(--active),color-mix(in srgb,var(--active),var(--panel) 48%)) }
+  & .nav-active { box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--primary) 15%,transparent); background:linear-gradient(95deg,var(--active),color-mix(in srgb,var(--active),var(--panel) 21%)) }
   & .profile { background:color-mix(in srgb,var(--raised) 50%,transparent) }
   & .profile:hover { background:var(--raised) }
   & .notifications i { border-color:var(--raised) }

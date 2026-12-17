@@ -51,20 +51,21 @@ export default function Repositories() {
   const [lang,setLang] = useState('All languages')
   const [status,setStatus] = useState('All statuses')
   if (id) return <Details id={id}/>
+  const hasDemo = repos.some(r=>r.demo)
   const items = repos.filter(r => r.name.toLowerCase().includes(query.trim().toLowerCase()) &&
     (lang === 'All languages' || r.languages.includes(lang)) && (status === 'All statuses' || (r.demo ? 'Demo' : r.status) === status))
   return <div className="page">
-    <PageTitle title="Repositories" description={repos.length + ' projects in your workspace'}>
+    <PageTitle title="Repositories" description={repos.length + ' projects in your sample workspace'}>
       <Button icon={Plus} kind="primary" onClick={() => navigate('/import')}>Import Repository</Button>
     </PageTitle>
     <div className="repo-tools">
       <SearchBar placeholder="Search repositories…" value={query} onChange={setQuery}/>
       <Select label="Language" options={['All languages', ...new Set(repos.flatMap(r=>r.languages))]} value={lang} onChange={setLang}/>
-      <Select label="Status" options={['All statuses','Analysed','Needs update', ...(repos.some(r=>r.demo) ? ['Demo'] : [])]} value={status} onChange={setStatus}/>
+      <Select label="Status" options={['All statuses','Analysed','Needs update', ...(hasDemo ? ['Demo'] : [])]} value={status} onChange={setStatus}/>
       <Tabs label="Repository view" options={[{id:'grid',label:'Grid view',icon:LayoutGrid,iconOnly:true},{id:'list',label:'List view',icon:List,iconOnly:true}]} value={view} onChange={setView}/>
     </div>
     {items.length ? view === 'grid' ? <div className="repo-grid">{items.map(r => <RepoCard key={r.id} repo={r}/>)}</div>
       : <Card className="repo-list">{items.map(r => <RepoRow key={r.id} repo={r}/>)}</Card>
-      : <Card><Empty title="No matching repositories"><Button onClick={() => {setQuery(''); setLang('All languages'); setStatus('All statuses')}}>Clear filters</Button></Empty></Card>}
+      : <Card><Empty title="No matching repositories"><p>Try a different project name, language or status.</p><Button onClick={() => {setQuery(''); setLang('All languages'); setStatus('All statuses')}}>Clear filters</Button></Empty></Card>}
   </div>
 }

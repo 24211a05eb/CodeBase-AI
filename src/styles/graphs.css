@@ -3,7 +3,7 @@
 .graph-page .page-title .select { max-width: min(240px,100%) }
 .graph-workspace { display:grid; grid-template-columns:minmax(0,1fr) clamp(260px,21vw,345px); min-height:530px; height:calc(100dvh - var(--top) - 175px); overflow:hidden; border-radius:var(--radius) }
 .playback .graph-workspace { height:calc(100dvh - var(--top) - 239px) }
-.canvas { --edge:color-mix(in srgb,var(--faint),var(--body) 32%); background:var(--workspace); position:relative; min-width:0; min-height:0; overflow:hidden }
+.canvas { --edge:color-mix(in srgb,var(--faint),var(--body) 56%); background:var(--workspace); position:relative; min-width:0; min-height:0; overflow:hidden }
 .canvas.enlarged { position:fixed; inset:0; z-index:60; height:100dvh!important; width:100vw }
 body:has(.enlarged) { overflow:hidden }
 .canvas-actions { position:absolute; right:12px; top:12px; display:flex; align-items:center; gap:6px }
@@ -45,7 +45,7 @@ body:has(.enlarged) { overflow:hidden }
 .graph-details header h2 { font-size:15px }
 .graph-details > div { padding:20px; overflow-wrap:anywhere }
 .graph-details h2 { font-size:19px }
-.graph-details .tile { margin-bottom:14px; width:44px; height:44px }
+.graph-details .tile { margin-bottom:11px; width:44px; height:44px }
 .graph-details .badge { margin:8px 0 14px }
 .graph-details p { color:var(--body); font-size:13px; margin-bottom:14px }
 .graph-details dl { display:grid; gap:10px; border-block:1px solid var(--line); padding:15px 0 }
@@ -62,19 +62,32 @@ body:has(.enlarged) { overflow:hidden }
   & .lane { background:color-mix(in srgb,var(--panel) 37%,transparent); border-color:color-mix(in srgb,var(--tone) 46%,var(--line)) }
 }
 [data-theme=light] .graph-details .badge { color:color-mix(in srgb,var(--tone),var(--text) 35%) }
-.playbar .steps span { color:var(--ink) }
+.playbar .steps span { color:var(--ink); font-weight:550 }
+.playbar .steps .icon-button { color:var(--link) }
+.graph-details .badge.red { font-weight:640 }
 .graph-details h3 { font-size:13px; margin:20px 0 9px }
 
-.neighbor { font-size:13px; color:var(--body); display:flex; align-items:center; gap:8px; width:100%; padding:8px 0 }
+.neighbor { font-size:13px; color:var(--body); display:flex; align-items:center; gap:8px; width:100%; padding:8px 5px; text-align:left; overflow-wrap:anywhere }
 .neighbor:hover { color:var(--selected); background:var(--raised); border-radius:6px }
 .playbar,.graph-tools { display:flex; align-items:center; gap:10px; padding:15px 18px; flex-wrap:wrap }
 .playbar .button { min-height:35px; font-size:13px; padding:0 12px }
 .playbar .badge { margin-left:auto }
 .playbar .steps { border:1px solid var(--line); border-radius:9px; background:var(--side); display:flex; align-items:center; gap:6px; color:var(--body); font-size:13px; font-variant-numeric:tabular-nums }
 .timeline { display:flex; gap:3px }
-.timeline button { padding:4px 0; flex:1; background:var(--line); background-clip:content-box; height:12px; margin-top:-4px; margin-bottom:-4px; z-index:2 }
+.timeline button { padding:9px 0; flex:1; background:var(--line); background-clip:content-box; height:23px; margin-top:-9px; margin-bottom:-9px; z-index:2 }
 .timeline .reached { background-color:var(--accent) }
+.timeline button[aria-current=true] { background-color:var(--purple) }
+.timeline button i { display:block; height:100%; background:var(--accent); transform-origin:left }
 .timeline button:hover { background-color:var(--blue) }
+.timeline button:focus-visible { outline-offset:-1px }
+.neighbor small { margin-top:2px; font-size:11px; color:var(--ink) }
+.next-stage { color:var(--link); font-weight:540 }
+.graph-node[data-indirect] { border:2px dashed var(--blue) }
+.graph-tools .depth-toggle[aria-pressed=true] { background:var(--active); color:var(--selected); border-color:var(--purple) }
+.graph-tools .depth-toggle { min-height:40px }
+.graph-details .reference:focus-visible { outline-offset:2px }
+.graph-details > div > p { margin-top:4px }
+.playbar .steps button:enabled:hover { background:var(--active); color:var(--selected) }
 .graph-tools { padding:0 }
 .mobile-node-picker { display:none }
 @media(max-width:620px) {
@@ -111,4 +124,9 @@ body:has(.enlarged) { overflow:hidden }
   .graph-tools .select select { font-size:12px }
   .graph-tools small { flex-basis:100% }
   .graph-page .tabs button { min-height:36px }
+}
+@media(max-width:380px) {
+  .playbar .steps { justify-content:space-between; flex:1 0 100% }
+  .playbar .button { flex:1 }
+  .playbar .steps .icon-button { width:38px }
 }

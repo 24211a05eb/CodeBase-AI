@@ -54,7 +54,7 @@ export default function Dashboard() {
     <section className="welcome">
       <div className="relative z-1">
         <h1>Understand your codebase<span>.</span></h1>
-        <p>Explore, analyse and understand every part of your software project with AI-powered repository intelligence.</p>
+        <p>Explore sample repositories, trace a function call or watch a login unfold one step at a time.</p>
         <div className="flex gap-3 flex-wrap">
           <Button icon={Plus} kind="primary" onClick={() => navigate('/import')}>Import Repository</Button>
           <Button icon={Upload} onClick={() => navigate('/import?tab=zip')}>Upload ZIP</Button>
@@ -71,7 +71,7 @@ export default function Dashboard() {
         <Activity/>
       </Card>
     </div>
-    <Card className="quick" title="Quick Access">
+    <Card className="quick" title="Quick Access" action={<Link className="accent-link" to="/assistant?mode=visual&sample=3">Visual Explain <ArrowRight/></Link>}>
       <div>{shortcuts.map(([icon,title,to,color]) => <Link key={to} to={to}><Tile icon={icon} color={color}/>{title}<ArrowUpRight/></Link>)}</div>
     </Card>
     <div className="dashboard-grid">

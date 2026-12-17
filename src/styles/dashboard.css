@@ -1,11 +1,11 @@
 .dashboard { padding-top:8px; overflow:clip }
-.welcome { display:flex; align-items:center; position:relative; min-height:clamp(226px,17.7vw,285px); padding:28px 0 16px; isolation:isolate }
+.welcome { display:flex; align-items:center; position:relative; min-height:clamp(226px,17.7vw,285px); padding:26px 0 18px; isolation:isolate }
 .welcome h1 { font-size:clamp(32px,3vw,50px); letter-spacing:-.052em; font-weight:680; line-height:1.16 }
 .welcome h1 span { color:var(--accent) }
 .welcome p { font-size:clamp(14px,1.07vw,17px); max-width:min(520px,53vw); color:var(--body); line-height:1.65; margin:12px 0 23px; text-wrap:pretty }
 .welcome .button { min-height:42px; padding:0 17px }
 .stack-art { position:absolute; width:min(54%,665px); right:-2.5%; top:51%; transform:translateY(-50%); pointer-events:none }
-.stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:calc(var(--gap) * .8) }
+.stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(12px,1.2vw,20px) }
 .dashboard .stat strong,.ring strong { font-variant-numeric:tabular-nums }
 .stat { padding:clamp(16px,1.4vw,23px); display:flex; flex-direction:column; justify-content:space-between; gap:13px; background:linear-gradient(115deg,color-mix(in srgb,var(--tone) 2%,var(--panel)),var(--panel) 75%); transition:border-color .2s }
 [data-theme=light] {
@@ -17,7 +17,7 @@
     --plate-code:var(--primary);
     --trace-dot:var(--cyan);
   }
-  & .stat { background:linear-gradient(120deg,color-mix(in srgb,var(--tone) 5%,var(--panel)),var(--panel) 68%); border-color:color-mix(in srgb,var(--tone) 10%,var(--line)) }
+  & .stat { background:linear-gradient(120deg,color-mix(in srgb,var(--tone) 5%,var(--panel)),var(--panel) 75%); border-color:color-mix(in srgb,var(--tone) 10%,var(--line)) }
   & .stat[data-lit] { border-color:color-mix(in srgb,var(--tone) 45%,var(--line)) }
   & .stat span + span { color:var(--ink); font-weight:560 }
   & .stat .tile { background:color-mix(in srgb,var(--tone) 11%,var(--panel)) }
@@ -33,15 +33,15 @@
 }
 .stat:hover { border-color:color-mix(in srgb,var(--tone) 40%,var(--line)) }
 .stat > div { display:flex; align-items:center; gap:10px }
-.stat > div:last-child { justify-content:space-between; align-items:flex-end }
+.stat > div:last-child { justify-content:space-between; align-items:center }
 .stat .tile { width:34px; height:34px; border-radius:9px }
 .stat .tile svg { width:18px; height:18px }
-.stat span + span { color:var(--body); font-size:clamp(12px,.95vw,15px); font-weight:500; line-height:1.25; letter-spacing:-.012em }
+.stat span + span { color:var(--body); font-size:clamp(12.5px,.98vw,15px); font-weight:500; line-height:1.25; letter-spacing:-.012em }
 .stat strong { font-size:clamp(27px,2.1vw,35px); line-height:1.2; letter-spacing:-.045em; font-weight:640 }
 .sparkline { width:43%; height:38px; overflow:visible; max-width:150px }
 .dashboard-grid { display:grid; grid-template-columns:minmax(0,1.53fr) minmax(0,1fr); gap:var(--gap) }
 .repo-list { padding:0 22px }
-.repo-row { display:flex; align-items:center; gap:14px; min-height:78px; padding-block:13px; transition:background .2s,box-shadow .2s }
+.repo-row { display:flex; align-items:center; gap:14px; min-height:76px; padding-block:13px; transition:background .2s,box-shadow .2s }
 .repo-row + .repo-row { border-top:1px solid var(--subline) }
 .repo-row:hover { background:var(--raised); box-shadow:-12px 0 var(--raised),12px 0 var(--raised); border-radius:6px }
 .repo-row strong,.activity strong { font-size:14px; font-weight:560; letter-spacing:-.013em }
@@ -52,7 +52,7 @@
 .repo-row > small { min-width:82px; text-align:right }
 .repo-row > svg,.recent-file > svg:last-child,.quick a > svg,.feature-link svg:last-child { width:16px; color:var(--faint) }
 .activity { display:grid; padding:6px 22px }
-.activity a { display:flex; gap:13px; align-items:flex-start; position:relative; min-height:75px; padding:15px 0 10px }
+.activity a { display:flex; gap:13px; align-items:flex-start; position:relative; min-height:76px; padding:15px 0 10px }
 .activity .tile { position:relative; width:32px; height:32px; border-radius:50% }
 .activity .tile svg { width:17px; height:17px }
 .activity a:not(:last-child)::before { position:absolute; left:15.5px; content:''; top:52px; bottom:-10px; width:1px; background:var(--line) }
@@ -62,6 +62,8 @@
 .activity a:hover strong,.recent-file:hover,.quick a:hover,.feature-link:hover { color:var(--accent) }
 .quick .card-header { border:0; padding-bottom:14px; min-height:0 }
 .quick > div { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; padding:0 22px 22px }
+.quick a { line-height:1.4; font-weight:560 }
+.quick a:hover > svg { color:var(--selected) }
 .quick a,.metric,.feature-link { display:flex; align-items:center; gap:12px; font-size:13px; font-weight:520; padding:14px; border:1px solid var(--line); border-radius:11px }
 .quick a > svg,.feature-link svg:last-child { margin-left:auto }
 .quick a:hover,.feature-link:hover { background:var(--raised) }
@@ -109,7 +111,7 @@
 }
 @media(max-width:760px) {
   .dashboard { --gap:15px; padding-top:4px }
-  .stats { grid-template-columns:repeat(2,1fr) }
+  .stats { grid-template-columns:repeat(2,minmax(0,1fr)) }
   .dashboard-grid { grid-template-columns:1fr }
   .welcome h1 { font-size:clamp(25px,5.5vw,32px) }
   .welcome p { max-width:63%; font-size:13.5px; margin-bottom:18px }
