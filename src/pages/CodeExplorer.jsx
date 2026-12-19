@@ -15,10 +15,14 @@ export default function CodeExplorer() {
   const navigation = useNavigationType()
   const [tab,setTab] = useState('code')
   const [left,setLeft] = useState(true)
-  const [wrap,setWrap] = useState(false)
+  const [wrap,setWrap] = useState(()=>window.matchMedia("(max-width: 1350px)").matches)
   const [right,setRight] = useState(true)
-  const {setRecent} = useWorkspace()
+  const {recent,setRecent} = useWorkspace()
   const file = getFile(params.get('file'))
+  const [openFiles,setOpenFiles] = useState(()=>[file.name,...recent.filter(name=>name!==file.name)].slice(0,4))
+  useEffect(()=>{
+    setOpenFiles(names=>names.includes(file.name) ? names : [...names.slice(-3),file.name])
+  },[file])
   const requested = Number(params.get('line'))
   const line = Number.isInteger(requested) && requested > 0 && requested <= file.code.split('\n').length ? requested : 0
   const symbol = file.symbols.findLast(s=>s.start <= line && s.end >= line)
@@ -29,6 +33,10 @@ export default function CodeExplorer() {
   useEffect(() => {
     if (navigation === 'POP') setTab('code')
   }, [file,navigation])
+  useEffect(()=>{
+    const selected = document.querySelector('.file-tabs [aria-current]')
+    if (selected) selected.parentElement.scrollLeft = selected.offsetLeft - 12
+  },[file,openFiles,tab])
   function choose(name, line) {
     setParams(line ? {file:name, line} : {file:name})
     setTab('code')
@@ -49,7 +57,10 @@ export default function CodeExplorer() {
       </section>
       <section className="source-panel">
         <header>
-          <FileIcon name={file.name}/><strong className="truncate">{file.name}</strong>
+          <nav className="file-tabs" aria-label="Recent files">
+            {openFiles.map(name=><button key={name} title={name} aria-current={name===file.name?'page':undefined}
+              onClick={()=>choose(name)}><FileIcon name={name}/>{name}</button>)}
+          </nav>
           <div className="ml-auto flex gap-1">
             <IconButton label="Wrap lines" icon={WrapText} aria-pressed={wrap} onClick={()=>setWrap(!wrap)}/>
             <CopyCode code={file.code}/>
@@ -60,7 +71,7 @@ export default function CodeExplorer() {
         <footer aria-live="polite">{line ? 'Ln ' + line : file.code.split('\n').length+' lines'}<span>{symbol?.name}</span><span>{file.name.split('.').pop().toUpperCase()}</span></footer>
       </section>
       <section className="info-panel">
-        <header><Sparkles className="mint"/>Sample explanation</header>
+        <header><Sparkles className="mint"/>Code insights</header>
         <motion.div className="explanation" key={file.name} {...transition}>
           <h3>File summary</h3><p>{file.summary}</p>
           <h3>Functions & classes</h3>

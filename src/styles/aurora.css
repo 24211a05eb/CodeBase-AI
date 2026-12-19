@@ -1,7 +1,7 @@
 .shell {
   isolation:isolate;
-  --ambient-cyan:color-mix(in srgb,var(--cyan) 5%,transparent);
-  --ambient-violet:color-mix(in srgb,var(--primary) 7%,transparent);
+  --ambient-cyan:color-mix(in srgb,var(--cyan) 2%,transparent);
+  --ambient-violet:color-mix(in srgb,var(--primary) 3%,transparent);
   --card-cyan:color-mix(in srgb,var(--accent) 5%,transparent);
   --card-violet:color-mix(in srgb,var(--primary) 3%,transparent);
 }
@@ -18,7 +18,7 @@
              radial-gradient(ellipse at 56% 54%,var(--ambient-violet),transparent 60%);
   opacity:0; transition:opacity .2s ease-out;
 }
-:is(.stat,.repo-card,.dashboard-grid .card,.quick a,.feature-link,.graph-details,.explanation,.risk,.settings-page .card,.import-box,.chat-intro button) {
+:is(.repo-card,.quick a,.feature-link,.graph-details,.explanation,.risk,.settings-page .card,.import-box,.chat-intro button) {
   position:relative; isolation:isolate;
   transition:box-shadow .18s,border-color .2s,background-color .2s;
   &::before {
@@ -30,14 +30,12 @@
   &[data-lit] { border-color:color-mix(in srgb,var(--purple) 28%,var(--line)); box-shadow:var(--card-shadow) }
 }
 @media(prefers-reduced-motion:reduce),(hover:none),(pointer:coarse) { .ambient { display:none } }
-.dashboard .welcome::before { content:""; position:absolute; inset:-10% -6%; pointer-events:none; background:radial-gradient(ellipse at 76% 50%,color-mix(in srgb,var(--primary) 12%,transparent),transparent 47%) }
-.dashboard .welcome h1 span { color:var(--purple) }
 .dashboard .quick a { background-color:var(--surface-soft) }
 .dashboard .activity a:hover .tile { box-shadow:0 0 0 3px var(--raised) }
 .dashboard .activity .tile { transition:box-shadow .2s }
 .shell .tree button[aria-current=true],.shell .symbol[aria-pressed=true] { color:var(--selected); box-shadow:inset 2px 0 var(--primary) }
 .shell .graph-details .reference,.shell .symbol-info { background:var(--raised); padding:10px; border-radius:8px }
-.shell .chat-intro button { background-color:var(--surface-soft) }
+
 .chat-intro button svg:last-child { color:var(--purple) }
 .shell .question { border:1px solid color-mix(in srgb,var(--purple) 35%,var(--line)) }
 .shell .answer .tile,.shell .chat-intro .tile { --tone:var(--purple) }

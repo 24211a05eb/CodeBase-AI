@@ -24,10 +24,18 @@ const generalQuestions = [
 const questionIcons = [KeyRound, Workflow, Waypoints, MousePointerClick, Share2]
 
 const modes = [
-  {id:'simple', label:'Simple Explanation', icon:BookOpen},
-  {id:'visual', label:'Visual Explain', icon:Route},
-  {id:'developer', label:'Developer Explanation', icon:CodeXml},
+  {id:'simple', label:'Simple', icon:BookOpen},
+  {id:'visual', label:'Visual', icon:Route},
+  {id:'developer', label:'Developer', icon:CodeXml},
 ]
+
+function AssistantMark() {
+  return <svg className="assistant-mark" viewBox="-40 -40 80 80" fill="none" stroke="currentColor" aria-hidden="true">
+    {Array.from({length:18},(_,i)=>
+      <ellipse key={i} cx="10" rx="25" ry="13" transform={'rotate('+i*20+')'}/>
+    )}
+  </svg>
+}
 
 function Response({answer,mode,showVisual}) {
   const {body,refs} = answer
@@ -148,14 +156,8 @@ export default function Assistant() {
         historyToggle.current?.focus()
       }
     }
-    const wide = matchMedia('(min-width:1021px)')
-    const reset = () => setHistory(false)
-    wide.addEventListener('change',reset)
     document.addEventListener('keydown',dismiss)
-    return ()=>{
-      wide.removeEventListener('change',reset)
-      document.removeEventListener('keydown',dismiss)
-    }
+    return ()=>document.removeEventListener('keydown',dismiss)
   },[history])
   useEffect(()=>{
     const pane = scroll.current
@@ -265,12 +267,13 @@ export default function Assistant() {
             <Button onClick={()=>send(questions[2])}>Explore profile data</Button>
           </div>
           : !messages.length ? <motion.div className="chat-intro" initial={{opacity:0,y:3}} animate={{opacity:1,y:0}}>
-            <Tile icon={visual ? Route : Sparkles}/><h1>{demo ? 'Ask about the sample code' : visual ? 'Explore a concept step by step' : 'Ask Gemini a question'}</h1>
+            <AssistantMark/>
+            <h1>{demo ? 'Ask about the sample code' : visual ? 'Explore a concept step by step' : 'What would you like to understand?'}</h1>
             {demo ? <p>Explore the <strong>{repo.name}</strong> demo with local sample answers.</p>
-              : <p>{visual ? 'Get an illustration of how something works.' : mode==='developer' ? 'See how it works, with code examples when useful.' : 'Get a plain-language explanation.'} Gemini has no access to your repository.</p>}
-            <div>{suggestions.map((q,i)=>{
+              : <p>{visual ? 'Get an illustration of how something works.' : mode==='developer' ? 'See how it works, with code examples when useful.' : 'Get a plain-language explanation.'} Gemini can’t read your files.</p>}
+            <div className="suggestions">{suggestions.map((q,i)=>{
               const Icon = questionIcons[i] || MessageSquare
-              return <button key={q} disabled={pending} onClick={()=>send(q)}><Icon/><span>{q}</span><ArrowUpRight/></button>
+              return <button key={q} disabled={pending} onClick={()=>send(q)}><Icon/><span>{q}</span></button>
             })}</div>
           </motion.div> : messages.map(({question},i)=><motion.div className="exchange" key={id+'-'+i} initial={{opacity:0,y:3}} animate={{opacity:1,y:0}}>
             <div className="question"><span className="sr-only">You asked </span>{question}</div>
@@ -294,7 +297,7 @@ export default function Assistant() {
             onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();send(input)}}}/>
             <Button icon={ArrowUp} type="submit" aria-label="Send question" disabled={!input.trim()||pending} kind="primary"/>
           </div>
-          <small>{demo ? 'Local sample answers only' : 'Only this question goes to Gemini · No repository access'} · <button type="button"
+          <small>{demo ? 'Local sample answers only' : 'Only your question goes to Gemini'} <button type="button"
             onClick={()=>open(null,!demo)}>{demo ? 'Ask Gemini' : 'Try sample code'}</button></small>
         </form>
       </section>

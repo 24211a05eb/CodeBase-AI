@@ -38,6 +38,8 @@ npm.cmd ci
 npm.cmd run dev -- --host 127.0.0.1 --port 5187 --strictPort
 ```
 
+Visit the [landing page](http://127.0.0.1:5187/) for the interactive login walkthrough. Choose **Open workspace** or go directly to the [dashboard](http://127.0.0.1:5187/dashboard). The walkthrough and sample tools work with Vite alone.
+
 Open the [AI Assistant](http://127.0.0.1:5187/assistant). Select a mode, type a general question and send it. Selecting a different mode on a saved answer lets you request that variation explicitly. Switching between cached explanations makes no API call. **Try sample code** opens the original local walkthroughs. **New chat** returns to Gemini.
 
 Vite defaults to `VITE_API_BASE_URL=http://localhost:8080`. To override it, copy [.env.example](.env.example) to `.env.local` at the project root, edit the URL and restart Vite. Never put the Gemini key in a `VITE_` variable. If you use another Vite port, include its exact origin in `CORS_ALLOWED_ORIGINS` and restart Spring Boot.
@@ -67,7 +69,7 @@ The backend tests use a local HTTP stand-in for Gemini and require no credential
 
 ## Demonstration
 
-1. Explore dashboard activity and open a repository. Use Ctrl+K or Cmd+K to search for pages, projects and files.
+1. Choose a project from the dashboard title, open a source file from the illustration or switch to **Recent files**. In **Repositories**, filter by language or status, sort the results and switch between list and grid views. Use Ctrl+K or Cmd+K to search for pages, projects and files.
 2. Use **Import Repository** to try the example GitHub URL or select a ZIP. The browser keeps a demo entry with the project name and sample statistics. Remove it from the repository details page.
 3. In **Code Explorer**, choose `Login.jsx` and select `handleLogin` in the explanation panel. On narrow screens use Files, Code and Insights to switch panels.
 4. Inspect an architecture node and its connections. Drag nodes, pan the canvas, zoom or use the fit control.

@@ -2,7 +2,7 @@ import Spotlight from './Spotlight'
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { AnimatePresence } from 'motion/react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
-import { Bell, ChevronDown, ChevronsUpDown, FileCode2, FolderGit2, Menu, Moon,
+import { Bell, ChevronsUpDown, FileCode2, FolderGit2, Menu, Moon,
   PanelLeft, Search, Settings, Sun, UserRound, X, ArrowUpRight } from 'lucide-react'
 import { navigation } from './navigation'
 import { useStored, useWorkspace } from '../../hooks/workspace'
@@ -36,9 +36,13 @@ function Sidebar({ small, close, panel }) {
         </div>
       </Fragment>
     })}</nav>
-    <Link to="/settings" className="profile" onClick={close} aria-label="Edit profile">
-      <Avatar/><div><strong>{prefs.name}</strong><small>Developer</small></div><ChevronsUpDown/>
-    </Link>
+    <Dropdown className="account" label="Profile menu" trigger={<>
+      <Avatar/><span className="profile-copy"><strong>{prefs.name}</strong><small>Developer</small></span><ChevronsUpDown/>
+    </>}>
+      <div className="p-3 truncate"><strong>{prefs.name}</strong><small>{prefs.email}</small></div>
+      <Link to="/settings" onClick={close}><UserRound/>My profile</Link>
+      <Link to="/settings#preferences" onClick={close}><Settings/>Preferences</Link>
+    </Dropdown>
   </aside>
 }
 
@@ -48,8 +52,8 @@ function Navbar({ title, toggle, open, search, menu, expanded, small }) {
   return <header className="topbar">
     <IconButton icon={PanelLeft} className="sidebar-toggle" aria-expanded={!small} aria-controls="site-sidebar" label="Toggle sidebar" onClick={toggle}/>
     <IconButton icon={Menu} className="menu" ref={menu} aria-expanded={expanded} aria-controls="site-sidebar" label="Open menu" onClick={open}/>
-    <span className="divider"/><span className="breadcrumb"><Link to="/">Workspace</Link> / </span><span className="crumb">{title}</span>
-    <button className="global-search" onClick={search} aria-label="Global search"><Search/><span>Find a page or file…</span><kbd>Ctrl K</kbd></button>
+    <span className="divider"/><span className="breadcrumb"><Link to="/dashboard">Workspace</Link> <span aria-hidden="true">/</span> </span><span className="crumb">{title}</span>
+    <button className="global-search" onClick={search} aria-label="Global search"><Search/><span>Search workspace…</span><kbd>Ctrl K</kbd></button>
     <span className="divider end"/>
     <IconButton icon={dark ? Sun : Moon} label={'Use ' + (dark ? 'light' : 'dark') + ' theme'} onClick={() => update({theme:dark ? 'light' : 'dark'})}/>
     <Dropdown label="Notifications" className="notifications" trigger={<><Bell/>{!read && prefs.notifications && <i/>}</>}>
@@ -59,11 +63,6 @@ function Navbar({ title, toggle, open, search, menu, expanded, small }) {
       {prefs.notifications ? activity.slice(0,3).map(a => <Link key={a.title} to={a.to} onClick={() => {setRead(true); if (a.repo) setRepoId(a.repo)}}>
         <a.icon className={a.color}/><div>{a.title}<small>{a.detail} · {a.time}</small></div>
       </Link>) : <p className="p-3">Notifications are off.</p>}
-    </Dropdown>
-    <Dropdown label="Profile menu" trigger={<><Avatar/><ChevronDown size={15}/></>}>
-      <div className="p-3 truncate"><strong>{prefs.name}</strong><small>{prefs.email}</small></div>
-      <Link to="/settings"><UserRound/>My profile</Link>
-      <Link to="/settings#preferences"><Settings/>Preferences</Link>
     </Dropdown>
   </header>
 }
