@@ -7,67 +7,67 @@
 }
 
 :root {
-  font-family: "Inter Variable", "Segoe UI", sans-serif;
+  font-family: Geist, "Inter Variable", "Segoe UI", sans-serif;
   color-scheme: dark;
-  --bg: #080D1A;
-  --side: #0B1222;
-  --panel: #111B30;
-  --raised: #17243A;
-  --hover: #151F35;
-  --line: #25324A;
+  --bg: #0a0c10;
+  --side: #0e1015;
+  --panel: #11141a;
+  --raised: #1c2029;
+  --hover: #191d26;
+  --line: #282e39;
   --subline: color-mix(in srgb,var(--line) 72%,transparent);
-  --text: #E2E8F0;
-  --body: #94A3B8;
+  --text: #f0f3fa;
+  --body: #a6afc1;
   --muted: var(--body);
-  --faint: #64748B;
+  --faint: #77849c;
   --accent: var(--cyan);
-  --primary:#7C3AED;
-  --selected:#C4B5FD;
-  --success:#22C55E;
+  --primary:#3962de;
+  --selected:#adbeff;
+  --success:#56d8a5;
   --warning:#FBBF24;
-  --frontend:#3B82F6;
-  --database:#14B8A6;
-  --active: #27204A;
+  --frontend:#4f8ef7;
+  --database:#47cdb5;
+  --active: #1e2943;
   --blue: color-mix(in srgb,var(--frontend),white 35%);
-  --purple: #A78BFA;
-  --orange: var(--selected);
+  --purple: #98afff;
+  --orange: #f7b271;
   --red: #F87171;
-  --cyan: #06B6D4;
+  --cyan: #84baff;
   --surface-soft:var(--side);
   --workspace:var(--side);
-  --source:var(--bg);
-  --ink:var(--body);
+  --source:#0b0e14;
+  --ink:#b7c1d2;
   --link:var(--accent);
   --card-shadow:0 2px 5px #00000008;
   --lift-shadow:0 9px 26px #03061730;
   --overlay-shadow:0 12px 42px #0003;
-  --radius: 15px;
-  --top: 70px;
-  --pad: clamp(24px, 3vw, 54px);
+  --radius: 12px;
+  --top: 62px;
+  --pad: clamp(24px, 2.6vw, 48px);
   --gap: 22px;
 }
 :root[data-theme=light] {
   color-scheme: light;
-  /* Soft Lavender */
-  --bg: #F9F7FF;
-  --side: #F1EDFF;
-  --panel: #F6F3FF;
-  --raised: #ECE6FF;
-  --hover: #E5DCFF;
-  --line: #DED6F2;
-  --text: #24213A;
-  --body: #625D78;
-  --muted: #68617F;
+  /* Paper and cool blue */
+  --bg: #f7f9fc;
+  --side: #f0f3f8;
+  --panel: #ffffff;
+  --raised: #e8eef8;
+  --hover: #e0eaff;
+  --line: #d9e0eb;
+  --text: #171f30;
+  --body: #505f76;
+  --muted: #53637a;
   --faint: #918BA7;
-  --accent: #087E9B;
-  --primary: #7651D6;
-  --selected: #6941C6;
-  --purple: #8064D6;
-  --cyan: #087E9B;
+  --accent: #225bc1;
+  --primary: #305bcc;
+  --selected: #254db7;
+  --purple: #415fba;
+  --cyan: #225bc1;
   --success: #16845B;
   --warning: #945000;
   --red: #C43D55;
-  --active: #E5DCFF;
+  --active: #e0eaff;
   --blue: #315FC0;
   --orange: #A55524;
   --database: #08756E;
@@ -81,7 +81,7 @@
   --lift-shadow:0 3px 5px #26205206, 0 10px 24px -9px #39246a2b;
   --overlay-shadow:0 4px 12px #2620520a, 0 16px 44px -10px #38296a35;
 }
-:root.compact { --gap: 14px; --top:60px; --pad:22px; --radius:11px }
+:root.compact { --gap: 14px; --top:54px; --pad:22px; --radius:11px }
 body { background:var(--bg); color:var(--text); margin:0; font-size:14px; -webkit-font-smoothing:antialiased; }
 * { box-sizing:border-box; scrollbar-color:var(--line) transparent; scrollbar-width:thin; }
 ::selection { background:color-mix(in srgb,var(--purple) 28%,transparent) }
@@ -96,8 +96,8 @@ button:disabled { opacity:.48; cursor:default }
   .field, .select select, .search input, .composer textarea { font-size:16px }
 }
 svg.lucide { flex-shrink:0; width:18px; height:18px; stroke-width:1.85 }
-h1, h2, h3, strong { font-weight:600; letter-spacing:-.025em; color:var(--text) }
-h1 { font-size:clamp(25px,2.1vw,34px); line-height:1.25; font-weight:670; letter-spacing:-.04em }
+h1, h2, h3, strong { font-weight:555; letter-spacing:-.02em; color:var(--text) }
+h1 { font-size:clamp(25px,2.1vw,34px); line-height:1.25; font-weight:580; letter-spacing:-.035em }
 h2 { font-size:17px; line-height:1.45 }
 h3 { font-size:15px }
 p { color:var(--muted); line-height:1.65 }
@@ -162,7 +162,7 @@ label { display:grid; gap:8px; font-size:13px; color:var(--body); min-width:0; f
   & :where(.graph-tools small,label,.feature-link small,.editor header small,.chat-shell aside .icon-button) { color:var(--ink) }
   & .badge { color:color-mix(in srgb,var(--tone),var(--text) 35%); background:color-mix(in srgb,var(--tone) 9%,var(--panel)) }
   & .button.danger { color:color-mix(in srgb,var(--red),var(--text) 25%) }
-  & .sidebar .nav-item:not([aria-current]):not(:hover), & .group-name, & .profile small, & .welcome p, & .page-title p { color:var(--ink) }
+  & .sidebar .nav-item:not([aria-current]):not(:hover), & .group-name, & .page-title p { color:var(--ink) }
   & .button.primary { box-shadow:inset 0 1px #ffffff25,0 3px 7px -2px color-mix(in srgb,var(--primary) 40%,transparent) }
   & .button.secondary { background:var(--panel); box-shadow:var(--card-shadow) }
   & .tabs { background:var(--raised) }

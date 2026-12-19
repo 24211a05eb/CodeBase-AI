@@ -1,11 +1,11 @@
-.editor-page { padding:21px 22px 22px; gap:16px; max-width:none }
+.editor-page { padding:16px 18px 18px; gap:13px; max-width:none }
 .editor-tools { display:flex; gap:14px; align-items:center }
 .panel-toggles { margin-left:auto; display:flex; gap:6px }
 .panel-toggles button[aria-pressed=true],.source-panel button[aria-pressed=true] { color:var(--selected); background:var(--active) }
 .editor-page > .tabs { display:none }
-.editor { overflow:hidden; display:grid; grid-template-columns:clamp(220px,20vw,295px) minmax(0,1fr) clamp(260px,21vw,360px); height:calc(100dvh - var(--top) - 100px); min-height:470px }
+.editor { overflow:hidden; display:grid; grid-template-columns:clamp(210px,17vw,268px) minmax(0,1fr) clamp(244px,20vw,340px); height:calc(100dvh - var(--top) - 88px); min-height:470px }
 .editor section { display:flex; flex-direction:column; min-width:0; min-height:0 }
-.editor header { height:51px; border-bottom:1px solid var(--line); padding:0 16px; display:flex; align-items:center; gap:10px; font-weight:550; font-size:14px; flex-shrink:0 }
+.editor header { height:46px; border-bottom:1px solid var(--line); padding:0 16px; display:flex; align-items:center; gap:10px; font-weight:550; font-size:14px; flex-shrink:0 }
 .editor header small { margin-left:auto; font-weight:450 }
 .file-panel { border-right:1px solid var(--line) }
 [data-theme=light] .file-panel { background:var(--surface-soft) }
@@ -39,9 +39,9 @@
 .source-panel { background:var(--source) }
 .source-panel header,.source-panel footer { background:var(--side) }
 .source-panel footer { display:flex; gap:5px; flex-wrap:wrap; padding:8px 16px; font-size:11.5px; color:var(--ink); border-top:1px solid var(--line); justify-content:space-between }
-.path { font-size:12px; color:var(--ink); background:var(--surface-soft); padding:10px 16px; overflow-wrap:anywhere; border-bottom:1px solid var(--subline) }
+.path { font-size:12px; color:var(--ink); background:var(--source); padding:9px 16px; overflow-wrap:anywhere; border-bottom:1px solid var(--subline) }
 pre.source {
-  background:var(--source); color:var(--text); line-height:1.8; font-size:13.5px;
+  background:var(--source); color:var(--text); line-height:1.7; font-size:13.5px;
   font-family:"Cascadia Code",Consolas,monospace; font-variant-ligatures:none;
   overflow:auto; scrollbar-gutter:stable; flex:1; position:relative; padding:13px 0; tab-size:2;
 }
@@ -70,8 +70,8 @@ pre.source > div[data-active=true] .line-number { color:var(--selected) }
 .symbol-info { margin-top:4px; border:1px solid var(--line); padding:12px 5px; display:grid; gap:10px; justify-items:start; font-size:12px }
 .symbol svg { color:var(--purple) }
 @media(min-width:1051px) {
-  .editor.no-tree { grid-template-columns:minmax(0,1fr) clamp(260px,21vw,360px) }
-  .editor.no-info { grid-template-columns:clamp(220px,20vw,295px) minmax(0,1fr) }
+  .editor.no-tree { grid-template-columns:minmax(0,1fr) clamp(244px,20vw,340px) }
+  .editor.no-info { grid-template-columns:clamp(210px,17vw,268px) minmax(0,1fr) }
   .editor.no-tree.no-info { grid-template-columns:1fr }
   .editor.no-info .info-panel,.editor.no-tree .file-panel { display:none }
 }
@@ -92,4 +92,21 @@ pre.source > div[data-active=true] .line-number { color:var(--selected) }
   .line-number { width:31px; padding-right:7px }
   .editor-tools .select { flex:1 }
   .editor-tools .select select { text-overflow:ellipsis }
+}
+.editor .source-panel header {padding-left:0;gap:4px;padding-right:6px}
+.source-panel .file-tabs {position:relative;display:flex;min-width:0;overflow-x:auto;height:100%;scrollbar-width:thin}
+.file-tabs button {padding:0 13px;display:flex;gap:7px;align-items:center;white-space:nowrap;font-size:12.5px;font-weight:470;color:var(--muted);border-right:1px solid var(--line)}
+.file-tabs button[aria-current] {box-shadow:inset 0 2px var(--link);background:var(--source);color:var(--text)}
+.file-tabs svg.lucide {width:15px;height:15px}
+.file-tabs button:hover {background:var(--hover);color:var(--text)}
+.file-tabs button:focus-visible {outline-offset:-3px}
+:root[data-theme=dark] .shell pre.source {--selected:#d1abff;--link:#8be5bf;--blue:#95bcff;--ink:#a7b5c7;--purple:#6795ff}
+.editor pre.source .line-number {color:var(--faint);font-variant-numeric:tabular-nums}
+.editor pre.source [data-active=true] .line-number {color:var(--text)}
+.editor .info-panel header,.editor .file-panel header {background:var(--surface-soft);font-size:13.5px}
+.editor .symbol-info {background:var(--surface-soft);padding:11px}
+@media(max-width:500px) {
+  .editor-page {padding:12px;gap:10px}
+  .editor {height:calc(100dvh - var(--top) - 130px);min-height:370px}
+  .editor .source-panel header {height:48px}
 }

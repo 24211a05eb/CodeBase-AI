@@ -2,7 +2,7 @@ import { LayoutDashboard, FolderGit2, SquareCode, Network, Workflow, ArrowLeftRi
   Share2, ScanSearch, Sparkles, Settings, Import } from 'lucide-react'
 
 export const navigation = [
-  { path: '/', title: 'Dashboard', icon: LayoutDashboard, group: 'Workspace' },
+  { path: '/dashboard', title: 'Dashboard', icon: LayoutDashboard, group: 'Workspace' },
   { path: '/repositories', title: 'Repositories', icon: FolderGit2 },
   { path: '/code-explorer', title: 'Code Explorer', icon: SquareCode },
   { path: '/architecture', title: 'Architecture Explorer', icon: Network, group: 'Intelligence' },
